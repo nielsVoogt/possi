@@ -1,7 +1,8 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { useAuthState } from 'react-firebase-hooks/auth';
-import { auth } from '../firebase';
-import { signOut } from 'firebase/auth';
+import { Link, useNavigate } from "react-router-dom";
+
+import { auth } from "../firebase";
+import { signOut } from "firebase/auth";
+import { useAuthState } from "react-firebase-hooks/auth";
 
 const Navbar = () => {
   const [user] = useAuthState(auth);
@@ -9,7 +10,7 @@ const Navbar = () => {
 
   const handleLogout = async () => {
     await signOut(auth);
-    navigate('/login');
+    navigate("/");
   };
 
   return (
@@ -24,14 +25,14 @@ const Navbar = () => {
               Dashboard
             </Link>
           </li>
-          {user?.email?.includes('manager') && (
+          {user?.email?.includes("manager") && (
             <li className="nav-item">
               <Link to="/products" className="nav-links">
                 Products
               </Link>
             </li>
           )}
-          {user?.email?.includes('cashier') && (
+          {user?.email?.includes("cashier") && (
             <li className="nav-item">
               <Link to="/orders" className="nav-links">
                 Orders
