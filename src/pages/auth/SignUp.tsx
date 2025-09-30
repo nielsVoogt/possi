@@ -1,8 +1,5 @@
-import { auth, db } from "../../firebase";
-import { doc, setDoc } from "firebase/firestore";
-
+import { auth } from "../../firebase";
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 const SignUp = () => {
@@ -10,7 +7,6 @@ const SignUp = () => {
   const [password, setPassword] = useState("");
   const [restaurantName, setRestaurantName] = useState("");
   const [error, setError] = useState("");
-  const navigate = useNavigate();
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,13 +18,7 @@ const SignUp = () => {
       );
 
       const user = userCredential.user;
-
-      await setDoc(doc(db, "users", user.uid), {
-        email: user.email,
-        restaurantName: restaurantName,
-        role: "manager",
-      });
-      navigate("/dashboard");
+      console.log("user added", user);
     } catch (err: any) {
       setError(err.message);
     }
