@@ -4,9 +4,11 @@ import { auth } from "../firebase";
 import { AuthContext } from "./AuthContext";
 import { fetchUserData } from "../services/user";
 import { fetchCompanyData } from "../services/company";
-import { LoadingOverlay } from "@mantine/core";
+// import { LoadingOverlay } from "@mantine/core";
 import type { User } from "../types/user";
 import type { Company } from "../types/company";
+import { LoadingOverlay } from "@mantine/core";
+// import { useNavigate } from "react-router-dom";
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, loading] = useAuthState(auth);
@@ -14,6 +16,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [userData, setUserData] = useState<null | User>(null);
   const [companyData, setCompanyData] = useState<null | Company>(null);
 
+  // const navigate = useNavigate();
   // const [dataLoading, setDataLoading] = useState(false);
 
   const [allDataLoaded, setAllDataLoaded] = useState(false);

@@ -17,26 +17,24 @@ function App() {
         <Route path="/signUp" element={<SignUp />} />
       </Route>
 
-      <Route path="/" element={<ProtectedRoute />}>
-        <Route element={<AppLayout />}>
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route
-            path="/products"
-            element={
-              <ProtectedRoute roles={["ADMIN"]}>
-                <Products />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/orders"
-            element={
-              <ProtectedRoute roles={["ADMIN"]}>
-                <Orders />
-              </ProtectedRoute>
-            }
-          />
-        </Route>
+      <Route element={<AppLayout />}>
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route
+          path="/products"
+          element={
+            <ProtectedRoute roles={["ADMIN"]}>
+              <Products />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/orders"
+          element={
+            <ProtectedRoute roles={["ADMIN"]}>
+              <Orders />
+            </ProtectedRoute>
+          }
+        />
       </Route>
     </Routes>
   );
