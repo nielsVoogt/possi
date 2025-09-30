@@ -1,18 +1,13 @@
-import type { User } from "firebase/auth";
+import type { Company } from "../types/company";
+import type { User as FirebaseAuthUser } from "firebase/auth";
+import type { User } from "../types/user";
 import { createContext } from "react";
 
-export interface UserData {
-  role: string;
-  company: string;
-}
-
 interface AuthContextValue {
-  user: User | null | undefined;
+  user: FirebaseAuthUser | null | undefined;
   loading: boolean;
-  userData: null | UserData;
-  companyData: {
-    name: string;
-  } | null;
+  userData: User | null;
+  companyData: Company | null;
 }
 
 export const AuthContext = createContext<AuthContextValue>({

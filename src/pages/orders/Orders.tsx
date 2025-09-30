@@ -1,7 +1,7 @@
 import { addDoc, collection, getDocs } from "firebase/firestore";
 import { useEffect, useState } from "react";
 
-import { db } from "../firebase";
+import { db } from "../../firebase";
 
 const Orders = () => {
   const [products, setProducts] = useState<any[]>([]);

@@ -1,8 +1,7 @@
 import { Navigate, Outlet } from "react-router-dom";
 
+import { LoadingOverlay } from "@mantine/core";
 import React from "react";
-// import { auth } from "../firebase";
-// import { useAuthState } from "react-firebase-hooks/auth";
 import { useAuth } from "../context/useAuth";
 
 const ProtectedRoute = ({
@@ -14,12 +13,14 @@ const ProtectedRoute = ({
 }) => {
   const { user, userData, loading } = useAuth();
 
-  if (loading && !userData) {
-    return <p>Loading...</p>;
+  console.log(user, userData, loading);
+
+  if (loading) {
+    <LoadingOverlay visible={true} />;
   }
 
-  if (!user) {
-    return <Navigate to="/" />;
+  if (!user && !loading) {
+    return <Navigate to="/login" />;
   }
 
   if (roles && !roles.some((role) => userData?.role?.includes(role))) {

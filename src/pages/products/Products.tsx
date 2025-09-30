@@ -1,14 +1,22 @@
-import { useState, useEffect } from 'react';
-import { db } from '../firebase';
-import { collection, getDocs, addDoc, updateDoc, deleteDoc, doc } from 'firebase/firestore';
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  getDocs,
+  updateDoc,
+} from "firebase/firestore";
+import { useEffect, useState } from "react";
+
+import { db } from "../../firebase";
 
 const Products = () => {
   const [products, setProducts] = useState<any[]>([]);
-  const [name, setName] = useState('');
-  const [price, setPrice] = useState('');
+  const [name, setName] = useState("");
+  const [price, setPrice] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
 
-  const productsCollectionRef = collection(db, 'products');
+  const productsCollectionRef = collection(db, "products");
 
   const getProducts = async () => {
     const data = await getDocs(productsCollectionRef);
@@ -22,23 +30,23 @@ const Products = () => {
   const handleAddProduct = async () => {
     await addDoc(productsCollectionRef, { name, price: Number(price) });
     getProducts();
-    setName('');
-    setPrice('');
+    setName("");
+    setPrice("");
   };
 
   const handleUpdateProduct = async () => {
     if (editingId) {
-      const productDoc = doc(db, 'products', editingId);
+      const productDoc = doc(db, "products", editingId);
       await updateDoc(productDoc, { name, price: Number(price) });
       getProducts();
       setEditingId(null);
-      setName('');
-      setPrice('');
+      setName("");
+      setPrice("");
     }
   };
 
   const handleDeleteProduct = async (id: string) => {
-    const productDoc = doc(db, 'products', id);
+    const productDoc = doc(db, "products", id);
     await deleteDoc(productDoc);
     getProducts();
   };
@@ -86,7 +94,9 @@ const Products = () => {
               <td>{product.price}</td>
               <td>
                 <button onClick={() => handleEdit(product)}>Edit</button>
-                <button onClick={() => handleDeleteProduct(product.id)}>Delete</button>
+                <button onClick={() => handleDeleteProduct(product.id)}>
+                  Delete
+                </button>
               </td>
             </tr>
           ))}
