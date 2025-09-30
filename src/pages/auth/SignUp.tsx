@@ -8,7 +8,7 @@ import { useState } from "react";
 const SignUp = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [companyName, setCompanyName] = useState("");
+  const [restaurantName, setRestaurantName] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
@@ -20,10 +20,12 @@ const SignUp = () => {
         email,
         password
       );
+
       const user = userCredential.user;
+
       await setDoc(doc(db, "users", user.uid), {
         email: user.email,
-        companyName: companyName,
+        restaurantName: restaurantName,
         role: "manager",
       });
       navigate("/dashboard");
@@ -50,9 +52,9 @@ const SignUp = () => {
         />
         <input
           type="text"
-          placeholder="Company Name"
-          value={companyName}
-          onChange={(e) => setCompanyName(e.target.value)}
+          placeholder="Restaurant name"
+          value={restaurantName}
+          onChange={(e) => setRestaurantName(e.target.value)}
         />
         <button type="submit">Sign Up</button>
         {error && <p className="error">{error}</p>}

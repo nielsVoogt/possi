@@ -16,7 +16,8 @@ const ProtectedRoute = ({
   console.log(user, userData, loading);
 
   if (loading) {
-    <LoadingOverlay visible={true} />;
+    console.log("loading triggered inside ProtectedRoute.tsx");
+    return <LoadingOverlay visible={true} />;
   }
 
   if (!user && !loading) {
