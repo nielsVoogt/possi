@@ -1,14 +1,15 @@
-import { useState, useEffect } from 'react';
-import { db } from '../firebase';
-import { collection, getDocs, addDoc } from 'firebase/firestore';
+import { addDoc, collection, getDocs } from "firebase/firestore";
+import { useEffect, useState } from "react";
+
+import { db } from "../firebase";
 
 const Orders = () => {
   const [products, setProducts] = useState<any[]>([]);
   const [order, setOrder] = useState<any[]>([]);
   const [total, setTotal] = useState(0);
 
-  const productsCollectionRef = collection(db, 'products');
-  const ordersCollectionRef = collection(db, 'orders');
+  const productsCollectionRef = collection(db, "products");
+  const ordersCollectionRef = collection(db, "orders");
 
   const getProducts = async () => {
     const data = await getDocs(productsCollectionRef);
@@ -25,7 +26,11 @@ const Orders = () => {
   };
 
   const handlePlaceOrder = async () => {
-    await addDoc(ordersCollectionRef, { items: order, total, createdAt: new Date() });
+    await addDoc(ordersCollectionRef, {
+      items: order,
+      total,
+      createdAt: new Date(),
+    });
     setOrder([]);
     setTotal(0);
   };
@@ -37,7 +42,11 @@ const Orders = () => {
         <div className="product-list">
           <h3>Products</h3>
           {products.map((product) => (
-            <div key={product.id} className="product-item" onClick={() => addToOrder(product)}>
+            <div
+              key={product.id}
+              className="product-item"
+              onClick={() => addToOrder(product)}
+            >
               <p>{product.name}</p>
               <p>${product.price}</p>
             </div>

@@ -1,8 +1,9 @@
 import { Navigate, Outlet } from "react-router-dom";
 
 import React from "react";
-import { auth } from "../firebase";
-import { useAuthState } from "react-firebase-hooks/auth";
+// import { auth } from "../firebase";
+// import { useAuthState } from "react-firebase-hooks/auth";
+import { useAuth } from "../context/useAuth";
 
 const ProtectedRoute = ({
   roles,
@@ -11,19 +12,17 @@ const ProtectedRoute = ({
   roles?: string[];
   children?: React.ReactNode;
 }) => {
-  const [user, loading] = useAuthState(auth);
+  const { user, userData, loading } = useAuth();
 
-  console.log(user);
-
-  if (loading) {
+  if (loading && !userData) {
     return <p>Loading...</p>;
   }
 
   if (!user) {
-    return <Navigate to="/login" />;
+    return <Navigate to="/" />;
   }
 
-  if (roles && !roles.some((role) => user.email?.includes(role))) {
+  if (roles && !roles.some((role) => userData?.role?.includes(role))) {
     return <Navigate to="/dashboard" />;
   }
 

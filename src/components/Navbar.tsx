@@ -25,20 +25,16 @@ const Navbar = () => {
               Dashboard
             </Link>
           </li>
-          {user?.email?.includes("manager") && (
-            <li className="nav-item">
-              <Link to="/products" className="nav-links">
-                Products
-              </Link>
-            </li>
-          )}
-          {user?.email?.includes("cashier") && (
-            <li className="nav-item">
-              <Link to="/orders" className="nav-links">
-                Orders
-              </Link>
-            </li>
-          )}
+          <li className="nav-item">
+            <Link to="/products" className="nav-links">
+              Products
+            </Link>
+          </li>
+          <li className="nav-item">
+            <Link to="/orders" className="nav-links">
+              Orders
+            </Link>
+          </li>
         </ul>
         {user && (
           <button className="logout-button" onClick={handleLogout}>

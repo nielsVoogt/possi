@@ -1,5 +1,6 @@
+import { signInWithEmailAndPassword, signOut } from "firebase/auth";
+
 import { auth } from "../firebase";
-import { signInWithEmailAndPassword } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
@@ -18,9 +19,15 @@ const Login = () => {
       setError("Failed to login");
     }
   };
-
+  const handleLogout = async () => {
+    await signOut(auth);
+    navigate("/");
+  };
   return (
     <div className="login-container">
+      <button className="logout-button" onClick={handleLogout}>
+        Logout
+      </button>
       <form className="login-form" onSubmit={handleLogin}>
         <h2>Login</h2>
         <input
