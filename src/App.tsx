@@ -7,6 +7,7 @@ import Login from "./pages/auth/Login";
 import Orders from "./pages/orders/Orders";
 import Products from "./pages/products/Products";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Settings from "./pages/settings/Settings";
 import SignUp from "./pages/auth/SignUp";
 
 function App() {
@@ -19,22 +20,11 @@ function App() {
 
       <Route element={<AppLayout />}>
         <Route path="/dashboard" element={<Dashboard />} />
-        <Route
-          path="/products"
-          element={
-            <ProtectedRoute roles={["ADMIN"]}>
-              <Products />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/orders"
-          element={
-            <ProtectedRoute roles={["ADMIN"]}>
-              <Orders />
-            </ProtectedRoute>
-          }
-        />
+        <Route element={<ProtectedRoute roles={["ADMIN"]} />}>
+          <Route path="/products" element={<Products />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/settings" element={<Settings />} />
+        </Route>
       </Route>
     </Routes>
   );

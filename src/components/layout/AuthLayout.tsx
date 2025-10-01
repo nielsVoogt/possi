@@ -3,12 +3,9 @@ import { useAuth } from "../../context/useAuth";
 
 const AuthLayout = () => {
   const { loading, userData, companyData, user } = useAuth();
+  console.log(loading, userData, companyData, user);
   return (
     <div>
-      {JSON.stringify(loading)}
-      {JSON.stringify(userData)}
-      {JSON.stringify(companyData)}
-      {JSON.stringify(user)}
       <Outlet />
     </div>
   );

@@ -1,16 +1,19 @@
 import { auth } from "../../firebase";
+import { createCompany } from "../../services/company";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { useState } from "react";
 
 const SignUp = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [restaurantName, setRestaurantName] = useState("");
-  const [error, setError] = useState("");
+  const [companyName, setCompanyName] = useState("");
+  // const [error, setError] = useState("");
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+      // ADD USER TO FIREBASE
+
       const userCredential = await createUserWithEmailAndPassword(
         auth,
         email,
@@ -18,9 +21,10 @@ const SignUp = () => {
       );
 
       const user = userCredential.user;
-      console.log("user added", user);
-    } catch (err: any) {
-      setError(err.message);
+
+      await createCompany(companyName, user.uid);
+    } catch (err) {
+      console.error(err);
     }
   };
 
@@ -43,11 +47,11 @@ const SignUp = () => {
         <input
           type="text"
           placeholder="Restaurant name"
-          value={restaurantName}
-          onChange={(e) => setRestaurantName(e.target.value)}
+          value={companyName}
+          onChange={(e) => setCompanyName(e.target.value)}
         />
         <button type="submit">Sign Up</button>
-        {error && <p className="error">{error}</p>}
+        {/* {error && <p className="error">{error}</p>} */}
       </form>
     </div>
   );

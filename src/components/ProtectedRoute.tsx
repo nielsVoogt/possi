@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { Navigate, Outlet } from "react-router-dom";
 
 import { LoadingOverlay } from "@mantine/core";
@@ -11,9 +12,9 @@ const ProtectedRoute = ({
   roles?: string[];
   children?: React.ReactNode;
 }) => {
-  const { user, userData, loading } = useAuth();
+  const { user, userData, companyData, loading } = useAuth();
 
-  console.log(user, userData, loading);
+  console.log(user, userData, companyData, loading);
 
   if (loading) {
     console.log("loading triggered inside ProtectedRoute.tsx");
@@ -21,11 +22,11 @@ const ProtectedRoute = ({
   }
 
   if (!user && !loading) {
-    return <Navigate to="/login" />;
+    return <Navigate to="/login" replace />;
   }
 
   if (roles && !roles.some((role) => userData?.role?.includes(role))) {
-    return <Navigate to="/dashboard" />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   return children ? <>{children}</> : <Outlet />;
