@@ -1,5 +1,9 @@
 const Users = () => {
-  return <div>user management</div>;
+  return (
+    <div>
+      <button></button>
+    </div>
+  );
 };
 
 export default Users;

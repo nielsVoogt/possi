@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { Navigate, Outlet } from "react-router-dom";
 
 import { LoadingOverlay } from "@mantine/core";

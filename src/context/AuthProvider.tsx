@@ -23,20 +23,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       clearData();
       setAllDataLoaded(false);
       return;
-    } else {
-      loadData(user.uid);
     }
+
+    loadData(user.uid);
 
     async function loadData(uid: string) {
       console.log("I AM LOADING DATA");
 
       try {
-        const { company } = await fetchUserData(uid);
-        const companyData = await fetchCompanyData(company);
+        const { companyId } = await fetchUserData(uid);
+        const companyData = await fetchCompanyData(companyId);
 
-        const loggedInEmployee = companyData.employees.filter(
+        const loggedInEmployee = companyData.employees.find(
           (employee) => employee.userId === uid
-        )[0];
+        );
 
         setCompanyData(companyData);
         setUserData(loggedInEmployee);

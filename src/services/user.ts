@@ -24,7 +24,7 @@ async function createUser(name: string, companyId: string, userId: string) {
 
   await setDoc(userRef, {
     name,
-    company: companyId, // or link to actual company doc id
+    companyId, // or link to actual company doc id
     createdAt: serverTimestamp(),
   });
 
@@ -47,9 +47,7 @@ async function addUserToCompany(
 
   // 2. Update the user’s company
   const userRef = doc(db, "users", userId);
-  await updateDoc(userRef, {
-    company: companyId,
-  });
+  await updateDoc(userRef, { companyId });
 
   console.log(`User ${userId} added to company ${companyId} with role ${role}`);
 }

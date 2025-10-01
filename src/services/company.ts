@@ -8,9 +8,12 @@ import {
   setDoc,
   updateDoc,
 } from "firebase/firestore";
+import { getFunctions, httpsCallable } from "firebase/functions";
 
 import { createUser } from "./user";
 import { db } from "../firebase";
+
+const functions = getFunctions();
 
 async function fetchCompanyData(companyId: string) {
   try {
@@ -81,4 +84,27 @@ async function createCompany(companyName: string, userId: string) {
   }
 }
 
-export { fetchCompanyData, createCompany };
+async function createUserAndAddToCompany(
+  email: string,
+  password: string,
+  displayName: string,
+  companyId: string,
+  role: string
+) {
+  const createFn = httpsCallable(functions, "createUserAndAddToCompany");
+
+  try {
+    const result = await createFn({
+      email,
+      password,
+      displayName,
+      companyId,
+      role,
+    });
+    console.log("Created user and added to company:", result.data);
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}
+
+export { fetchCompanyData, createCompany, createUserAndAddToCompany };

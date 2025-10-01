@@ -1,5 +1,11 @@
+import Users from "./users/Users";
+
 const Settings = () => {
-  return <div>Settings</div>;
+  return (
+    <div>
+      <Users />
+    </div>
+  );
 };
 
 export default Settings;

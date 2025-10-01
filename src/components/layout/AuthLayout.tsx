@@ -6,6 +6,7 @@ const AuthLayout = () => {
   console.log(loading, userData, companyData, user);
   return (
     <div>
+      AUTHLAYOUT
       <Outlet />
     </div>
   );
