@@ -5,12 +5,13 @@ import { AuthContext } from "./AuthContext";
 import { fetchUserData } from "../services/user";
 import { fetchCompanyData } from "../services/company";
 import { LoadingOverlay } from "@mantine/core";
+import type { Company, Employee } from "../types/company";
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, loading] = useAuthState(auth);
 
-  const [userData, setUserData] = useState<null | any>(null);
-  const [companyData, setCompanyData] = useState<null | any>(null);
+  const [userData, setUserData] = useState<Employee | null>(null);
+  const [companyData, setCompanyData] = useState<Company | null>(null);
   const [allDataLoaded, setAllDataLoaded] = useState(false);
 
   const clearData = () => {
@@ -34,9 +35,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         const { companyId } = await fetchUserData(uid);
         const companyData = await fetchCompanyData(companyId);
 
-        const loggedInEmployee = companyData.employees.find(
-          (employee) => employee.userId === uid
-        );
+        const loggedInEmployee =
+          companyData.employees.find((employee) => employee.userId === uid) ??
+          null;
 
         setCompanyData(companyData);
         setUserData(loggedInEmployee);
