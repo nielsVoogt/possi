@@ -2,20 +2,21 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase";
 import { AuthContext } from "./AuthContext";
-import { fetchUserData } from "../services/user";
 import { fetchCompanyData } from "../services/company";
 import { LoadingOverlay } from "@mantine/core";
 import type { Company, Employee } from "../types/company";
+import { fetchUser } from "../services/user";
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, loading] = useAuthState(auth);
 
-  const [userData, setUserData] = useState<Employee | null>(null);
+  // const [userData, setUserData] = useState<Employee | null>(null);
+  const [currentEmployee, setCurrentEmployee] = useState<Employee | null>(null);
   const [companyData, setCompanyData] = useState<Company | null>(null);
   const [allDataLoaded, setAllDataLoaded] = useState(false);
 
   const clearData = () => {
-    setUserData(null);
+    setCurrentEmployee(null);
     setCompanyData(null);
   };
 
@@ -32,15 +33,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       console.log("I AM LOADING DATA");
 
       try {
-        const { companyId } = await fetchUserData(uid);
+        const { companyId } = await fetchUser(uid);
         const companyData = await fetchCompanyData(companyId);
 
         const loggedInEmployee =
-          companyData.employees.find((employee) => employee.userId === uid) ??
+          companyData.employees?.find((employee) => employee.userId === uid) ??
           null;
 
         setCompanyData(companyData);
-        setUserData(loggedInEmployee);
+        setCurrentEmployee(loggedInEmployee);
       } catch (e) {
         console.error(e);
       } finally {
@@ -58,12 +59,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       value={{
         user,
         loading: loading ?? allDataLoaded,
-        userData,
+        currentEmployee,
         companyData,
       }}
     >
       {JSON.stringify(allDataLoaded)}
-      {JSON.stringify(userData)}
+      {JSON.stringify(currentEmployee)}
       {JSON.stringify(companyData)}
       {JSON.stringify(user)}
 

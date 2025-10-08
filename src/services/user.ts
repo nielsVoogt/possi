@@ -1,14 +1,9 @@
-import {
-  collection,
-  getDoc,
-  serverTimestamp,
-  setDoc,
-} from "firebase/firestore";
-import { deleteDoc, doc, updateDoc } from "firebase/firestore";
+import { getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 
 import { db } from "../firebase";
+import { doc } from "firebase/firestore";
 
-async function fetchUserData(uid: string) {
+async function fetchUser(uid: string) {
   const userRef = doc(db, "users", uid);
   const userSnap = await getDoc(userRef);
 
@@ -32,42 +27,4 @@ async function createUser(name: string, companyId: string, userId: string) {
   return userRef.id;
 }
 
-async function addUserToCompany(
-  companyId: string,
-  userId: string,
-  role: string
-) {
-  // 1. Add user to company employees subcollection
-  const employeeRef = doc(collection(db, "companies", companyId, "employees"));
-  await setDoc(employeeRef, {
-    userId,
-    role,
-    createdAt: serverTimestamp(),
-  });
-
-  // 2. Update the user’s company
-  const userRef = doc(db, "users", userId);
-  await updateDoc(userRef, { companyId });
-
-  console.log(`User ${userId} added to company ${companyId} with role ${role}`);
-}
-
-async function removeUserFromCompany(
-  companyId: string,
-  employeeId: string,
-  userId: string
-) {
-  // 1. Remove from company employees subcollection
-  const employeeRef = doc(db, "companies", companyId, "employees", employeeId);
-  await deleteDoc(employeeRef);
-
-  // 2. Remove user
-  const userRef = doc(db, "users", userId);
-  await deleteDoc(userRef);
-
-  console.log(
-    `User ${userId} removed from company ${companyId} and user collection`
-  );
-}
-
-export { fetchUserData, addUserToCompany, removeUserFromCompany, createUser };
+export { fetchUser, createUser };

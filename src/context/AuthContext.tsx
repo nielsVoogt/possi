@@ -6,13 +6,13 @@ import { createContext } from "react";
 interface AuthContextValue {
   user: FirebaseAuthUser | null | undefined;
   loading: boolean;
-  userData: Employee | null; // This is weird <- Why is the user a employee?
+  currentEmployee: Employee | null;
   companyData: Company | null;
 }
 
 export const AuthContext = createContext<AuthContextValue>({
   user: undefined,
   loading: false,
-  userData: null,
+  currentEmployee: null,
   companyData: null,
 });

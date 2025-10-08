@@ -1,11 +1,12 @@
 import { Link, useNavigate } from "react-router-dom";
 
+import { ROLES } from "../types/roles";
 import { auth } from "../firebase";
 import { signOut } from "firebase/auth";
 import { useAuth } from "../context/useAuth";
 
 const Navbar = () => {
-  const { userData, user } = useAuth();
+  const { currentEmployee } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -16,7 +17,7 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        {userData?.role === "ADMIN" && (
+        {currentEmployee?.role === ROLES.ADMIN && (
           <ul className="nav-menu">
             <li className="nav-item">
               <Link to="/dashboard" className="nav-links">
@@ -40,11 +41,9 @@ const Navbar = () => {
             </li>
           </ul>
         )}
-        {user && (
-          <button className="logout-button" onClick={handleLogout}>
-            Logout
-          </button>
-        )}
+        <button className="logout-button" onClick={handleLogout}>
+          Logout
+        </button>
       </div>
     </nav>
   );

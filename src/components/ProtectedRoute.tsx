@@ -4,16 +4,15 @@ import { LoadingOverlay } from "@mantine/core";
 import React from "react";
 import { useAuth } from "../context/useAuth";
 
-const ProtectedRoute = ({
-  roles,
-  children,
-}: {
+interface ProtectedRouteProps {
   roles?: string[];
   children?: React.ReactNode;
-}) => {
-  const { user, userData, companyData, loading } = useAuth();
+}
 
-  console.log(user, userData, companyData, loading);
+const ProtectedRoute = ({ roles, children }: ProtectedRouteProps) => {
+  const { user, currentEmployee, companyData, loading } = useAuth();
+
+  console.log(user, currentEmployee, companyData, loading);
 
   if (loading) {
     console.log("loading triggered inside ProtectedRoute.tsx");
@@ -24,7 +23,7 @@ const ProtectedRoute = ({
     return <Navigate to="/login" replace />;
   }
 
-  if (roles && !roles.some((role) => userData?.role?.includes(role))) {
+  if (roles && !roles.some((role) => currentEmployee?.role?.includes(role))) {
     return <Navigate to="/dashboard" replace />;
   }
 

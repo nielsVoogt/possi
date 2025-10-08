@@ -10,11 +10,12 @@ import {
   setDoc,
   updateDoc,
 } from "firebase/firestore";
-import { addUserToCompany, createUser } from "./user";
+import { createUser } from "./user";
 import { auth, db } from "../firebase";
 
 import { ROLES, type Role } from "../types/roles";
 import { createUserWithEmailAndPassword } from "firebase/auth";
+import { addEmployee } from "./employee";
 
 async function fetchCompanyEmployees(companyId: string): Promise<Employee[]> {
   try {
@@ -49,7 +50,7 @@ async function fetchCompany(companyId: string): Promise<Company> {
   }
 }
 
-async function fetchCompanyData(companyId: string) {
+async function fetchCompanyData(companyId: string): Promise<Company> {
   try {
     const [company, employees] = await Promise.all([
       fetchCompany(companyId),
@@ -79,24 +80,11 @@ async function createCompany(
 
     const companyId = companyRef.id;
 
-    console.log("Created company with ID:", companyId);
+    // console.log("Created company with ID:", companyId);
 
     await createUser("test username", companyId, userId);
-
-    // 2️⃣ Add creating user to company's employees subcollection
-    const employeeRef = doc(
-      collection(db, "companies", companyId, "employees")
-    );
-
-    await setDoc(employeeRef, {
-      userId,
-      role: ROLES.ADMIN,
-      createdAt: serverTimestamp(),
-    });
-
-    await updateDoc(companyRef, {
-      adminId: userId,
-    });
+    await addEmployee({ companyId, userId, role: ROLES.ADMIN });
+    await updateDoc(companyRef, { adminId: userId });
 
     console.log(`Added user ${userId} as 'ADMIN' in company ${companyId}`);
 
@@ -151,7 +139,7 @@ async function signUpWithInvite(
   const uid = userCred.user.uid;
 
   // Add to company employees
-  await addUserToCompany(companyId, uid, role);
+  await addEmployee({ companyId, userId: uid, role });
 
   // Mark invite as used
   await deleteDoc(inviteRef);
