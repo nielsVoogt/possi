@@ -8,7 +8,6 @@ import {
   getDocs,
   serverTimestamp,
   setDoc,
-  updateDoc,
 } from "firebase/firestore";
 import { createUser } from "./user";
 import { auth, db } from "../firebase";
@@ -75,16 +74,14 @@ async function createCompany(
     // 1️⃣ Create company
     const companyRef = await addDoc(collection(db, "companies"), {
       companyName,
+      adminId: userId,
       createdAt: serverTimestamp(),
     });
 
     const companyId = companyRef.id;
 
-    // console.log("Created company with ID:", companyId);
-
-    await createUser("test username", companyId, userId);
+    await createUser({ companyId, userId });
     await addEmployee({ companyId, userId, role: ROLES.ADMIN });
-    await updateDoc(companyRef, { adminId: userId });
 
     console.log(`Added user ${userId} as 'ADMIN' in company ${companyId}`);
 
@@ -136,15 +133,15 @@ async function signUpWithInvite(
 
   // Create Firebase Auth user
   const userCred = await createUserWithEmailAndPassword(auth, email, password);
-  const uid = userCred.user.uid;
+  const userId = userCred.user.uid;
 
-  // Add to company employees
-  await addEmployee({ companyId, userId: uid, role });
+  await createUser({ companyId, userId });
+  await addEmployee({ companyId, userId, role });
 
   // Mark invite as used
   await deleteDoc(inviteRef);
 
-  return { uid, role, companyId };
+  return { userId, role, companyId };
 }
 
 export { fetchCompanyData, createCompany, createInvite, signUpWithInvite };

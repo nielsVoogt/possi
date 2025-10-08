@@ -14,17 +14,29 @@ async function fetchUser(uid: string) {
   }
 }
 
-async function createUser(name: string, companyId: string, userId: string) {
-  const userRef = doc(db, "users", userId);
+// User is just a reference table for storing the associated company
 
-  await setDoc(userRef, {
-    name,
-    companyId, // or link to actual company doc id
-    createdAt: serverTimestamp(),
-  });
+async function createUser({
+  companyId,
+  userId,
+}: {
+  companyId: string;
+  userId: string;
+}) {
+  try {
+    const userRef = doc(db, "users", userId);
 
-  console.log(`User ${userRef.id} added to users`);
-  return userRef.id;
+    await setDoc(userRef, {
+      companyId, // or link to actual company doc id
+      createdAt: serverTimestamp(),
+    });
+
+    console.log(`User ${userRef.id} added to users`);
+    return userRef.id;
+  } catch (error) {
+    console.error("Error creating user", error);
+    throw error;
+  }
 }
 
 export { fetchUser, createUser };

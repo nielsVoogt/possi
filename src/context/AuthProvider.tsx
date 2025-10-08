@@ -6,14 +6,16 @@ import { fetchCompanyData } from "../services/company";
 import { LoadingOverlay } from "@mantine/core";
 import type { Company, Employee } from "../types/company";
 import { fetchUser } from "../services/user";
+import { useNavigate } from "react-router-dom";
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, loading] = useAuthState(auth);
 
-  // const [userData, setUserData] = useState<Employee | null>(null);
   const [currentEmployee, setCurrentEmployee] = useState<Employee | null>(null);
   const [companyData, setCompanyData] = useState<Company | null>(null);
-  const [allDataLoaded, setAllDataLoaded] = useState(false);
+  const [fetchingData, setFetchingData] = useState(false);
+
+  const navigate = useNavigate();
 
   const clearData = () => {
     setCurrentEmployee(null);
@@ -22,8 +24,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (!user) {
+      console.log("There is no user, navigating to login");
+
       clearData();
-      setAllDataLoaded(false);
+      setFetchingData(false);
+      navigate("/login");
+
       return;
     }
 
@@ -45,25 +51,26 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       } catch (e) {
         console.error(e);
       } finally {
-        setAllDataLoaded(true);
+        setFetchingData(true);
       }
     }
-  }, [user]);
+  }, [navigate, user]);
 
-  if (!allDataLoaded) {
-    return <LoadingOverlay visible={true} />;
+  const isLoading = loading || !fetchingData;
+
+  if (isLoading) {
+    return <LoadingOverlay visible />;
   }
 
   return (
     <AuthContext.Provider
       value={{
         user,
-        loading: loading ?? allDataLoaded,
+        loading: isLoading,
         currentEmployee,
         companyData,
       }}
     >
-      {JSON.stringify(allDataLoaded)}
       {JSON.stringify(currentEmployee)}
       {JSON.stringify(companyData)}
       {JSON.stringify(user)}
