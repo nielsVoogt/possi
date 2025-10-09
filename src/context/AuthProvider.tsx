@@ -24,11 +24,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (!user) {
-      console.log("There is no user, navigating to login");
-
       clearData();
       setFetchingData(false);
-      navigate("/login");
 
       return;
     }

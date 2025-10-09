@@ -8,13 +8,14 @@ import {
   getDocs,
   serverTimestamp,
   setDoc,
+  updateDoc,
 } from "firebase/firestore";
-import { createUser } from "./user";
 import { auth, db } from "../firebase";
 
 import { ROLES, type Role } from "../types/roles";
-import { createUserWithEmailAndPassword } from "firebase/auth";
 import { addEmployee } from "./employee";
+import { createUser } from "./user";
+import { createUserWithEmailAndPassword } from "firebase/auth";
 
 async function fetchCompanyEmployees(companyId: string): Promise<Employee[]> {
   try {
@@ -44,7 +45,7 @@ async function fetchCompany(companyId: string): Promise<Company> {
 
     return company;
   } catch (error) {
-    console.error("Error fetching company employees:", error);
+    console.error("Error fetching company:", error);
     throw error;
   }
 }
@@ -80,11 +81,6 @@ async function createCompany(
 
     const companyId = companyRef.id;
 
-    await createUser({ companyId, userId });
-    await addEmployee({ companyId, userId, role: ROLES.ADMIN });
-
-    console.log(`Added user ${userId} as 'ADMIN' in company ${companyId}`);
-
     return companyId;
   } catch (error) {
     console.error("Error creating company and adding employee:", error);
@@ -95,17 +91,27 @@ async function createCompany(
 async function createInvite({
   companyId,
   role,
+  name
 }: {
   companyId: string;
-  role: Role;
+  role: Role,
+  name: string,
 }): Promise<string> {
   try {
     const inviteCode = Math.random().toString(36).substring(2, 8).toUpperCase(); // e.g. "A1B2C3" // <---- THIS NEEDS IMPROVEMENT
     const inviteRef = doc(db, "invites", inviteCode);
 
-    await setDoc(inviteRef, {
-      role,
+    const employeeId = await addEmployee({
+      name,
       companyId,
+      role,
+      inviteCode,
+      userId: "", // no userId yet
+    });
+
+    await setDoc(inviteRef, {
+      companyId,
+      employeeId,
       createdAt: serverTimestamp(),
     });
 
@@ -129,19 +135,29 @@ async function signUpWithInvite(
     throw new Error("Invalid or expired invite code");
   }
 
-  const { role, companyId } = inviteSnap.data();
+  const { employeeId, companyId } = inviteSnap.data();
 
   // Create Firebase Auth user
   const userCred = await createUserWithEmailAndPassword(auth, email, password);
   const userId = userCred.user.uid;
 
   await createUser({ companyId, userId });
-  await addEmployee({ companyId, userId, role });
+  const employeeRef = doc(db, "companies", companyId, "employees", employeeId);
 
-  // Mark invite as used
+  await updateDoc(employeeRef, {
+    userId,
+    inviteCode: "",
+  });
+
   await deleteDoc(inviteRef);
 
-  return { userId, role, companyId };
+  return { userId, companyId };
 }
 
-export { fetchCompanyData, createCompany, createInvite, signUpWithInvite };
+export {
+  fetchCompanyData,
+  createCompany,
+  createInvite,
+  signUpWithInvite,
+  fetchCompanyEmployees,
+};

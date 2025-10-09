@@ -1,17 +1,37 @@
+import { Button, Checkbox, LoadingOverlay, TextInput } from "@mantine/core";
+
+import { ROLES } from "../../types/roles";
+import { addEmployee } from "../../services/employee";
 import { auth } from "../../firebase";
 import { createCompany } from "../../services/company";
+import { createUser } from "../../services/user";
 import { createUserWithEmailAndPassword } from "firebase/auth";
+import { useForm } from "@mantine/form";
 import { useState } from "react";
 
 const SignUp = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [companyName, setCompanyName] = useState("");
-  // const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSignUp = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const form = useForm({
+    mode: "uncontrolled",
+    initialValues: {
+      email: "",
+      password: "",
+      companyName: "",
+      name: "",
+      termsOfService: false,
+    },
+
+    validate: {
+      email: (value) => (/^\S+@\S+$/.test(value) ? null : "Invalid email"),
+    },
+  });
+
+  const handleSubmit = async (values: typeof form.values) => {
     try {
+      setLoading(true);
+      const { email, password, companyName, name } = values;
+
       // ADD USER TO FIREBASE
 
       const userCredential = await createUserWithEmailAndPassword(
@@ -20,40 +40,66 @@ const SignUp = () => {
         password
       );
 
-      const user = userCredential.user;
+      const userId = userCredential.user.uid;
+      const companyId = await createCompany(companyName, userId);
 
-      await createCompany(companyName, user.uid);
+      await createUser({ companyId, userId });
+      await addEmployee({ name, companyId, userId, role: ROLES.ADMIN });
+
+      setLoading(false);
+
+      console.log("success");
     } catch (err) {
       console.error(err);
     }
   };
 
   return (
-    <div className="login-container">
-      <form className="login-form" onSubmit={handleSignUp}>
-        <h2>Sign Up</h2>
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <input
-          type="text"
-          placeholder="Restaurant name"
-          value={companyName}
-          onChange={(e) => setCompanyName(e.target.value)}
-        />
-        <button type="submit">Sign Up</button>
-        {/* {error && <p className="error">{error}</p>} */}
-      </form>
-    </div>
+    <form onSubmit={form.onSubmit(handleSubmit)}>
+      <LoadingOverlay visible={loading} />
+
+      <h2>Sign Up</h2>
+      <TextInput
+        withAsterisk
+        type="text"
+        label="Restaurant name"
+        placeholder="Restaurant name"
+        {...form.getInputProps("companyName")}
+      />
+
+      <TextInput
+        withAsterisk
+        type="text"
+        label="Name"
+        placeholder="Name"
+        {...form.getInputProps("name")}
+      />
+
+      <TextInput
+        withAsterisk
+        label="Email"
+        placeholder="your@email.com"
+        {...form.getInputProps("email")}
+      />
+
+      <TextInput
+        withAsterisk
+        type="password"
+        label="Password"
+        placeholder="Password"
+        {...form.getInputProps("password")}
+      />
+
+      <Checkbox
+        mt="md"
+        label="I agree to sell my privacy"
+        {...form.getInputProps("termsOfService", { type: "checkbox" })}
+      />
+
+      <Button type="submit" disabled={!form.values.termsOfService}>
+        Sign Up
+      </Button>
+    </form>
   );
 };
 
