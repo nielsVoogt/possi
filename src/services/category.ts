@@ -12,7 +12,7 @@ async function addCategory({
   name: string;
   color: string;
   companyId: string;
-}): Promise<void> {
+}): Promise<string> {
   try {
     const categoryRef = doc(
       collection(db, "companies", companyId, "categories")
@@ -25,9 +25,8 @@ async function addCategory({
       createdAt: serverTimestamp(),
     });
 
-    console.log(
-      `Category ${name} added to company ${companyId}`
-    );
+    return categoryRef.id;
+
   } catch (error) {
     console.error("Error adding caetegory:", error);
     throw error;

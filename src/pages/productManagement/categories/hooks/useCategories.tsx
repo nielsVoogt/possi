@@ -7,7 +7,7 @@ import { useAuth } from "../../../../context/useAuth";
 
 const useCategories = () => {
   const { companyData } = useAuth();
-  const [categories, setCategoriess] = useState<Category[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<FirestoreError | null>(null);
 
@@ -32,7 +32,7 @@ const useCategories = () => {
           id: doc.id,
           ...doc.data(),
         })) as unknown as Category[];
-        setCategoriess(updatedCategories);
+        setCategories(updatedCategories);
         setLoading(false);
       },
       (err) => {

@@ -1,6 +1,7 @@
 import type { Category } from "../../../../types/category";
 import { LoadingOverlay } from "@mantine/core";
 import useCategories from "../hooks/useCategories";
+import { useProductManagement } from "../../context/useProductManagement";
 
 const CategoryList = ({
   onCategorySelect,
@@ -8,6 +9,13 @@ const CategoryList = ({
   onCategorySelect: (_: Category) => void;
 }) => {
   const { categories, loading } = useCategories();
+  const { setActiveCategoryId } = useProductManagement();
+
+  const handleOnEditClick =
+    (category: Category) => (e: React.MouseEvent<HTMLButtonElement>) => {
+      e.stopPropagation();
+      onCategorySelect(category);
+    };
 
   return (
     <div>
@@ -18,9 +26,13 @@ const CategoryList = ({
       {categories.length === 0 && <div>No categories found.</div>}
 
       {categories?.map((category: Category) => (
-        <div key={category.id} style={{ backgroundColor: category.color }}>
+        <div
+          key={category.id}
+          style={{ backgroundColor: category.color }}
+          onClick={() => category.id && setActiveCategoryId(category.id)}
+        >
           <div>{category.name}</div>
-          <button onClick={() => onCategorySelect(category)}>Edit</button>
+          <button onClick={handleOnEditClick(category)}>Edit</button>
         </div>
       ))}
     </div>

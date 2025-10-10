@@ -26,6 +26,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (!user) {
       clearData();
       setFetchingData(false);
+      console.log("NO USER");
 
       return;
     }
@@ -68,10 +69,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         companyData,
       }}
     >
-      {JSON.stringify(currentEmployee)}
-      {JSON.stringify(companyData)}
-      {JSON.stringify(user)}
-
       {children}
     </AuthContext.Provider>
   );

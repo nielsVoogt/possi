@@ -9,7 +9,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { useForm } from "@mantine/form";
 import { useState } from "react";
 
-const SignUp = () => {
+const Register = () => {
   const [loading, setLoading] = useState(false);
 
   const form = useForm({
@@ -103,4 +103,4 @@ const SignUp = () => {
   );
 };
 
-export default SignUp;
+export default Register;

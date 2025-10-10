@@ -12,8 +12,6 @@ const Categories = () => {
     null
   );
 
-  console.log("selectedCategory", selectedCategory);
-
   useEffect(() => {
     if (selectedCategory) {
       open();

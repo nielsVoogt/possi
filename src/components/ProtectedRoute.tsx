@@ -16,6 +16,7 @@ const ProtectedRoute = ({ roles, children }: ProtectedRouteProps) => {
 
   if (loading) {
     console.log("loading triggered inside ProtectedRoute.tsx");
+    // eslint-disable-next-line no-debugger
     debugger;
     return <LoadingOverlay visible={true} />;
   }

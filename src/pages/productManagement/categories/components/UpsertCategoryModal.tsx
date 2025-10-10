@@ -1,11 +1,4 @@
-import {
-  Button,
-  ColorInput,
-  Modal,
-  NumberInput,
-  Select,
-  TextInput,
-} from "@mantine/core";
+import { Button, ColorInput, Modal, Select, TextInput } from "@mantine/core";
 import { addCategory, updateCategory } from "../../../../services/category";
 
 import type { Category } from "../../../../types/category";
@@ -13,6 +6,7 @@ import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../../context/useAuth";
 import { useEffect } from "react";
 import { useForm } from "@mantine/form";
+import { useProductManagement } from "../../context/useProductManagement";
 
 interface UpsertCategoryModalProps {
   opened: boolean;
@@ -26,6 +20,7 @@ const UpsertCategoryModal = ({
   category,
 }: UpsertCategoryModalProps) => {
   const { companyData } = useAuth();
+  const { setActiveCategoryId } = useProductManagement();
 
   const form = useForm({
     initialValues: {
@@ -50,7 +45,11 @@ const UpsertCategoryModal = ({
           categoryId: category.id,
         });
       } else {
-        await addCategory({ ...values, companyId: companyData.id });
+        const categoryId = await addCategory({
+          ...values,
+          companyId: companyData.id,
+        });
+        setActiveCategoryId(categoryId);
       }
 
       showNotification({
@@ -72,7 +71,11 @@ const UpsertCategoryModal = ({
 
   useEffect(() => {
     if (category) {
-      form.setValues({ name: category.name, color: category.color });
+      form.setValues({
+        name: category.name,
+        color: category.color,
+        vatRate: String(category.vatRate),
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [category]);
