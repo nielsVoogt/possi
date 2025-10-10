@@ -1,4 +1,11 @@
-import { Button, ColorInput, Modal, TextInput } from "@mantine/core";
+import {
+  Button,
+  ColorInput,
+  Modal,
+  NumberInput,
+  Select,
+  TextInput,
+} from "@mantine/core";
 import { addCategory, updateCategory } from "../../../../services/category";
 
 import type { Category } from "../../../../types/category";
@@ -24,6 +31,7 @@ const UpsertCategoryModal = ({
     initialValues: {
       name: "",
       color: "",
+      vatRate: "21",
     },
 
     validate: {
@@ -77,12 +85,26 @@ const UpsertCategoryModal = ({
         title={category ? "Edit category" : "Create category"}
       >
         <form onSubmit={form.onSubmit(handleSubmit)}>
-          {category?.id}
           <TextInput
             withAsterisk
             label="Name"
             placeholder="Naam"
             {...form.getInputProps("name")}
+          />
+
+          <Select
+            label="BTW tarief"
+            {...form.getInputProps("vatRate")}
+            data={[
+              {
+                label: "21%",
+                value: "21",
+              },
+              {
+                label: "9%",
+                value: "9",
+              },
+            ]}
           />
 
           <ColorInput

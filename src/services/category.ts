@@ -3,10 +3,12 @@ import { collection, doc, serverTimestamp, setDoc, updateDoc } from "firebase/fi
 import { db } from "../firebase";
 
 async function addCategory({
+  vatRate,
   name,
   color,
   companyId 
 }: {
+  vatRate: string
   name: string;
   color: string;
   companyId: string;
@@ -17,6 +19,7 @@ async function addCategory({
     );
 
     await setDoc(categoryRef, {
+      vatRate: Number(vatRate),
       name,
       color,
       createdAt: serverTimestamp(),
@@ -32,12 +35,14 @@ async function addCategory({
 }
 
 async function updateCategory({
+  vatRate,
   categoryId,
   name,
   color,
   companyId 
 }: {
-  categoryId:string
+  vatRate: string
+  categoryId: string
   name: string;
   color: string;
   companyId: string;
@@ -46,6 +51,7 @@ async function updateCategory({
     const categoryRef = doc(db, "companies", companyId, "categories", categoryId)
 
     await updateDoc(categoryRef, {
+      vatRate: Number(vatRate),
       name,
       color,
     });

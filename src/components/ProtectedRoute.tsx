@@ -16,6 +16,7 @@ const ProtectedRoute = ({ roles, children }: ProtectedRouteProps) => {
 
   if (loading) {
     console.log("loading triggered inside ProtectedRoute.tsx");
+    debugger;
     return <LoadingOverlay visible={true} />;
   }
 

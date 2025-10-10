@@ -6,4 +6,5 @@ export interface Category {
   name: string;
   color: string;
   productCount?: number;
+  vatRate: number;
 }
