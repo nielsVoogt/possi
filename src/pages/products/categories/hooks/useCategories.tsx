@@ -1,13 +1,13 @@
 import { FirestoreError, collection, onSnapshot } from "firebase/firestore";
 import { useEffect, useState } from "react";
 
-import type { Employee } from "../../../../types/company";
+import type { Category } from "../../../../types/category";
 import { db } from "../../../../firebase";
 import { useAuth } from "../../../../context/useAuth";
 
-const useEmployees = () => {
+const useCategories = () => {
   const { companyData } = useAuth();
-  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [categories, setCategoriess] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<FirestoreError | null>(null);
 
@@ -17,26 +17,26 @@ const useEmployees = () => {
       return;
     }
 
-    const employeesRef = collection(
+    const categoriesRef = collection(
       db,
       "companies",
       companyData.id,
-      "employees"
+      "categories"
     );
 
     setLoading(true);
     const unsubscribe = onSnapshot(
-      employeesRef,
+      categoriesRef,
       (snapshot) => {
-        const updatedEmployees = snapshot.docs.map((doc) => ({
+        const updatedCategories = snapshot.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),
-        })) as unknown as Employee[];
-        setEmployees(updatedEmployees);
+        })) as unknown as Category[];
+        setCategoriess(updatedCategories);
         setLoading(false);
       },
       (err) => {
-        console.error("Error fetching employees:", err);
+        console.error("Error fetching categories:", err);
         setError(err);
         setLoading(false);
       }
@@ -45,7 +45,7 @@ const useEmployees = () => {
     return () => unsubscribe();
   }, [companyData?.id]);
 
-  return { employees, loading, error };
+  return { categories, loading, error };
 };
 
-export default useEmployees;
+export default useCategories;

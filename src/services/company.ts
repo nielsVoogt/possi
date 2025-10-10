@@ -12,7 +12,7 @@ import {
 } from "firebase/firestore";
 import { auth, db } from "../firebase";
 
-import { ROLES, type Role } from "../types/roles";
+import { type Role } from "../types/roles";
 import { addEmployee } from "./employee";
 import { createUser } from "./user";
 import { createUserWithEmailAndPassword } from "firebase/auth";

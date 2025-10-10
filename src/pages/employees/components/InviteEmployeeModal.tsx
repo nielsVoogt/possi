@@ -1,11 +1,8 @@
 import { Button, Modal, Radio, TextInput } from "@mantine/core";
-import {
-  createInvite,
-  fetchCompanyEmployees,
-} from "../../../../services/company";
 
-import { ROLES } from "../../../../types/roles";
-import { useAuth } from "../../../../context/useAuth";
+import { ROLES } from "../../../types/roles";
+import { createInvite } from "../../../services/company";
+import { useAuth } from "../../../context/useAuth";
 import { useForm } from "@mantine/form";
 
 interface InviteEmployeeModalProps {
@@ -40,8 +37,7 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
       });
 
       alert(`Invite code created: ${inviteCode}`);
-
-      await fetchCompanyEmployees(companyData.id);
+      close();
     } catch (err) {
       console.log("Something went wrong:", err);
     }
