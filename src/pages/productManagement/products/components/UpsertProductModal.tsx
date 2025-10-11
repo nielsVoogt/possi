@@ -66,26 +66,23 @@ const UpsertProductModal = ({
 
       const { name, price, allergens, description } = values;
 
+      const payload = {
+        name,
+        price,
+        allergens,
+        description,
+        categoryId: activeCategoryId,
+        companyId: companyData.id,
+        vatRate: activeCategory?.vatRate,
+      };
+
       if (product && product.id) {
         await updateProduct({
-          name,
-          price,
-          allergens,
-          description,
-          vatRate: activeCategory?.vatRate,
           productId: product.id,
-          categoryId: activeCategoryId,
-          companyId: companyData.id,
+          ...payload,
         });
       } else {
-        await addProduct({
-          name,
-          price,
-          allergens,
-          description,
-          categoryId: activeCategoryId,
-          companyId: companyData.id,
-        });
+        await addProduct({ ...payload });
       }
 
       showNotification({
@@ -119,53 +116,51 @@ const UpsertProductModal = ({
   };
 
   return (
-    <>
-      <Modal
-        opened={opened}
-        onClose={handleClose}
-        title={product ? "Edit product" : "Create product"}
-      >
-        <form onSubmit={form.onSubmit(handleSubmit)}>
-          <div className="space-y-3 mb-5">
-            <TextInput
-              {...form.getInputProps("name")}
-              placeholder="Naam"
-              withAsterisk
-              label="Name"
-            />
+    <Modal
+      opened={opened}
+      onClose={handleClose}
+      title={product ? "Edit product" : "Create product"}
+    >
+      <form onSubmit={form.onSubmit(handleSubmit)}>
+        <div className="space-y-3 mb-5">
+          <TextInput
+            {...form.getInputProps("name")}
+            placeholder="Naam"
+            withAsterisk
+            label="Name"
+          />
 
-            <NumberInput
-              {...form.getInputProps("price")}
-              label="Prijs ex. BTW"
-              placeholder="00.00"
-              hideControls
-              prefix="€"
-            />
+          <NumberInput
+            {...form.getInputProps("price")}
+            label="Prijs ex. BTW"
+            placeholder="00.00"
+            hideControls
+            prefix="€"
+          />
 
-            <Textarea
-              {...form.getInputProps("description")}
-              label="Description"
-            />
+          <Textarea
+            {...form.getInputProps("description")}
+            label="Description"
+          />
 
-            <Input.Wrapper label="Allergenen">
-              <AllergensMultiselect form={form} />
-            </Input.Wrapper>
+          <Input.Wrapper label="Allergenen">
+            <AllergensMultiselect form={form} />
+          </Input.Wrapper>
 
-            <Switch
-              defaultChecked
-              {...form.getInputProps("isOrderable")}
-              label="Product is bestelbaar"
-              withThumbIndicator={false}
-              color="green"
-            />
-          </div>
+          <Switch
+            defaultChecked
+            {...form.getInputProps("isOrderable")}
+            label="Product is bestelbaar"
+            withThumbIndicator={false}
+            color="green"
+          />
+        </div>
 
-          <Button type="submit">
-            {product ? "Update product" : "Create product"}
-          </Button>
-        </form>
-      </Modal>
-    </>
+        <Button type="submit">
+          {product ? "Update product" : "Create product"}
+        </Button>
+      </form>
+    </Modal>
   );
 };
 
