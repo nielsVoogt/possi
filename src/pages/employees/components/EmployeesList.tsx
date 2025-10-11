@@ -1,4 +1,4 @@
-import type { Employee } from "../../../types/company";
+import type { Employee } from "../../../types/employee";
 import { LoadingOverlay } from "@mantine/core";
 import { ROLES } from "../../../types/roles";
 import useEmployees from "../hooks/useEmployees";
@@ -20,6 +20,7 @@ const EmployeesList = () => {
         filteredEmployees.map((employee: Employee) => (
           <div key={employee.userId}>
             <div>{employee.name}</div>
+            <div>{employee.email}</div>
             <div>{employee.userId === "" && "INVITED"}</div>
           </div>
         ))}

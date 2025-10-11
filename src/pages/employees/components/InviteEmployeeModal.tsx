@@ -1,7 +1,7 @@
 import { Button, Modal, Radio, TextInput } from "@mantine/core";
 
 import { ROLES } from "../../../types/roles";
-import { createInvite } from "../../../services/company";
+import { createInvite } from "../../../services/invite";
 import { useAuth } from "../../../context/useAuth";
 import { useForm } from "@mantine/form";
 
@@ -18,21 +18,23 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
     initialValues: {
       name: "",
       role: ROLES.SERVICE,
+      email: "",
     },
-
     validate: {
+      email: (value) => (/^\S+@\S+$/.test(value) ? null : "Invalid email"),
       name: (value) => (value ? null : "Name is required"),
     },
   });
 
   const handleSubmit = async (values: typeof form.values) => {
     try {
-      const { name, role } = values;
+      const { name, role, email } = values;
       if (!companyData || !companyData.id) return;
 
       const inviteCode = await createInvite({
         name,
         role,
+        email,
         companyId: companyData.id,
       });
 
@@ -54,9 +56,16 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
             {...form.getInputProps("name")}
           />
 
+          <TextInput
+            withAsterisk
+            label="Email"
+            placeholder="your@email.com"
+            {...form.getInputProps("email")}
+          />
+
           <Radio.Group name="Role" label="Role" {...form.getInputProps("role")}>
-            <Radio value={ROLES.KITCHEN} label="Kitchen" />
             <Radio value={ROLES.SERVICE} label="Service" />
+            <Radio value={ROLES.KITCHEN} label="Kitchen" />
           </Radio.Group>
 
           <Button type="submit">sdd</Button>

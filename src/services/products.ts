@@ -11,12 +11,14 @@ import {
 import { db } from "../firebase";
 
 interface AddAndUpdateProductParams {
+  productId?: string;
   name: string;
   price: string;
   allergens: string[];
   description: string;
   categoryId: string;
   companyId: string;
+  vatRate?: number;
 }
 
 async function addProduct({
@@ -26,6 +28,7 @@ async function addProduct({
   allergens,
   companyId,
   description,
+  vatRate,
 }: AddAndUpdateProductParams): Promise<string> {
   try {
     const productRef = doc(collection(db, "companies", companyId, "products"));
@@ -35,6 +38,7 @@ async function addProduct({
       price,
       allergens,
       description,
+      vatRate: Number(vatRate),
       createdAt: serverTimestamp(),
     });
 
@@ -50,7 +54,7 @@ async function addProduct({
 }
 
 async function updateProduct({
-  categoryId,
+  productId,
   name,
   price,
   allergens,
@@ -58,14 +62,15 @@ async function updateProduct({
   description,
 }: AddAndUpdateProductParams): Promise<void> {
   try {
-    const productRef = doc(
-      db,
-      "companies",
-      companyId,
-      "categories",
-      categoryId
-    );
-    await updateDoc(productRef, { name, price, allergens, description });
+    if (!productId) throw new Error("Product ID is required for update");
+
+    const productRef = doc(db, "companies", companyId, "products", productId);
+    await updateDoc(productRef, {
+      name,
+      price,
+      allergens,
+      description,
+    });
 
     console.log(`Product ${name} added to company ${companyId}`);
   } catch (error) {

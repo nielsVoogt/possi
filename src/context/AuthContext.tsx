@@ -1,5 +1,5 @@
-import type { Company, Employee } from "../types/company";
-
+import type { Company } from "../types/company";
+import type { Employee } from "../types/employee";
 import type { User as FirebaseAuthUser } from "firebase/auth";
 import { createContext } from "react";
 

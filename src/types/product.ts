@@ -9,7 +9,7 @@ export interface Product {
   allergens: Allergen[];
   description: string;
   isOrderable: boolean;
-
+  vatRate?: number;
 }
 
 export const ALLERGENS = {
@@ -26,7 +26,7 @@ export const ALLERGENS = {
   CELERY: "CELERY",
   SULPHITES: "SULPHITES",
   LUPIN: "LUPIN",
-  MOLLUSKS: "MOLLUSKS"
+  MOLLUSKS: "MOLLUSKS",
 } as const;
 
 export type Allergen = keyof typeof ALLERGENS;

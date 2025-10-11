@@ -44,7 +44,7 @@ const Register = () => {
       const companyId = await createCompany(companyName, userId);
 
       await createUser({ companyId, userId });
-      await addEmployee({ name, companyId, userId, role: ROLES.ADMIN });
+      await addEmployee({ name, email, companyId, userId, role: ROLES.ADMIN });
 
       setLoading(false);
 

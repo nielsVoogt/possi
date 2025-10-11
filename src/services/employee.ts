@@ -3,19 +3,23 @@ import { deleteDoc, doc } from "firebase/firestore";
 
 import { db } from "../firebase";
 
+interface AddEmployeeParams {
+  name: string;
+  companyId: string;
+  email: string;
+  userId: string;
+  role: string;
+  inviteCode?: string;
+}
+
 async function addEmployee({
   name,
   companyId,
   userId,
   role,
+  email,
   inviteCode,
-}: {
-  name: string;
-  companyId: string;
-  userId: string;
-  role: string;
-  inviteCode?: string;
-}) {
+}: AddEmployeeParams) {
   try {
     const employeeRef = doc(
       collection(db, "companies", companyId, "employees")
@@ -25,6 +29,7 @@ async function addEmployee({
       name,
       userId,
       role,
+      email,
       createdAt: serverTimestamp(),
       inviteCode: inviteCode || null,
     });

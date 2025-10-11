@@ -1,6 +1,6 @@
 import { Button, TextInput } from "@mantine/core";
 
-import { signUpWithInvite } from "../../services/company";
+import { signUpWithInvite } from "../../services/invite";
 import { useForm } from "@mantine/form";
 import { useState } from "react";
 
@@ -23,7 +23,7 @@ const Join = () => {
   const handleSubmit = async (values: typeof form.values) => {
     try {
       const { email, password, inviteCode } = values;
-      const result = await signUpWithInvite(email, password, inviteCode);
+      const result = await signUpWithInvite({ email, password, inviteCode });
       console.log("result", result);
     } catch (err) {
       setError(`Something went wrong: ${err}`);

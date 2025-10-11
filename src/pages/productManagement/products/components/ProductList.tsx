@@ -63,6 +63,7 @@ const ProductList = ({
       {products?.map((product: Product) => (
         <div key={product.id}>
           <div>{product.name}</div>
+          <div>{JSON.stringify(product.allergens)}</div>
           <button onClick={handleOnEditClick(product)}>Edit</button>
           <button onClick={handleOnDeleteProductClick(product)}>Delete?</button>
         </div>

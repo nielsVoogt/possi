@@ -36,7 +36,7 @@ const UpsertProductModal = ({
   close,
   product,
 }: UpsertProductModalProps) => {
-  const { activeCategoryId } = useProductManagement();
+  const { activeCategoryId, activeCategory } = useProductManagement();
   const { companyData } = useAuth();
 
   const form = useForm<UpsertProductFormValues>({
@@ -56,7 +56,13 @@ const UpsertProductModal = ({
 
   const handleSubmit = async (values: typeof form.values) => {
     try {
-      if (!companyData || !companyData.id || !activeCategoryId) return;
+      if (
+        !activeCategory ||
+        !activeCategoryId ||
+        !companyData ||
+        !companyData.id
+      )
+        return;
 
       const { name, price, allergens, description } = values;
 
@@ -66,6 +72,8 @@ const UpsertProductModal = ({
           price,
           allergens,
           description,
+          vatRate: activeCategory?.vatRate,
+          productId: product.id,
           categoryId: activeCategoryId,
           companyId: companyData.id,
         });
@@ -117,7 +125,6 @@ const UpsertProductModal = ({
         onClose={handleClose}
         title={product ? "Edit product" : "Create product"}
       >
-        {activeCategoryId}
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <div className="space-y-3 mb-5">
             <TextInput
