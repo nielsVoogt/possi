@@ -16,7 +16,8 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<AuthLayout />}>
-        <Route index path="/login" element={<Login />} />
+        <Route index element={<Login />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/join" element={<Join />} />
         <Route path="/register" element={<Register />} />
       </Route>

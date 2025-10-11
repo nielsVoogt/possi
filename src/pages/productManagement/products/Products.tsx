@@ -2,35 +2,42 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@mantine/core";
 import type { Product } from "../../../types/product";
+import ProductList from "./components/ProductList";
 import UpsertProductModal from "./components/UpsertProductModal";
 import { useDisclosure } from "@mantine/hooks";
+import { useProductManagement } from "../context/useProductManagement";
 
 const Products = () => {
-  const [opened, { open: openUpsertProductModal, close }] =
-    useDisclosure(false);
+  const [opened, { open, close }] = useDisclosure(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const { activeCategory } = useProductManagement();
 
   useEffect(() => {
     if (selectedProduct) {
       open();
     }
-  }, [selectedProduct, openUpsertProductModal]);
+  }, [selectedProduct, open]);
 
   const handleClose = () => {
     setSelectedProduct(null);
     close();
   };
 
+  if (!activeCategory) {
+    return <div>Please select a category to manage products.</div>;
+  }
+
   return (
     <div>
-      <Button variant="default" onClick={openUpsertProductModal}>
-        Add product in
+      <Button variant="default" onClick={open}>
+        Add product in {activeCategory?.name}
       </Button>
       <UpsertProductModal
         opened={opened}
         close={handleClose}
         product={selectedProduct}
       />
+      <ProductList onProductSelect={setSelectedProduct} />
     </div>
   );
 };

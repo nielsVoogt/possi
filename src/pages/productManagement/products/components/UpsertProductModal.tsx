@@ -1,6 +1,19 @@
-import { Button, Modal, TextInput } from "@mantine/core";
+import {
+  Button,
+  Input,
+  Modal,
+  NumberInput,
+  Switch,
+  TextInput,
+  Textarea,
+} from "@mantine/core";
+import { addProduct, updateProduct } from "../../../../services/products";
 
+import AllergensMultiselect from "./AllergensMultiselect";
 import type { Product } from "../../../../types/product";
+import { showNotification } from "@mantine/notifications";
+import { useAuth } from "../../../../context/useAuth";
+import { useEffect } from "react";
 import { useForm } from "@mantine/form";
 import { useProductManagement } from "../../context/useProductManagement";
 
@@ -10,18 +23,30 @@ interface UpsertProductModalProps {
   product?: Product | null;
 }
 
+export interface UpsertProductFormValues {
+  name: string;
+  price: string;
+  allergens: string[];
+  description: string;
+  isOrderable: boolean;
+}
+
 const UpsertProductModal = ({
   opened,
   close,
   product,
 }: UpsertProductModalProps) => {
   const { activeCategoryId } = useProductManagement();
+  const { companyData } = useAuth();
 
-  console.log("activeCategoryId", activeCategoryId);
-
-  const form = useForm({
+  const form = useForm<UpsertProductFormValues>({
+    mode: "uncontrolled",
     initialValues: {
       name: "",
+      price: "",
+      allergens: [],
+      description: "",
+      isOrderable: true,
     },
 
     validate: {
@@ -31,13 +56,54 @@ const UpsertProductModal = ({
 
   const handleSubmit = async (values: typeof form.values) => {
     try {
-      console.log("values", values);
+      if (!companyData || !companyData.id || !activeCategoryId) return;
+
+      const { name, price, allergens, description } = values;
+
+      if (product && product.id) {
+        await updateProduct({
+          name,
+          price,
+          allergens,
+          description,
+          categoryId: activeCategoryId,
+          companyId: companyData.id,
+        });
+      } else {
+        await addProduct({
+          name,
+          price,
+          allergens,
+          description,
+          categoryId: activeCategoryId,
+          companyId: companyData.id,
+        });
+      }
+
+      showNotification({
+        title: "Success",
+        message: `Product ${values.name} ${product ? "updated" : "created"}`,
+        color: "green",
+      });
       form.reset();
       close();
     } catch (err) {
       console.log("Something went wrong:", err);
     }
   };
+
+  useEffect(() => {
+    if (product) {
+      form.setValues({
+        name: product.name,
+        price: String(product.price),
+        allergens: product.allergens,
+        description: product.description,
+        isOrderable: product.isOrderable,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product]);
 
   const handleClose = () => {
     form.reset();
@@ -51,13 +117,41 @@ const UpsertProductModal = ({
         onClose={handleClose}
         title={product ? "Edit product" : "Create product"}
       >
+        {activeCategoryId}
         <form onSubmit={form.onSubmit(handleSubmit)}>
-          <TextInput
-            withAsterisk
-            label="Name"
-            placeholder="Naam"
-            {...form.getInputProps("name")}
-          />
+          <div className="space-y-3 mb-5">
+            <TextInput
+              {...form.getInputProps("name")}
+              placeholder="Naam"
+              withAsterisk
+              label="Name"
+            />
+
+            <NumberInput
+              {...form.getInputProps("price")}
+              label="Prijs ex. BTW"
+              placeholder="00.00"
+              hideControls
+              prefix="€"
+            />
+
+            <Textarea
+              {...form.getInputProps("description")}
+              label="Description"
+            />
+
+            <Input.Wrapper label="Allergenen">
+              <AllergensMultiselect form={form} />
+            </Input.Wrapper>
+
+            <Switch
+              defaultChecked
+              {...form.getInputProps("isOrderable")}
+              label="Product is bestelbaar"
+              withThumbIndicator={false}
+              color="green"
+            />
+          </div>
 
           <Button type="submit">
             {product ? "Update product" : "Create product"}

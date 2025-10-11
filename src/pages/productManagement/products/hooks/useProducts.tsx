@@ -19,6 +19,8 @@ const useProducts = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<FirestoreError | null>(null);
 
+  console.log("fetching products for company", products);
+
   useEffect(() => {
     if (!companyData?.id) {
       setLoading(false);

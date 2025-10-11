@@ -18,7 +18,7 @@ const CategoryList = ({
     };
 
   return (
-    <div>
+    <div className="relative">
       <h1>Categories:</h1>
 
       <LoadingOverlay visible={loading} />
@@ -31,7 +31,9 @@ const CategoryList = ({
           style={{ backgroundColor: category.color }}
           onClick={() => category.id && setActiveCategoryId(category.id)}
         >
+          {category.id}
           <div>{category.name}</div>
+          <div>{category.productCount}</div>
           <button onClick={handleOnEditClick(category)}>Edit</button>
         </div>
       ))}

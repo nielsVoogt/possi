@@ -41,9 +41,11 @@ const Navbar = () => {
             </li>
           </ul>
         )}
+        <div className="mb-10"></div>
         <button className="logout-button" onClick={handleLogout}>
           Logout
         </button>
+        <div className="mb-10"></div>
       </div>
     </nav>
   );

@@ -17,6 +17,8 @@ const useCategories = () => {
       return;
     }
 
+    console.log("fetching categories for company", companyData.id);
+
     const categoriesRef = collection(
       db,
       "companies",

@@ -1,4 +1,11 @@
-import { Button, ColorInput, Modal, Select, TextInput } from "@mantine/core";
+import {
+  Button,
+  ColorPicker,
+  DEFAULT_THEME,
+  Modal,
+  Select,
+  TextInput,
+} from "@mantine/core";
 import { addCategory, updateCategory } from "../../../../services/category";
 
 import type { Category } from "../../../../types/category";
@@ -110,10 +117,15 @@ const UpsertCategoryModal = ({
             ]}
           />
 
-          <ColorInput
-            label="Category color"
-            placeholder="Color"
+          <ColorPicker
+            format="hex"
+            withPicker={false}
             {...form.getInputProps("color")}
+            swatches={[
+              ...DEFAULT_THEME.colors.red.slice(0, 7),
+              ...DEFAULT_THEME.colors.green.slice(0, 7),
+              ...DEFAULT_THEME.colors.blue.slice(0, 7),
+            ]}
           />
 
           <Button type="submit">

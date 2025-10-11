@@ -23,6 +23,7 @@ async function addCategory({
       name,
       color,
       createdAt: serverTimestamp(),
+      productCount: 0,
     });
 
     return categoryRef.id;
