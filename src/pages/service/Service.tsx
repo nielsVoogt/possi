@@ -9,14 +9,14 @@ const Service = () => {
   return (
     <div>
       <h1>Service Page</h1>
-      <div>
+      {!selectedTable ? (
         <AvailableTables
           selectedTable={selectedTable}
           setSelectedTable={setSelectedTable}
         />
-
+      ) : (
         <TableOrder selectedTable={selectedTable} />
-      </div>
+      )}
     </div>
   );
 };
