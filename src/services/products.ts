@@ -2,12 +2,16 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDocs,
   increment,
+  query,
   serverTimestamp,
   setDoc,
   updateDoc,
+  where,
 } from "firebase/firestore";
 
+import type { Product } from "../types/product";
 import { db } from "../firebase";
 
 interface AddAndUpdateProductParams {
@@ -19,6 +23,27 @@ interface AddAndUpdateProductParams {
   categoryId: string;
   companyId: string;
   vatRate?: number;
+  isOrderable: boolean;
+}
+
+async function fetchProducts(companyId: string): Promise<Product[]> {
+  try {
+    const productsRef = collection(db, "companies", companyId, "products");
+    const q = query(productsRef, where("isOrderable", "==", true));
+    const productsSnap = await getDocs(q);
+
+    const products = productsSnap.docs.map(
+      (doc) =>
+        ({
+          id: doc.id,
+          ...doc.data(),
+        } as Product)
+    );
+    return products;
+  } catch (error) {
+    console.error("Error fetching products:", error);
+    throw error;
+  }
 }
 
 async function addProduct({
@@ -29,6 +54,7 @@ async function addProduct({
   companyId,
   description,
   vatRate,
+  isOrderable,
 }: AddAndUpdateProductParams): Promise<string> {
   try {
     const productRef = doc(collection(db, "companies", companyId, "products"));
@@ -38,6 +64,7 @@ async function addProduct({
       price,
       allergens,
       description,
+      isOrderable,
       vatRate: Number(vatRate),
       createdAt: serverTimestamp(),
     });
@@ -60,6 +87,7 @@ async function updateProduct({
   allergens,
   companyId,
   description,
+  isOrderable,
 }: AddAndUpdateProductParams): Promise<void> {
   try {
     if (!productId) throw new Error("Product ID is required for update");
@@ -70,6 +98,8 @@ async function updateProduct({
       price,
       allergens,
       description,
+      isOrderable,
+      updatedAt: serverTimestamp(),
     });
 
     console.log(`Product ${name} added to company ${companyId}`);
@@ -103,4 +133,4 @@ async function deleteProduct({
   }
 }
 
-export { addProduct, updateProduct, deleteProduct };
+export { addProduct, updateProduct, deleteProduct, fetchProducts };

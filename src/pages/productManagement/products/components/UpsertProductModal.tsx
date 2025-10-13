@@ -64,13 +64,14 @@ const UpsertProductModal = ({
       )
         return;
 
-      const { name, price, allergens, description } = values;
+      const { name, price, allergens, description, isOrderable } = values;
 
       const payload = {
         name,
         price,
         allergens,
         description,
+        isOrderable,
         categoryId: activeCategoryId,
         companyId: companyData.id,
         vatRate: activeCategory?.vatRate,
@@ -122,7 +123,7 @@ const UpsertProductModal = ({
       title={product ? "Edit product" : "Create product"}
     >
       <form onSubmit={form.onSubmit(handleSubmit)}>
-        <div className="space-y-3 mb-5">
+        <div className="mb-5 space-y-3">
           <TextInput
             {...form.getInputProps("name")}
             placeholder="Naam"

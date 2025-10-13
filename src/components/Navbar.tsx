@@ -29,6 +29,17 @@ const Navbar = () => {
                 Products
               </Link>
             </li>
+
+            <li className="nav-item">
+              <Link to="/service" className="nav-links">
+                Service
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link to="/tables" className="nav-links">
+                Tables
+              </Link>
+            </li>
             <li className="nav-item">
               <Link to="/orders" className="nav-links">
                 Orders

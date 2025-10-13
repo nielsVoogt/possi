@@ -1,14 +1,43 @@
-import { collection, doc, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
+import {
+  collection,
+  doc,
+  getDocs,
+  query,
+  serverTimestamp,
+  setDoc,
+  updateDoc,
+  where,
+} from "firebase/firestore";
 
+import type { Category } from "../types/category";
 import { db } from "../firebase";
+
+async function fetchCategories(companyId: string): Promise<Category[]> {
+  try {
+    const categoriesRef = collection(db, "companies", companyId, "categories");
+    const q = query(categoriesRef, where("productCount", ">=", 1));
+    const categoriesSnap = await getDocs(q);
+    const categories = categoriesSnap.docs.map(
+      (doc) =>
+        ({
+          id: doc.id,
+          ...doc.data(),
+        } as Category)
+    );
+    return categories;
+  } catch (error) {
+    console.error("Error fetching categories:", error);
+    throw error;
+  }
+}
 
 async function addCategory({
   vatRate,
   name,
   color,
-  companyId 
+  companyId,
 }: {
-  vatRate: string
+  vatRate: string;
   name: string;
   color: string;
   companyId: string;
@@ -27,7 +56,6 @@ async function addCategory({
     });
 
     return categoryRef.id;
-
   } catch (error) {
     console.error("Error adding caetegory:", error);
     throw error;
@@ -39,16 +67,22 @@ async function updateCategory({
   categoryId,
   name,
   color,
-  companyId 
+  companyId,
 }: {
-  vatRate: string
-  categoryId: string
+  vatRate: string;
+  categoryId: string;
   name: string;
   color: string;
   companyId: string;
 }): Promise<void> {
   try {
-    const categoryRef = doc(db, "companies", companyId, "categories", categoryId)
+    const categoryRef = doc(
+      db,
+      "companies",
+      companyId,
+      "categories",
+      categoryId
+    );
 
     await updateDoc(categoryRef, {
       vatRate: Number(vatRate),
@@ -56,13 +90,11 @@ async function updateCategory({
       color,
     });
 
-    console.log(
-      `Category ${name} added to company ${companyId}`
-    );
+    console.log(`Category ${name} added to company ${companyId}`);
   } catch (error) {
     console.error("Error updating category:", error);
     throw error;
   }
 }
 
-export { addCategory, updateCategory}
+export { addCategory, updateCategory, fetchCategories };

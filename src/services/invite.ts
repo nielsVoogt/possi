@@ -70,6 +70,7 @@ async function signUpWithInvite({
       throw new Error("Invalid or expired invite code");
     }
 
+    // Not sure if this is necessary since the inviteCode is unique
     if (inviteSnap.data().email !== email) {
       throw new Error("Invite email does not match");
     }

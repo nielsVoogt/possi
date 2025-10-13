@@ -1,5 +1,6 @@
 import { Button, Checkbox, LoadingOverlay, TextInput } from "@mantine/core";
 
+import { Link } from "react-router-dom";
 import { ROLES } from "../../types/roles";
 import { addEmployee } from "../../services/employee";
 import { auth } from "../../firebase";
@@ -11,6 +12,7 @@ import { useState } from "react";
 
 const Register = () => {
   const [loading, setLoading] = useState(false);
+  const [companyCreated, setCompanyCreated] = useState(false);
 
   const form = useForm({
     mode: "uncontrolled",
@@ -47,12 +49,17 @@ const Register = () => {
       await addEmployee({ name, email, companyId, userId, role: ROLES.ADMIN });
 
       setLoading(false);
+      setCompanyCreated(true);
 
       console.log("success");
     } catch (err) {
       console.error(err);
     }
   };
+
+  if (companyCreated) {
+    return <CompanyCreated />;
+  }
 
   return (
     <form onSubmit={form.onSubmit(handleSubmit)}>
@@ -100,6 +107,20 @@ const Register = () => {
         Sign Up
       </Button>
     </form>
+  );
+};
+
+const CompanyCreated = () => {
+  return (
+    <div>
+      <h2>Success!</h2>
+      <p>
+        Your account has been created. You can now close this window and login.
+      </p>
+      <Link to="/login">
+        <Button>go to login</Button>
+      </Link>
+    </div>
   );
 };
 

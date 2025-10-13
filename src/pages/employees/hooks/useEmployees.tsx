@@ -1,7 +1,7 @@
 import { FirestoreError, collection, onSnapshot } from "firebase/firestore";
 import { useEffect, useState } from "react";
 
-import type { Employee } from "../../../types/company";
+import type { Employee } from "../../../types/employee";
 import { db } from "../../../firebase";
 import { useAuth } from "../../../context/useAuth";
 

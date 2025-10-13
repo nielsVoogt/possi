@@ -4,9 +4,10 @@ import { auth } from "../firebase";
 import { AuthContext } from "./AuthContext";
 import { fetchCompanyData } from "../services/company";
 import { LoadingOverlay } from "@mantine/core";
-import type { Company, Employee } from "../types/company";
+import type { Company } from "../types/company";
 import { fetchUser } from "../services/user";
 import { useNavigate } from "react-router-dom";
+import type { Employee } from "../types/employee";
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, loading] = useAuthState(auth);
