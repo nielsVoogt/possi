@@ -27,14 +27,18 @@ export const CategoriesAndProductsProvider = ({
   const [allProducts, setAllProducts] = useState<Product[] | null>(null);
   const [categories, setCategories] = useState<Category[] | null>(null);
 
-  console.log("CategoriesAndProductsProvider rendered");
-
   const products = useMemo(() => {
     if (!selectedCategory || !allProducts) return allProducts;
     return allProducts.filter(
       (product: Product) => product.categoryId === selectedCategory.id
     );
   }, [selectedCategory, allProducts]);
+
+  console.log(
+    "CategoriesAndProductsProvider rendered",
+    allProducts,
+    categories
+  );
 
   const fetchProductsAndCategories = useCallback(async () => {
     if (!companyData?.id) return;
