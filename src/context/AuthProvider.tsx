@@ -2,10 +2,10 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase";
 import { AuthContext } from "./AuthContext";
-import { fetchCompanyData } from "../services/company";
+import { fetchCompanyData } from "../api/company";
 import { LoadingOverlay } from "@mantine/core";
 import type { Company } from "../types/company";
-import { fetchUser } from "../services/user";
+import { fetchUser } from "../api/user";
 import { useNavigate } from "react-router-dom";
 import type { Employee } from "../types/employee";
 

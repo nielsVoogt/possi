@@ -8,8 +8,8 @@ import {
 import type { Product } from "../../../types/product";
 import type { Category } from "../../../types/category";
 import { useAuth } from "../../../context/useAuth";
-import { fetchProducts } from "../../../services/products";
-import { fetchCategories } from "../../../services/category";
+import { fetchProducts } from "../../../api/products";
+import { fetchCategories } from "../../../api/category";
 import { LoadingOverlay } from "@mantine/core";
 import { CategoriesAndProductsContext } from "./CategoriesAndProductsContext";
 
@@ -33,12 +33,6 @@ export const CategoriesAndProductsProvider = ({
       (product: Product) => product.categoryId === selectedCategory.id
     );
   }, [selectedCategory, allProducts]);
-
-  console.log(
-    "CategoriesAndProductsProvider rendered",
-    allProducts,
-    categories
-  );
 
   const fetchProductsAndCategories = useCallback(async () => {
     if (!companyData?.id) return;

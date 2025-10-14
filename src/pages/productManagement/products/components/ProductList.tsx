@@ -1,6 +1,6 @@
 import { LoadingOverlay } from "@mantine/core";
 import type { Product } from "../../../../types/product";
-import { deleteProduct } from "../../../../services/products";
+import { deleteProduct } from "../../../../api/products";
 import { modals } from "@mantine/modals";
 import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../../context/useAuth";

@@ -7,7 +7,7 @@ import {
   TextInput,
   Textarea,
 } from "@mantine/core";
-import { addProduct, updateProduct } from "../../../../services/products";
+import { addProduct, updateProduct } from "../../../../api/products";
 
 import AllergensMultiselect from "./AllergensMultiselect";
 import type { Product } from "../../../../types/product";

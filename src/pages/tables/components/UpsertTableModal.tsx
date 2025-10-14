@@ -1,5 +1,5 @@
 import { Button, Modal, NumberInput, TextInput } from "@mantine/core";
-import { addTable, updateTable } from "../../../services/tables";
+import { addTable, updateTable } from "../../../api/tables";
 
 import type { Table } from "../../../types/table";
 import { showNotification } from "@mantine/notifications";

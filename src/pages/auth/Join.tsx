@@ -1,6 +1,6 @@
 import { Button, TextInput } from "@mantine/core";
 
-import { signUpWithInvite } from "../../services/invite";
+import { signUpWithInvite } from "../../api/invite";
 import { useForm } from "@mantine/form";
 import { useState } from "react";
 

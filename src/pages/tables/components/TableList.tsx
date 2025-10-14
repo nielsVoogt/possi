@@ -1,6 +1,6 @@
 import { LoadingOverlay } from "@mantine/core";
 import type { Table } from "../../../types/table";
-import { deleteTable } from "../../../services/tables";
+import { deleteTable } from "../../../api/tables";
 import { modals } from "@mantine/modals";
 import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../context/useAuth";

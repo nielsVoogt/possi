@@ -6,7 +6,7 @@ import {
   Select,
   TextInput,
 } from "@mantine/core";
-import { addCategory, updateCategory } from "../../../../services/category";
+import { addCategory, updateCategory } from "../../../../api/category";
 
 import type { Category } from "../../../../types/category";
 import { showNotification } from "@mantine/notifications";
