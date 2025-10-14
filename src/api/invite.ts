@@ -9,7 +9,7 @@ import {
 } from "firebase/firestore";
 
 import type { Role } from "../types/roles";
-import { addEmployee } from "./employee";
+import { addEmployee } from "./employees";
 import { createUser } from "./user";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 

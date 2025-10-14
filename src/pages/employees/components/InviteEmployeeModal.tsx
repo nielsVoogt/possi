@@ -3,6 +3,7 @@ import { Button, Modal, Radio, TextInput } from "@mantine/core";
 import { ROLES } from "../../../types/roles";
 import { createInvite } from "../../../api/invite";
 import { useAuth } from "../../../context/useAuth";
+import { useEmployees } from "../../../hooks/useEmployees";
 import { useForm } from "@mantine/form";
 
 interface InviteEmployeeModalProps {
@@ -12,6 +13,7 @@ interface InviteEmployeeModalProps {
 
 const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
   const { companyData } = useAuth();
+  const { refetch: refetchEmployees } = useEmployees(companyData?.id);
 
   const form = useForm({
     mode: "uncontrolled",
@@ -31,14 +33,14 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
       const { name, role, email } = values;
       if (!companyData || !companyData.id) return;
 
-      const inviteCode = await createInvite({
+      await createInvite({
         name,
         role,
         email,
         companyId: companyData.id,
       });
 
-      alert(`Invite code created: ${inviteCode}`);
+      refetchEmployees();
       close();
     } catch (err) {
       console.log("Something went wrong:", err);

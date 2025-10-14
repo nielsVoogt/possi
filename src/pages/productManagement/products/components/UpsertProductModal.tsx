@@ -16,6 +16,8 @@ import { useAuth } from "../../../../context/useAuth";
 import { useEffect } from "react";
 import { useForm } from "@mantine/form";
 import { useProductManagement } from "../../context/useProductManagement";
+import useProductsByCategory from "../hooks/useProductsByCategory";
+import { useCategories } from "../../../../hooks/useCategories";
 
 interface UpsertProductModalProps {
   opened: boolean;
@@ -38,6 +40,8 @@ const UpsertProductModal = ({
 }: UpsertProductModalProps) => {
   const { activeCategoryId, activeCategory } = useProductManagement();
   const { companyData } = useAuth();
+  const { refetch: refetchProducts } = useProductsByCategory();
+  const { refetch: refetchCategories } = useCategories(companyData?.id);
 
   const form = useForm<UpsertProductFormValues>({
     mode: "uncontrolled",
@@ -83,9 +87,11 @@ const UpsertProductModal = ({
           ...payload,
         });
       } else {
-        await addProduct({ ...payload });
+        await addProduct(payload);
       }
 
+      refetchProducts();
+      refetchCategories();
       showNotification({
         title: "Success",
         message: `Product ${values.name} ${product ? "updated" : "created"}`,

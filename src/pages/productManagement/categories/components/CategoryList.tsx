@@ -1,14 +1,16 @@
 import type { Category } from "../../../../types/category";
 import { LoadingOverlay } from "@mantine/core";
-import useCategories from "../hooks/useCategories";
 import { useProductManagement } from "../../context/useProductManagement";
+import { useCategories } from "../../../../hooks/useCategories";
+import { useAuth } from "../../../../context/useAuth";
 
 const CategoryList = ({
   onCategorySelect,
 }: {
   onCategorySelect: (_: Category) => void;
 }) => {
-  const { categories, loading } = useCategories();
+  const { companyData } = useAuth();
+  const { data: categories, isLoading } = useCategories(companyData?.id);
   const { setActiveCategoryId } = useProductManagement();
 
   const handleOnEditClick =
@@ -21,9 +23,9 @@ const CategoryList = ({
     <div className="relative">
       <h1>Categories:</h1>
 
-      <LoadingOverlay visible={loading} />
+      {isLoading && <LoadingOverlay visible />}
 
-      {categories.length === 0 && <div>No categories found.</div>}
+      {categories?.length === 0 && <div>No categories found.</div>}
 
       {categories?.map((category: Category) => (
         <div

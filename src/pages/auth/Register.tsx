@@ -2,7 +2,7 @@ import { Button, Checkbox, LoadingOverlay, TextInput } from "@mantine/core";
 
 import { Link } from "react-router-dom";
 import { ROLES } from "../../types/roles";
-import { addEmployee } from "../../api/employee";
+import { addEmployee } from "../../api/employees";
 import { auth } from "../../firebase";
 import { createCompany } from "../../api/company";
 import { createUser } from "../../api/user";

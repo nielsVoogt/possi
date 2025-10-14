@@ -2,11 +2,11 @@ import {
   collection,
   doc,
   getDocs,
+  orderBy,
   query,
   serverTimestamp,
   setDoc,
   updateDoc,
-  where,
 } from "firebase/firestore";
 
 import type { Category } from "../types/category";
@@ -15,7 +15,7 @@ import { db } from "../firebase";
 async function fetchCategories(companyId: string): Promise<Category[]> {
   try {
     const categoriesRef = collection(db, "companies", companyId, "categories");
-    const q = query(categoriesRef, where("productCount", ">=", 1));
+    const q = query(categoriesRef, orderBy("createdAt", "desc"));
     const categoriesSnap = await getDocs(q);
     const categories = categoriesSnap.docs.map(
       (doc) =>

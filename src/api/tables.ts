@@ -2,11 +2,13 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDocs,
   serverTimestamp,
   setDoc,
   updateDoc,
 } from "firebase/firestore";
 
+import type { Table } from "../types/table";
 import { db } from "../firebase";
 
 interface AddAndUpdateTableParams {
@@ -14,6 +16,25 @@ interface AddAndUpdateTableParams {
   companyId: string;
   name: string;
   capacity: number;
+}
+
+async function fetchTables(companyId: string): Promise<Table[]> {
+  try {
+    const tableRef = collection(db, "companies", companyId, "tables");
+    const tableSnap = await getDocs(tableRef);
+
+    const tables = tableSnap.docs.map(
+      (doc) =>
+        ({
+          id: doc.id,
+          ...doc.data(),
+        } as Table)
+    );
+    return tables;
+  } catch (error) {
+    console.error("Error fetching tables:", error);
+    throw error;
+  }
 }
 
 async function addTable({
@@ -76,4 +97,4 @@ async function deleteTable({
   }
 }
 
-export { addTable, updateTable, deleteTable };
+export { addTable, updateTable, deleteTable, fetchTables };

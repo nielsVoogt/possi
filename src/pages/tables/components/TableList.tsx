@@ -4,23 +4,42 @@ import { deleteTable } from "../../../api/tables";
 import { modals } from "@mantine/modals";
 import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../context/useAuth";
-import useTables from "../hooks/useTables";
+import { useTables } from "../../../hooks/useTables";
 
 const TableList = ({
   onTableSelect,
 }: {
   onTableSelect: (_: Table) => void;
 }) => {
-  const { tables, loading } = useTables();
   const { companyData } = useAuth();
+  const { data: tables, isLoading } = useTables(companyData?.id);
 
   const handleOnEditTableClick =
     (table: Table) => (e: React.MouseEvent<HTMLButtonElement>) => {
       e.stopPropagation();
-      console.log("table clicked:", table);
       onTableSelect(table);
     };
 
+  return (
+    <div>
+      <h1>Tables:</h1>
+      <LoadingOverlay visible={isLoading} />
+
+      {tables?.map((table: Table) => (
+        <div key={table.id}>
+          <div>{table.name}</div>
+          <div>{table.capacity}</div>
+          <button onClick={handleOnEditTableClick(table)}>Edit</button>
+          <DeleteTableButton table={table} />
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const DeleteTableButton = ({ table }: { table: Table }) => {
+  const { companyData } = useAuth();
+  const { refetch: refetchTables } = useTables(companyData?.id);
   const handleOnDeleteTableClick =
     (table: Table) => (e: React.MouseEvent<HTMLButtonElement>) => {
       e.stopPropagation();
@@ -34,7 +53,6 @@ const TableList = ({
           </>
         ),
         labels: { confirm: "Confirm", cancel: "Cancel" },
-        onCancel: () => console.log("Cancel"),
         onConfirm: async () => {
           if (!companyData || !companyData.id || !table.id) return;
 
@@ -42,6 +60,9 @@ const TableList = ({
             companyId: companyData?.id,
             tableId: table.id,
           });
+
+          refetchTables();
+
           showNotification({
             title: "Success",
             message: `Table deleted`,
@@ -51,21 +72,7 @@ const TableList = ({
       });
     };
 
-  return (
-    <div>
-      <h1>Tables:</h1>
-      <LoadingOverlay visible={loading} />
-
-      {tables.map((table: Table) => (
-        <div key={table.id}>
-          <div>{table.name}</div>
-          <div>{table.capacity}</div>
-          <button onClick={handleOnEditTableClick(table)}>Edit</button>
-          <button onClick={handleOnDeleteTableClick(table)}>Delete?</button>
-        </div>
-      ))}
-    </div>
-  );
+  return <button onClick={handleOnDeleteTableClick(table)}>Delete</button>;
 };
 
 export default TableList;

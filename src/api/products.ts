@@ -4,6 +4,7 @@ import {
   doc,
   getDocs,
   increment,
+  orderBy,
   query,
   serverTimestamp,
   setDoc,
@@ -14,23 +15,35 @@ import {
 import type { Product } from "../types/product";
 import { db } from "../firebase";
 
-interface AddAndUpdateProductParams {
-  productId?: string;
-  name: string;
-  price: string;
-  allergens: string[];
-  description: string;
-  categoryId: string;
-  companyId: string;
-  vatRate?: number;
-  isOrderable: boolean;
+async function fetchProductsByCategory(
+  companyId: string,
+  categoryId: string
+): Promise<Product[]> {
+  try {
+    const productsRef = collection(db, "companies", companyId, "products");
+    const q = query(
+      productsRef,
+      where("categoryId", "==", categoryId),
+      orderBy("createdAt", "desc")
+    );
+
+    const productsSnap = await getDocs(q);
+
+    const products = productsSnap.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    })) as unknown as Product[];
+    return products;
+  } catch (error) {
+    console.error("Error fetching products by category:", error);
+    throw error;
+  }
 }
 
 async function fetchProducts(companyId: string): Promise<Product[]> {
   try {
     const productsRef = collection(db, "companies", companyId, "products");
-    const q = query(productsRef, where("isOrderable", "==", true));
-    const productsSnap = await getDocs(q);
+    const productsSnap = await getDocs(productsRef);
 
     const products = productsSnap.docs.map(
       (doc) =>
@@ -44,6 +57,18 @@ async function fetchProducts(companyId: string): Promise<Product[]> {
     console.error("Error fetching products:", error);
     throw error;
   }
+}
+
+interface AddAndUpdateProductParams {
+  productId?: string;
+  name: string;
+  price: string;
+  allergens: string[];
+  description: string;
+  categoryId: string;
+  companyId: string;
+  vatRate?: number;
+  isOrderable: boolean;
 }
 
 async function addProduct({
@@ -133,4 +158,10 @@ async function deleteProduct({
   }
 }
 
-export { addProduct, updateProduct, deleteProduct, fetchProducts };
+export {
+  addProduct,
+  updateProduct,
+  deleteProduct,
+  fetchProducts,
+  fetchProductsByCategory,
+};

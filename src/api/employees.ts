@@ -1,7 +1,25 @@
-import { collection, serverTimestamp, setDoc } from "firebase/firestore";
+import {
+  collection,
+  getDocs,
+  serverTimestamp,
+  setDoc,
+} from "firebase/firestore";
 import { deleteDoc, doc } from "firebase/firestore";
 
+import type { Employee } from "../types/employee";
 import { db } from "../firebase";
+
+async function fetchEmployees(companyId: string): Promise<Employee[]> {
+  try {
+    const employeesRef = collection(db, "companies", companyId, "employees");
+    const employeesSnap = await getDocs(employeesRef);
+    const employees = employeesSnap.docs.map((doc) => doc.data() as Employee);
+    return employees;
+  } catch (error) {
+    console.error("Error fetching company employees:", error);
+    throw error;
+  }
+}
 
 interface AddEmployeeParams {
   name: string;
@@ -73,4 +91,4 @@ async function removeEmployee(
   }
 }
 
-export { addEmployee, removeEmployee };
+export { addEmployee, removeEmployee, fetchEmployees };

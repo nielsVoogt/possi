@@ -6,6 +6,7 @@ import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../context/useAuth";
 import { useEffect } from "react";
 import { useForm } from "@mantine/form";
+import { useTables } from "../../../hooks/useTables";
 
 interface UpsertTableModalProps {
   opened: boolean;
@@ -15,6 +16,7 @@ interface UpsertTableModalProps {
 
 const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
   const { companyData } = useAuth();
+  const { refetch: refetchTables } = useTables(companyData?.id);
 
   const form = useForm({
     mode: "uncontrolled",
@@ -27,26 +29,20 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
     },
   });
 
-  console.log("table in modal:", table);
-
   const handleSubmit = async (values: typeof form.values) => {
     try {
       const { name, capacity } = values;
       if (!companyData || !companyData.id) return;
 
+      const payload = { name, capacity, companyId: companyData.id };
+
       if (table && table.id) {
         await updateTable({
-          name,
-          capacity,
-          companyId: companyData.id,
+          ...payload,
           tableId: table.id,
         });
       } else {
-        await addTable({
-          name,
-          capacity,
-          companyId: companyData.id,
-        });
+        await addTable(payload);
       }
 
       showNotification({
@@ -55,8 +51,7 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
         color: "green",
       });
 
-      console.log(name, capacity);
-
+      refetchTables();
       close();
     } catch (err) {
       console.log("Something went wrong:", err);
@@ -79,33 +74,29 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
   };
 
   return (
-    <>
-      <Modal
-        opened={opened}
-        onClose={handleClose}
-        title={table ? "Edit table" : "Create table"}
-      >
-        <form onSubmit={form.onSubmit(handleSubmit)}>
-          <TextInput
-            withAsterisk
-            label="Name"
-            placeholder="Naam"
-            {...form.getInputProps("name")}
-          />
+    <Modal
+      opened={opened}
+      onClose={handleClose}
+      title={table ? "Edit table" : "Create table"}
+    >
+      <form onSubmit={form.onSubmit(handleSubmit)}>
+        <TextInput
+          withAsterisk
+          label="Name"
+          placeholder="Naam"
+          {...form.getInputProps("name")}
+        />
 
-          <NumberInput
-            label="Capacity"
-            hideControls
-            min={1}
-            {...form.getInputProps("capacity")}
-          />
+        <NumberInput
+          label="Capacity"
+          hideControls
+          min={1}
+          {...form.getInputProps("capacity")}
+        />
 
-          <Button type="submit">
-            {table ? "Update table" : "Create table"}
-          </Button>
-        </form>
-      </Modal>
-    </>
+        <Button type="submit">{table ? "Update table" : "Create table"}</Button>
+      </form>
+    </Modal>
   );
 };
 

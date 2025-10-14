@@ -1,27 +1,29 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ProductManagementContext } from "./ProductManagementContext";
-import useCategories from "../categories/hooks/useCategories";
 import type { Category } from "../../../types/category";
+import { useCategories } from "../../../hooks/useCategories";
+import { useAuth } from "../../../context/useAuth";
 
 export const ProductManagementProvider = ({
   children,
 }: {
   children: ReactNode;
 }) => {
+  const { companyData } = useAuth();
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<Category | null>(null);
-  const categories = useCategories();
+  const { data: categories } = useCategories(companyData?.id);
 
   useEffect(() => {
     if (activeCategoryId) {
       const category =
-        categories.categories.find((cat) => cat.id === activeCategoryId) ||
-        null;
+        categories?.find((cat) => cat.id === activeCategoryId) || null;
       setActiveCategory(category);
     }
-  }, [activeCategoryId, categories.categories]);
+  }, [activeCategoryId, categories]);
 
   console.log("activeCategoryId in provider", activeCategoryId);
+
   return (
     <ProductManagementContext.Provider
       value={{

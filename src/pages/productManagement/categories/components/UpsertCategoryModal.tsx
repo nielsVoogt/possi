@@ -11,6 +11,7 @@ import { addCategory, updateCategory } from "../../../../api/category";
 import type { Category } from "../../../../types/category";
 import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../../context/useAuth";
+import { useCategories } from "../../../../hooks/useCategories";
 import { useEffect } from "react";
 import { useForm } from "@mantine/form";
 import { useProductManagement } from "../../context/useProductManagement";
@@ -41,6 +42,8 @@ const UpsertCategoryModal = ({
     },
   });
 
+  const { refetch } = useCategories(companyData?.id);
+
   const handleSubmit = async (values: typeof form.values) => {
     try {
       if (!companyData || !companyData.id) return;
@@ -59,6 +62,7 @@ const UpsertCategoryModal = ({
         setActiveCategoryId(categoryId);
       }
 
+      refetch();
       showNotification({
         title: "Success",
         message: `Category ${values.name} ${category ? "updated" : "created"}`,
