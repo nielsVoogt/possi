@@ -1,12 +1,10 @@
 import type { Employee } from "../../../types/employee";
 import { LoadingOverlay } from "@mantine/core";
 import { ROLES } from "../../../types/roles";
-import { useAuth } from "../../../context/useAuth";
 import { useEmployees } from "../../../hooks/useEmployees";
 
 const EmployeesList = () => {
-  const { companyData } = useAuth();
-  const { data: employees, isLoading } = useEmployees(companyData?.id);
+  const { data: employees, isLoading } = useEmployees();
 
   const filteredEmployees =
     employees?.filter((employee: Employee) => employee.role !== ROLES.ADMIN) ||

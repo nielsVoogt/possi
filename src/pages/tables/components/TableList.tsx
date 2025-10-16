@@ -11,8 +11,7 @@ const TableList = ({
 }: {
   onTableSelect: (_: Table) => void;
 }) => {
-  const { companyData } = useAuth();
-  const { data: tables, isLoading } = useTables(companyData?.id);
+  const { data: tables, isLoading } = useTables();
 
   const handleOnEditTableClick =
     (table: Table) => (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -39,7 +38,7 @@ const TableList = ({
 
 const DeleteTableButton = ({ table }: { table: Table }) => {
   const { companyData } = useAuth();
-  const { refetch: refetchTables } = useTables(companyData?.id);
+  const { refetch: refetchTables } = useTables();
   const handleOnDeleteTableClick =
     (table: Table) => (e: React.MouseEvent<HTMLButtonElement>) => {
       e.stopPropagation();

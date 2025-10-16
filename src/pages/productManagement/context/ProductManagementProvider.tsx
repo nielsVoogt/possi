@@ -2,17 +2,15 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ProductManagementContext } from "./ProductManagementContext";
 import type { Category } from "../../../types/category";
 import { useCategories } from "../../../hooks/useCategories";
-import { useAuth } from "../../../context/useAuth";
 
 export const ProductManagementProvider = ({
   children,
 }: {
   children: ReactNode;
 }) => {
-  const { companyData } = useAuth();
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<Category | null>(null);
-  const { data: categories } = useCategories(companyData?.id);
+  const { data: categories } = useCategories();
 
   useEffect(() => {
     if (activeCategoryId) {

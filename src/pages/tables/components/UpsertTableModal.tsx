@@ -16,7 +16,7 @@ interface UpsertTableModalProps {
 
 const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
   const { companyData } = useAuth();
-  const { refetch: refetchTables } = useTables(companyData?.id);
+  const { refetch: refetchTables } = useTables();
 
   const form = useForm({
     mode: "uncontrolled",
@@ -52,7 +52,7 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
       });
 
       refetchTables();
-      close();
+      handleClose();
     } catch (err) {
       console.log("Something went wrong:", err);
     }
