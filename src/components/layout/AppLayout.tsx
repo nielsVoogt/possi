@@ -5,8 +5,10 @@ import { Outlet } from "react-router-dom";
 const AppLayout = () => {
   return (
     <AuthProvider>
-      <Navbar />
-      <Outlet />
+      <div className="grid grid-cols-[200px_auto] h-screen">
+        <Navbar />
+        <Outlet />
+      </div>
     </AuthProvider>
   );
 };

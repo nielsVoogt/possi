@@ -1,16 +1,11 @@
 import { useCategories } from "../../../hooks/useCategories";
 import { useServiceStore } from "../store/serviceStore";
-import { useShallow } from "zustand/react/shallow";
 
 const ServiceCategories = () => {
   const { data: categories } = useCategories();
 
-  const { categoryId, setCategoryId } = useServiceStore(
-    useShallow(({ categoryId, setCategoryId }) => ({
-      categoryId,
-      setCategoryId,
-    }))
-  );
+  const categoryId = useServiceStore((state) => state.categoryId);
+  const setCategoryId = useServiceStore((state) => state.setCategoryId);
 
   return (
     categories && (
@@ -19,7 +14,7 @@ const ServiceCategories = () => {
           <div
             key={category.id}
             onClick={() =>
-              categoryId !== category.id && setCategoryId(category.id)
+              categoryId !== category.id && setCategoryId(category.id!)
             }
             className={
               categoryId === category.id ? "bg-green-500" : "bg-gray-200"

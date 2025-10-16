@@ -18,7 +18,11 @@ interface AddAndUpdateTableParams {
   capacity: number;
 }
 
-async function fetchTables(companyId: string): Promise<Table[]> {
+async function fetchTables({
+  companyId,
+}: {
+  companyId: string;
+}): Promise<Table[]> {
   try {
     const tableRef = collection(db, "companies", companyId, "tables");
     const tableSnap = await getDocs(tableRef);

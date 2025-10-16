@@ -13,7 +13,7 @@ interface InviteEmployeeModalProps {
 
 const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
   const { companyData } = useAuth();
-  const { refetch: refetchEmployees } = useEmployees(companyData?.id);
+  const { refetch: refetchEmployees } = useEmployees();
 
   const form = useForm({
     mode: "uncontrolled",
