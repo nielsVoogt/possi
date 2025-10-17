@@ -4,10 +4,12 @@ import ServiceProducts from "./products/ServiceProducts";
 import ServiceTables from "./tables/ServiceTables";
 import { useCategories } from "../../hooks/useCategories";
 import { useProducts } from "./hooks/useProducts";
+import { useServiceStore } from "./store/serviceStore";
 
 const Service = () => {
   const { loadingProducts } = useProducts();
   const { isLoading: loadingCategories } = useCategories();
+  const { selectedTable } = useServiceStore();
 
   return (
     <div>
@@ -23,7 +25,7 @@ const Service = () => {
           </>
         )}
       </div>
-      <ServiceCart />
+      <ServiceCart key={selectedTable?.orderId} />
     </div>
   );
 };

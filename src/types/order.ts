@@ -9,7 +9,7 @@ export interface Order {
   orderLines: OrderLine[];
   totalAmount: number;
   taxAmount: number;
-  paymentMethod?: string;
+  paymentMethod?: PaymentMethod;
   createdAt?: Timestamp;
   updatedAt?: Timestamp;
   note?: string;
@@ -28,3 +28,14 @@ export interface OrderLine {
 interface OrderLineProduct extends Product {
   omittedAllergens?: Allergen[];
 }
+
+export const PaymentMethods = {
+  CASH: "cash",
+  CARD: "card",
+  APPLE_PAY: "apple_pay",
+  GOOGLE_PAY: "google_pay",
+  OTHER: "other",
+} as const;
+
+export type PaymentMethod =
+  (typeof PaymentMethods)[keyof typeof PaymentMethods];

@@ -1,7 +1,7 @@
 import { LoadingOverlay } from "@mantine/core";
 import type { Table } from "../../../types/table";
 import { useServiceStore } from "../store/serviceStore";
-import useServiceTables from "./hooks/useServiceTables";
+import useServiceTables from "../hooks/useServiceTables";
 
 const ServiceTables = () => {
   const { tables, isLoading } = useServiceTables();

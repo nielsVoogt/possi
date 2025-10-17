@@ -1,9 +1,9 @@
 import { FirestoreError, collection, onSnapshot } from "firebase/firestore";
 import { useEffect, useState } from "react";
 
-import type { Table } from "../../../../types/table";
-import { db } from "../../../../firebase";
-import { useAuth } from "../../../../context/useAuth";
+import type { Table } from "../../../types/table";
+import { db } from "../../../firebase";
+import { useAuth } from "../../../context/useAuth";
 
 // Opting for a subscription-based approach using Firestore's onSnapshot, instead of react-query
 // This allows real-time updates to the tables data without manual refetching
