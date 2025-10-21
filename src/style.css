@@ -9,3 +9,18 @@
 .firebase-emulator-warning {
   display: none;
 }
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-synthesis: none;
+  }
+}
+
+@theme {
+  --color-background: #111315;
+  --color-secondary: #292c2d;
+  --font-rubik: "Rubik", ui-sans-serif, system-ui, sans-serif;
+}

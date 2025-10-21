@@ -24,7 +24,7 @@ const Categories = () => {
   };
 
   return (
-    <div>
+    <div className="">
       <Button variant="default" onClick={open}>
         Add category
       </Button>

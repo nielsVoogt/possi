@@ -1,7 +1,7 @@
 import {
   Button,
   ColorPicker,
-  DEFAULT_THEME,
+  InputWrapper,
   Modal,
   Select,
   TextInput,
@@ -97,44 +97,79 @@ const UpsertCategoryModal = ({
         opened={opened}
         onClose={handleClose}
         title={category ? "Edit category" : "Create category"}
+        radius={"lg"}
+        withOverlay
+        centered
       >
         <form onSubmit={form.onSubmit(handleSubmit)}>
-          <TextInput
-            withAsterisk
-            label="Name"
-            placeholder="Naam"
-            {...form.getInputProps("name")}
-          />
+          <div className="space-y-2">
+            <TextInput
+              withAsterisk
+              label="Name"
+              placeholder="Naam"
+              className="space-y-1"
+              {...form.getInputProps("name")}
+            />
 
-          <Select
-            label="BTW tarief"
-            {...form.getInputProps("vatRate")}
-            data={[
-              {
-                label: "21%",
-                value: "21",
-              },
-              {
-                label: "9%",
-                value: "9",
-              },
-            ]}
-          />
+            {/* @TODO: UPDATE THE VAT RATES OF ALL AFFECTED ITEMS */}
 
-          <ColorPicker
-            format="hex"
-            withPicker={false}
-            {...form.getInputProps("color")}
-            swatches={[
-              ...DEFAULT_THEME.colors.red.slice(0, 7),
-              ...DEFAULT_THEME.colors.green.slice(0, 7),
-              ...DEFAULT_THEME.colors.blue.slice(0, 7),
-            ]}
-          />
+            <Select
+              label="BTW"
+              description="Select the VAT rate for this category, all products in this category will inherit this rate"
+              className="space-y-1"
+              classNames={{
+                description: "mb-2.5 block",
+              }}
+              {...form.getInputProps("vatRate")}
+              data={[
+                {
+                  label: "21%",
+                  value: "21",
+                },
+                {
+                  label: "9%",
+                  value: "9",
+                },
+              ]}
+            />
 
-          <Button type="submit">
-            {category ? "Update category" : "Create category"}
-          </Button>
+            <InputWrapper
+              label="Color"
+              description="Choose a color for the category"
+            >
+              <ColorPicker
+                classNames={{
+                  wrapper: "w-full",
+                  swatches: "grid grid-cols-10 gap-1 mt-1.5",
+                  swatch: "aspect-square",
+                }}
+                format="hex"
+                withPicker={false}
+                {...form.getInputProps("color")}
+                swatches={[
+                  "#f65356",
+                  "#fb8066",
+                  "#fea671",
+                  "#fec979",
+                  "#feea80",
+                  "#d7e586",
+                  "#a5de94",
+                  "#5daad8",
+                  "#8187c7",
+                  "#c56bba",
+                ]}
+              />
+            </InputWrapper>
+          </div>
+
+          <div className="flex justify-between mt-5">
+            <Button variant="transparent" color="white" className="font-normal">
+              Cancel
+            </Button>
+            <Button type="submit">
+              {category ? "Update category" : "Create category"}
+            </Button>
+          </div>
         </form>
       </Modal>
     </>

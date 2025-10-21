@@ -1,4 +1,4 @@
-import { Button, TextInput } from "@mantine/core";
+import { Button, TextInput, Title } from "@mantine/core";
 
 import { auth } from "../../firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
@@ -34,23 +34,26 @@ const Login = () => {
 
   return (
     <form onSubmit={form.onSubmit(handleSubmit)}>
-      <h2>Login</h2>
+      <Title order={2}>Login</Title>
 
-      <TextInput
-        withAsterisk
-        label="Email"
-        placeholder="your@email.com"
-        {...form.getInputProps("email")}
-      />
+      <div className="my-6 space-y-2">
+        <TextInput
+          label="Email"
+          placeholder="your@email.com"
+          {...form.getInputProps("email")}
+        />
 
-      <TextInput
-        withAsterisk
-        type="password"
-        placeholder="Password"
-        {...form.getInputProps("password")}
-      />
+        <TextInput
+          type="password"
+          label="Password"
+          placeholder="Password"
+          {...form.getInputProps("password")}
+        />
+      </div>
 
-      <Button type="submit">Sign Up</Button>
+      <Button type="submit" fullWidth>
+        Login
+      </Button>
 
       {error && <p className="error">{error}</p>}
     </form>

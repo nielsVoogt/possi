@@ -5,9 +5,11 @@ import { Outlet } from "react-router-dom";
 const AppLayout = () => {
   return (
     <AuthProvider>
-      <div className="grid grid-cols-[200px_auto] h-screen">
+      <div className="grid grid-cols-[230px_auto] h-screen">
         <Navbar />
-        <Outlet />
+        <div className="p-8">
+          <Outlet />
+        </div>
       </div>
     </AuthProvider>
   );

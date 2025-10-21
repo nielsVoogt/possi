@@ -22,6 +22,7 @@ const EmployeesList = () => {
           <div key={employee.email}>
             <div>{employee.name}</div>
             <div>{employee.email}</div>
+            <div>{employee.inviteCode}</div>
             <div>{employee.userId === "" && "INVITED"}</div>
           </div>
         ))}

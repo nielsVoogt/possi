@@ -28,7 +28,7 @@ const Products = () => {
   }
 
   return (
-    <div>
+    <div className="mt-10">
       <Button variant="default" onClick={open}>
         Add product in {activeCategory?.name}
       </Button>

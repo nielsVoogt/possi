@@ -1,5 +1,6 @@
+import { LoadingOverlay, Title } from "@mantine/core";
+
 import type { Category } from "../../../../types/category";
-import { LoadingOverlay } from "@mantine/core";
 import { useCategories } from "../../../../hooks/useCategories";
 import { useProductManagement } from "../../context/useProductManagement";
 
@@ -18,25 +19,28 @@ const CategoryList = ({
     };
 
   return (
-    <div className="relative">
-      <h1>Categories:</h1>
+    <div>
+      <Title order={2}>Categories:</Title>
 
       {isLoading && <LoadingOverlay visible />}
 
       {categories?.length === 0 && <div>No categories found.</div>}
 
-      {categories?.map((category: Category) => (
-        <div
-          key={category.id}
-          style={{ backgroundColor: category.color }}
-          onClick={() => category.id && setActiveCategoryId(category.id)}
-        >
-          {category.id}
-          <div>{category.name}</div>
-          <div>{category.productCount}</div>
-          <button onClick={handleOnEditClick(category)}>Edit</button>
-        </div>
-      ))}
+      <ul className="grid grid-cols-7 gap-3">
+        {categories?.map((category: Category) => (
+          <li
+            key={category.id}
+            style={{ backgroundColor: category.color }}
+            onClick={() => category.id && setActiveCategoryId(category.id)}
+            className="px-5 py-4 rounded-md cursor-pointer text-zinc-800"
+          >
+            <div className="text-xl font-medium">{category.name}</div>
+            <div>{category.productCount} items</div>
+            <div className="text-xs">{category.vatRate}% BTW</div>
+            <button onClick={handleOnEditClick(category)}>Edit</button>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };

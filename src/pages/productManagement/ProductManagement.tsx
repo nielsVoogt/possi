@@ -4,10 +4,10 @@ import Products from "./products/Products";
 
 const ProductManagement = () => {
   return (
-    <div className="page-container">
+    <div className="">
       <h2>Product management </h2>
       <ProductManagementProvider>
-        <div className="grid grid-cols-[300px_1fr]">
+        <div className="">
           <Categories />
           <Products />
         </div>

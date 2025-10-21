@@ -18,6 +18,7 @@ import { useEffect } from "react";
 import { useForm } from "@mantine/form";
 import { useProductManagement } from "../../context/useProductManagement";
 import useProductsByCategory from "../hooks/useProductsByCategory";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface UpsertProductModalProps {
   opened: boolean;
@@ -42,6 +43,7 @@ const UpsertProductModal = ({
   const { companyData } = useAuth();
   const { refetch: refetchProducts } = useProductsByCategory();
   const { refetch: refetchCategories } = useCategories();
+  const queryClient = useQueryClient();
 
   const form = useForm<UpsertProductFormValues>({
     mode: "uncontrolled",
@@ -92,6 +94,7 @@ const UpsertProductModal = ({
 
       refetchProducts();
       refetchCategories();
+
       showNotification({
         title: "Success",
         message: `Product ${values.name} ${product ? "updated" : "created"}`,
@@ -127,6 +130,8 @@ const UpsertProductModal = ({
       opened={opened}
       onClose={handleClose}
       title={product ? "Edit product" : "Create product"}
+      withOverlay
+      centered
     >
       <form onSubmit={form.onSubmit(handleSubmit)}>
         <div className="mb-5 space-y-3">

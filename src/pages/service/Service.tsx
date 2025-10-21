@@ -17,7 +17,7 @@ const Service = () => {
   }, [setSelectedTable]);
 
   return (
-    <div className="flex text-black">
+    <div className="relative flex text-black">
       <ServiceTables />
 
       <div>

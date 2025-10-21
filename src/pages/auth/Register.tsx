@@ -1,4 +1,11 @@
-import { Button, Checkbox, LoadingOverlay, TextInput } from "@mantine/core";
+import {
+  Button,
+  Checkbox,
+  LoadingOverlay,
+  TextInput,
+  Title,
+} from "@mantine/core";
+import { isNotEmpty, useForm } from "@mantine/form";
 
 import { Link } from "react-router-dom";
 import { ROLES } from "../../types/roles";
@@ -7,7 +14,6 @@ import { auth } from "../../firebase";
 import { createCompany } from "../../api/company";
 import { createUser } from "../../api/user";
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import { useForm } from "@mantine/form";
 import { useState } from "react";
 
 const Register = () => {
@@ -26,6 +32,10 @@ const Register = () => {
 
     validate: {
       email: (value) => (/^\S+@\S+$/.test(value) ? null : "Invalid email"),
+      companyName: isNotEmpty("Company name is required"),
+      name: isNotEmpty("Name is required"),
+      password: (value) =>
+        value.length >= 6 ? null : "Password must be at least 6 characters",
     },
   });
 
@@ -65,45 +75,48 @@ const Register = () => {
     <form onSubmit={form.onSubmit(handleSubmit)}>
       <LoadingOverlay visible={loading} />
 
-      <h2>Sign Up</h2>
-      <TextInput
-        withAsterisk
-        type="text"
-        label="Restaurant name"
-        placeholder="Restaurant name"
-        {...form.getInputProps("companyName")}
-      />
+      <Title order={2}>Register</Title>
 
-      <TextInput
-        withAsterisk
-        type="text"
-        label="Name"
-        placeholder="Name"
-        {...form.getInputProps("name")}
-      />
+      <div className="my-6 space-y-2">
+        <TextInput
+          withAsterisk
+          type="text"
+          label="Restaurant name"
+          placeholder="Restaurant name"
+          {...form.getInputProps("companyName")}
+        />
 
-      <TextInput
-        withAsterisk
-        label="Email"
-        placeholder="your@email.com"
-        {...form.getInputProps("email")}
-      />
+        <TextInput
+          withAsterisk
+          type="text"
+          label="Name"
+          placeholder="Name"
+          {...form.getInputProps("name")}
+        />
 
-      <TextInput
-        withAsterisk
-        type="password"
-        label="Password"
-        placeholder="Password"
-        {...form.getInputProps("password")}
-      />
+        <TextInput
+          withAsterisk
+          label="Email"
+          placeholder="your@email.com"
+          {...form.getInputProps("email")}
+        />
 
-      <Checkbox
-        mt="md"
-        label="I agree to sell my privacy"
-        {...form.getInputProps("termsOfService", { type: "checkbox" })}
-      />
+        <TextInput
+          withAsterisk
+          type="password"
+          label="Password"
+          placeholder="Password"
+          {...form.getInputProps("password")}
+        />
 
-      <Button type="submit" disabled={!form.values.termsOfService}>
+        <Checkbox
+          mt="md"
+          label="I agree to sell my privacy"
+          {...form.getInputProps("termsOfService", { type: "checkbox" })}
+        />
+      </div>
+
+      <Button type="submit" disabled={!form.values.termsOfService} fullWidth>
         Sign Up
       </Button>
     </form>
