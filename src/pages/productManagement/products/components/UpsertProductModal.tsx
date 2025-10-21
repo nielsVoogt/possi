@@ -13,11 +13,11 @@ import AllergensMultiselect from "./AllergensMultiselect";
 import type { Product } from "../../../../types/product";
 import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../../context/useAuth";
+import { useCategories } from "../../../../hooks/useCategories";
 import { useEffect } from "react";
 import { useForm } from "@mantine/form";
 import { useProductManagement } from "../../context/useProductManagement";
 import useProductsByCategory from "../hooks/useProductsByCategory";
-import { useCategories } from "../../../../hooks/useCategories";
 
 interface UpsertProductModalProps {
   opened: boolean;
@@ -41,7 +41,7 @@ const UpsertProductModal = ({
   const { activeCategoryId, activeCategory } = useProductManagement();
   const { companyData } = useAuth();
   const { refetch: refetchProducts } = useProductsByCategory();
-  const { refetch: refetchCategories } = useCategories(companyData?.id);
+  const { refetch: refetchCategories } = useCategories();
 
   const form = useForm<UpsertProductFormValues>({
     mode: "uncontrolled",

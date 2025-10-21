@@ -3,9 +3,7 @@ import { useServiceStore } from "../store/serviceStore";
 
 const ServiceCategories = () => {
   const { data: categories } = useCategories();
-
-  const categoryId = useServiceStore((state) => state.categoryId);
-  const setCategoryId = useServiceStore((state) => state.setCategoryId);
+  const { categoryId, setCategoryId } = useServiceStore();
 
   return (
     categories && (

@@ -1,29 +1,59 @@
+import { Button } from "@mantine/core";
+import type { OrderLine } from "../../../types/order";
+import { formatPrice } from "../../../utils/formatPrice";
+import { useCartStore } from "../store/cartStore";
 import useOrder from "../hooks/useOrder";
 import { useServiceStore } from "../store/serviceStore";
 
 const ServiceCart = () => {
   const { selectedTable } = useServiceStore();
-  const { order } = useOrder({ orderId: selectedTable?.orderId });
+  const { loadingOrder } = useOrder();
 
-  if (!selectedTable) {
-    return <div>Please select a table to start an order</div>;
-  }
+  const {
+    order,
+    removeProductFromCart,
+    incrementProductQuantity,
+    decrementProductQuantity,
+  } = useCartStore();
 
-  console.log(selectedTable, order);
-
-  if (selectedTable.orderId) {
+  if (selectedTable?.orderId) {
     return (
       <div>
-        Table {selectedTable.name} has an active order (Order ID:{" "}
-        {selectedTable.orderId}){JSON.stringify(order)}
-        {order && (
-          <>
-            {order?.orderLines?.map((line, idx) => (
+        {loadingOrder ? (
+          <div>Loading order...</div>
+        ) : (
+          <div>
+            {order.orderLines?.map((orderLine: OrderLine, idx) => (
               <div key={idx}>
-                {line.product.name} - Quantity: {line.quantity}
+                {orderLine.quantity}x {orderLine.product.name}
+                <strong>{orderLine.product.price}</strong>
+                <div>
+                  <Button
+                    size="xs"
+                    onClick={() => removeProductFromCart(orderLine.id!)}
+                  >
+                    Remove
+                  </Button>
+                  <Button
+                    size="xs"
+                    onClick={() => incrementProductQuantity(orderLine.id!)}
+                  >
+                    +
+                  </Button>
+                  <Button
+                    size="xs"
+                    onClick={() => decrementProductQuantity(orderLine.id!)}
+                  >
+                    -
+                  </Button>
+                </div>
               </div>
             ))}
-          </>
+
+            <div>Subtotal: {formatPrice(order.subtotalAmount)}</div>
+            <div>VAT: {formatPrice(order.vatAmount)}</div>
+            <div>Total: {formatPrice(order.totalAmount)}</div>
+          </div>
         )}
       </div>
     );

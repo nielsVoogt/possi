@@ -42,7 +42,7 @@ const UpsertCategoryModal = ({
     },
   });
 
-  const { refetch } = useCategories(companyData?.id);
+  const { refetch } = useCategories();
 
   const handleSubmit = async (values: typeof form.values) => {
     try {

@@ -1,55 +1,36 @@
-import {
-  FirestoreError,
-  collection,
-  doc,
-  onSnapshot,
-} from "firebase/firestore";
-import { useEffect, useState } from "react";
-
-import type { Order } from "../../../types/order";
-import { db } from "../../../firebase";
+import { fetchOrder } from "../../../api/orders";
 import { useAuth } from "../../../context/useAuth";
+import { useCartStore } from "../store/cartStore";
+import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useServiceStore } from "../store/serviceStore";
 
-// Opting for a subscription-based approach using Firestore's onSnapshot, instead of react-query
-// This allows real-time updates to the order data without manual refetching
-
-const useOrder = ({ orderId }: { orderId?: string }) => {
+const useOrder = () => {
   const { companyData } = useAuth();
-  const [isLoading, setIsLoading] = useState(true);
-  const [order, setOrder] = useState<Order | null>(null);
-  const [error, setError] = useState<FirestoreError | null>(null);
+  const companyId = companyData?.id;
+  const setOrder = useCartStore((state) => state.setOrder);
+  const selectedTable = useServiceStore((state) => state.selectedTable);
+  const orderId = selectedTable?.orderId;
 
   useEffect(() => {
-    if (!companyData?.id || !orderId) {
-      setIsLoading(false);
-      return;
-    }
+    console.log(selectedTable, "selectedTable in useOrder");
+  }, [selectedTable]);
 
-    const orderRef = doc(
-      collection(db, "companies", companyData.id, "orders"),
-      orderId
-    );
+  const { isLoading: loadingOrder, data } = useQuery({
+    queryKey: ["order", orderId],
+    queryFn: () => fetchOrder({ companyId: companyId!, orderId: orderId! }),
+    enabled: !!orderId,
+    staleTime: 0,
+    gcTime: 0,
+    refetchOnMount: true,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+  });
 
-    setIsLoading(true);
+  useEffect(() => {
+    if (data) setOrder(data);
+  }, [data, setOrder]);
 
-    const unsubscribe = onSnapshot(
-      orderRef,
-      (snapshot) => {
-        const updatedOrder = snapshot.data() as Order;
-        setOrder(updatedOrder);
-        setIsLoading(false);
-      },
-      (err) => {
-        console.error("Error fetching order:", err);
-        setError(err);
-        setIsLoading(false);
-      }
-    );
-
-    return () => unsubscribe();
-  }, [companyData?.id, orderId]);
-
-  return { order, isLoading, error };
+  return { loadingOrder };
 };
-
 export default useOrder;

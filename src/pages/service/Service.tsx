@@ -12,8 +12,7 @@ const Service = () => {
   const { selectedTable } = useServiceStore();
 
   return (
-    <div>
-      <h1>Service Page</h1>
+    <div className="flex">
       <ServiceTables />
       <div>
         {loadingProducts || loadingCategories ? (
@@ -25,6 +24,7 @@ const Service = () => {
           </>
         )}
       </div>
+
       <ServiceCart key={selectedTable?.orderId} />
     </div>
   );

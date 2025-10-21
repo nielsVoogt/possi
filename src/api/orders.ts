@@ -1,7 +1,6 @@
-import type { Order, OrderLine } from "../types/order";
 import {
-  arrayUnion,
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -10,6 +9,7 @@ import {
   updateDoc,
 } from "firebase/firestore";
 
+import type { Order } from "../types/order";
 import { db } from "../firebase";
 
 async function fetchOrder({
@@ -33,16 +33,36 @@ async function fetchOrder({
   }
 }
 
-async function upsertOrder({
+async function updateOrder({
+  companyId,
+  orderId,
+  order,
+}: {
+  companyId: string;
+  orderId: string;
+  order: Partial<Order>;
+}): Promise<void> {
+  try {
+    const orderRef = doc(db, "companies", companyId, "orders", orderId);
+
+    await updateDoc(orderRef, {
+      ...order,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    console.error("Error updating order:", error);
+    throw new Error("Failed to update order");
+  }
+}
+
+async function createInitialOrder({
   companyId,
   tableId,
   orderId,
-  newLines,
 }: {
   companyId: string;
   tableId: string;
   orderId?: string | null;
-  newLines: OrderLine[];
 }): Promise<string> {
   try {
     let activeOrderId = orderId;
@@ -54,10 +74,10 @@ async function upsertOrder({
         tableId,
         status: "open",
         orderLines: [],
+        subtotalAmount: 0,
         totalAmount: 0,
-        taxAmount: 0,
+        vatAmount: 0,
         createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
       });
 
       // Link order to table
@@ -67,13 +87,6 @@ async function upsertOrder({
 
       activeOrderId = orderRef.id;
     }
-
-    // Append order lines to existing (or newly created) order
-    const orderRef = doc(db, "companies", companyId, "orders", activeOrderId);
-    await updateDoc(orderRef, {
-      orderLines: arrayUnion(...newLines),
-      updatedAt: serverTimestamp(),
-    });
 
     return activeOrderId;
   } catch (error) {
@@ -101,4 +114,34 @@ async function fetchOrders({
   }
 }
 
-export { fetchOrders, fetchOrder, upsertOrder };
+async function deleteOrder({
+  companyId,
+  orderId,
+  tableId,
+}: {
+  companyId: string;
+  orderId: string;
+  tableId: string;
+}): Promise<void> {
+  try {
+    const orderRef = doc(db, "companies", companyId, "orders", orderId);
+    const tableRef = doc(db, "companies", companyId, "tables", tableId);
+
+    await deleteDoc(orderRef);
+
+    await updateDoc(tableRef, {
+      orderId: null,
+    });
+  } catch (error) {
+    console.error("Error deleting order:", error);
+    throw new Error("Failed to delete order");
+  }
+}
+
+export {
+  fetchOrders,
+  fetchOrder,
+  createInitialOrder,
+  updateOrder,
+  deleteOrder,
+};

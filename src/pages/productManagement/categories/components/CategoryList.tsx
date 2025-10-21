@@ -1,16 +1,14 @@
 import type { Category } from "../../../../types/category";
 import { LoadingOverlay } from "@mantine/core";
-import { useProductManagement } from "../../context/useProductManagement";
 import { useCategories } from "../../../../hooks/useCategories";
-import { useAuth } from "../../../../context/useAuth";
+import { useProductManagement } from "../../context/useProductManagement";
 
 const CategoryList = ({
   onCategorySelect,
 }: {
   onCategorySelect: (_: Category) => void;
 }) => {
-  const { companyData } = useAuth();
-  const { data: categories, isLoading } = useCategories(companyData?.id);
+  const { data: categories, isLoading } = useCategories();
   const { setActiveCategoryId } = useProductManagement();
 
   const handleOnEditClick =

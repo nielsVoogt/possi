@@ -5,10 +5,11 @@ import type { Timestamp } from "firebase/firestore";
 export interface Order {
   id?: string;
   tableId: string;
-  status: "open" | "closed";
+  status: "open" | "closed" | null;
   orderLines: OrderLine[];
+  subtotalAmount: number;
   totalAmount: number;
-  taxAmount: number;
+  vatAmount: number;
   paymentMethod?: PaymentMethod;
   createdAt?: Timestamp;
   updatedAt?: Timestamp;
@@ -16,17 +17,12 @@ export interface Order {
 }
 
 export interface OrderLine {
-  product: OrderLineProduct;
+  id: string;
+  product: Product;
   quantity: number;
-  createdAt?: Timestamp;
-  updatedAt?: Timestamp;
-  note?: string;
-  lineTotal: number;
-  lineTax: number;
-}
-
-interface OrderLineProduct extends Product {
   omittedAllergens?: Allergen[];
+  addedBy?: string;
+  note?: string;
 }
 
 export const PaymentMethods = {

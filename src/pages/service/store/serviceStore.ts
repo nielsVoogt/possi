@@ -11,6 +11,8 @@ interface OrderState {
   setCategoryId: (categoryId: string | null) => void;
   selectedTable: Table | null;
   setSelectedTable: (table: Table | null) => void;
+  tables: Table[];
+  setTables: (tables: Table[]) => void;
 }
 
 export const useServiceStore = create<OrderState>()(
@@ -30,6 +32,15 @@ export const useServiceStore = create<OrderState>()(
       },
       selectedTable: null,
       setSelectedTable: (table: Table | null) => set({ selectedTable: table }),
+      tables: [],
+      setTables: (tables: Table[]) => {
+        if (get().selectedTable) {
+          const updatedSelectedTable =
+            tables.find((t) => t.id === get().selectedTable?.id) || null;
+          set({ selectedTable: updatedSelectedTable });
+        }
+        set({ tables });
+      },
     }),
     { name: "ServiceStore" }
   )

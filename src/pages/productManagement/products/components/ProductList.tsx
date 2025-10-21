@@ -4,8 +4,8 @@ import { deleteProduct } from "../../../../api/products";
 import { modals } from "@mantine/modals";
 import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../../context/useAuth";
-import useProductsByCategory from "../hooks/useProductsByCategory";
 import { useCategories } from "../../../../hooks/useCategories";
+import useProductsByCategory from "../hooks/useProductsByCategory";
 
 const ProductList = ({
   onProductSelect,
@@ -43,7 +43,7 @@ const ProductList = ({
 const DeleteProductButton = ({ product }: { product: Product }) => {
   const { companyData } = useAuth();
   const { refetch: refetchProducts } = useProductsByCategory();
-  const { refetch: refetchCategories } = useCategories(companyData?.id);
+  const { refetch: refetchCategories } = useCategories();
 
   const handleOnDeleteProductClick =
     (product: Product) => (e: React.MouseEvent<HTMLButtonElement>) => {
