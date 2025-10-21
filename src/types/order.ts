@@ -4,7 +4,10 @@ import type { Timestamp } from "firebase/firestore";
 
 export interface Order {
   id?: string;
-  tableId: string;
+  table: {
+    id: string;
+    name: string;
+  };
   status: "open" | "closed" | null;
   orderLines: OrderLine[];
   subtotalAmount: number;

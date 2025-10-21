@@ -3,17 +3,23 @@ import ServiceCategories from "./categories/ServiceCategories";
 import ServiceProducts from "./products/ServiceProducts";
 import ServiceTables from "./tables/ServiceTables";
 import { useCategories } from "../../hooks/useCategories";
+import { useEffect } from "react";
 import { useProducts } from "./hooks/useProducts";
 import { useServiceStore } from "./store/serviceStore";
 
 const Service = () => {
   const { loadingProducts } = useProducts();
   const { isLoading: loadingCategories } = useCategories();
-  const { selectedTable } = useServiceStore();
+  const { selectedTable, setSelectedTable } = useServiceStore();
+
+  useEffect(() => {
+    setSelectedTable(null);
+  }, [setSelectedTable]);
 
   return (
     <div className="flex">
       <ServiceTables />
+
       <div>
         {loadingProducts || loadingCategories ? (
           <div>Loading...</div>

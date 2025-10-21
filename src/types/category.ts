@@ -5,6 +5,6 @@ export interface Category {
   createdAt?: Timestamp;
   name: string;
   color: string;
-  productCount?: number;
+  productCount: number;
   vatRate: number;
 }

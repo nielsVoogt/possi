@@ -57,21 +57,25 @@ async function updateOrder({
 
 async function createInitialOrder({
   companyId,
-  tableId,
-  orderId,
+  table,
 }: {
   companyId: string;
-  tableId: string;
-  orderId?: string | null;
-}): Promise<string> {
+  table: {
+    id: string;
+    name: string;
+  };
+}): Promise<void> {
   try {
-    let activeOrderId = orderId;
+    let activeOrderId;
 
     //  Create order if none exists
     if (!activeOrderId) {
       const orderRef = doc(collection(db, "companies", companyId, "orders"));
       await setDoc(orderRef, {
-        tableId,
+        table: {
+          id: table.id,
+          name: table.name,
+        },
         status: "open",
         orderLines: [],
         subtotalAmount: 0,
@@ -81,14 +85,11 @@ async function createInitialOrder({
       });
 
       // Link order to table
-      await updateDoc(doc(db, "companies", companyId, "tables", tableId), {
+      await updateDoc(doc(db, "companies", companyId, "tables", table.id!), {
         orderId: orderRef.id,
+        updatedAt: serverTimestamp(),
       });
-
-      activeOrderId = orderRef.id;
     }
-
-    return activeOrderId;
   } catch (error) {
     console.error("Error upserting order", error);
     throw new Error("Failed to upsert order");

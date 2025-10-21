@@ -1,8 +1,5 @@
-import { doc, serverTimestamp, updateDoc } from "firebase/firestore";
-
 import type { Product } from "../../../types/product";
 import { createInitialOrder } from "../../../api/orders";
-import { db } from "../../../firebase";
 import { useAuth } from "../../../context/useAuth";
 import { useCartStore } from "../store/cartStore";
 import { useServiceStore } from "../store/serviceStore";
@@ -17,28 +14,18 @@ const ServiceProducts = () => {
   }
 
   const handleAddProduct = async (product: Product) => {
-    if (!selectedTable?.id || !companyData?.id) return;
+    if (!selectedTable?.id || !companyData?.id || !selectedTable.name) return;
 
     if (!selectedTable.orderId) {
       console.log("No active order for table, creating one...");
 
       // Creating the order
-      const activeOrderId = await createInitialOrder({
-        tableId: selectedTable.id,
+      await createInitialOrder({
+        table: {
+          id: selectedTable.id,
+          name: selectedTable.name,
+        },
         companyId: companyData.id,
-      });
-
-      const tableRef = doc(
-        db,
-        "companies",
-        companyData.id,
-        "tables",
-        selectedTable.id
-      );
-
-      await updateDoc(tableRef, {
-        updatedAt: serverTimestamp(),
-        orderId: activeOrderId,
       });
     }
 

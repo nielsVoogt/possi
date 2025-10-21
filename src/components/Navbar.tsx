@@ -16,7 +16,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="flex flex-col h-screen">
+    <nav className="flex flex-col h-screen p-5">
       {currentEmployee?.role === ROLES.ADMIN && (
         <ul>
           <li>
@@ -40,7 +40,14 @@ const Navbar = () => {
           </li>
         </ul>
       )}
-      <div className="mt-auto"></div>
+      <div className="mt-auto mb-10">
+        {currentEmployee && (
+          <div className="text-sm">
+            Logged in as:
+            <div>{currentEmployee.name} </div>
+          </div>
+        )}
+      </div>
       <UnstyledButton className="logout-button" onClick={handleLogout}>
         Logout
       </UnstyledButton>

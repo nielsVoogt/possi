@@ -22,7 +22,10 @@ export const useCartStore = create<CartState>()(
     (set, get) => ({
       order: {
         id: "",
-        tableId: "",
+        table: {
+          id: "",
+          name: "",
+        },
         status: null,
         orderLines: [],
         subtotalAmount: 0,
@@ -151,7 +154,10 @@ export const useCartStore = create<CartState>()(
         set({
           order: {
             id: "",
-            tableId: "",
+            table: {
+              id: "",
+              name: "",
+            },
             status: null,
             orderLines: [],
             subtotalAmount: 0,
