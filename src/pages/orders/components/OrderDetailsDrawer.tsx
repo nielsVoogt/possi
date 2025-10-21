@@ -18,6 +18,7 @@ const OrderDetailDrawer = ({
       onClose={close}
       title="Order Details"
       position="right"
+      className="text-black"
     >
       {/* Drawer content */}
       {order && JSON.stringify(order)}

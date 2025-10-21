@@ -33,7 +33,7 @@ const ServiceProducts = () => {
   };
 
   return (
-    <div>
+    <div className="text-white">
       {filteredProducts.map((product: Product) => (
         <div key={product.id} onClick={() => handleAddProduct(product)}>
           {product.name}

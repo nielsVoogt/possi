@@ -37,7 +37,7 @@ const Orders = () => {
   }
 
   return (
-    <div className="flex flex-col page-container bg-amber-200">
+    <div className="flex flex-col page-container ">
       <h2>Orders</h2>
       <div className="flex-1 p-5">
         <DataTable

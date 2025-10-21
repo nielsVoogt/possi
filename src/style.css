@@ -1,5 +1,10 @@
-@import "tailwindcss";
+@layer theme, base, mantine, components, utilities;
 
+@import 'tailwindcss';
+
+@import '@mantine/core/styles.layer.css';
+@import "@mantine/notifications/styles.css";
+@import "mantine-datatable/styles.layer.css";
 
 .firebase-emulator-warning {
   display: none;

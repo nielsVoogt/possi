@@ -18,7 +18,7 @@ const ServiceCart = () => {
 
   if (selectedTable?.orderId) {
     return (
-      <div>
+      <div className="text-white">
         {loadingOrder ? (
           <div>Loading order...</div>
         ) : (

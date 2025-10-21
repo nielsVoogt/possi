@@ -38,7 +38,7 @@ export const useCartStore = create<CartState>()(
       setOrder: (order) => set({ order }),
 
       addProductToCart: (product, quantity) => {
-        const { order } = get();
+        const { order, calculateTotals } = get();
 
         if (order.orderLines.find((line) => line.product.id === product.id)) {
           // If the product is already in the cart, update the quantity
@@ -67,11 +67,12 @@ export const useCartStore = create<CartState>()(
           });
         }
 
-        get().calculateTotals();
+        calculateTotals();
       },
 
       removeProductFromCart: (orderLineId) => {
-        const { order } = get();
+        const { order, calculateTotals } = get();
+
         set({
           order: {
             ...order,
@@ -80,11 +81,12 @@ export const useCartStore = create<CartState>()(
             ),
           },
         });
-        get().calculateTotals();
+        calculateTotals();
       },
 
       incrementProductQuantity: (orderLineId) => {
-        const { order } = get();
+        const { order, calculateTotals } = get();
+
         set({
           order: {
             ...order,
@@ -95,11 +97,11 @@ export const useCartStore = create<CartState>()(
             ),
           },
         });
-        get().calculateTotals();
+        calculateTotals();
       },
 
       decrementProductQuantity: (orderLineId) => {
-        const { order } = get();
+        const { order, calculateTotals } = get();
         set({
           order: {
             ...order,
@@ -110,7 +112,7 @@ export const useCartStore = create<CartState>()(
             ),
           },
         });
-        get().calculateTotals();
+        calculateTotals();
       },
 
       calculateTotals: () => {
