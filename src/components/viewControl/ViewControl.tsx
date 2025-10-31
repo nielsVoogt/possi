@@ -1,30 +1,50 @@
 import { LayoutGrid, List } from "lucide-react";
 import { SegmentedControl, VisuallyHidden } from "@mantine/core";
 
-import { useState } from "react";
+import { VIEW_PREFERENCES, type ViewPreference } from "../../types/preferences";
+import { useLocalStorage } from "@mantine/hooks";
+import { useEffect, type Dispatch, type SetStateAction } from "react";
 
-const ViewControl = () => {
-  const [value, setValue] = useState<string>("GRID");
+interface ViewControlProps {
+  localStorageKey: string;
+  setPreferredView: Dispatch<SetStateAction<ViewPreference | undefined>>;
+}
 
-  const handleChange = (val: string) => {
-    setValue(val);
+const ViewControl = ({
+  localStorageKey,
+  setPreferredView,
+}: ViewControlProps) => {
+  const [viewPreference, setViewPreference] = useLocalStorage<ViewPreference>({
+    key: localStorageKey,
+    defaultValue: VIEW_PREFERENCES.GRID,
+  });
+
+  const handleChange = (val: ViewPreference) => {
+    setViewPreference(val);
+    setPreferredView(val);
   };
+
+  useEffect(() => {
+    if (viewPreference) setPreferredView(viewPreference);
+  }, [setPreferredView, viewPreference]);
 
   return (
     <SegmentedControl
-      value={value}
+      value={viewPreference}
       h={36}
       classNames={{ label: "h-full flex items-center justify-center" }}
-      onChange={(value: string) => handleChange(value)}
+      onChange={(value: string) =>
+        handleChange(value as unknown as ViewPreference)
+      }
       data={[
         {
           label: (
             <>
               <List size={18} />
-              <VisuallyHidden>List</VisuallyHidden>
+              <VisuallyHidden>Table</VisuallyHidden>
             </>
           ),
-          value: "LIST",
+          value: VIEW_PREFERENCES.TABLE,
         },
         {
           label: (
@@ -33,7 +53,7 @@ const ViewControl = () => {
               <VisuallyHidden>Grid</VisuallyHidden>
             </>
           ),
-          value: "GRID",
+          value: VIEW_PREFERENCES.GRID,
         },
       ]}
     />

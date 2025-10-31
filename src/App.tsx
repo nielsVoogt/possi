@@ -3,16 +3,16 @@ import { Route, Routes } from "react-router-dom";
 import { AppLayout } from "./components/layout/AppLayout";
 import { AuthLayout } from "./components/layout/AuthLayout";
 import Dashboard from "./pages/dashboard/Dashboard";
-import Employees from "./pages/employees/Employees";
 import Join from "./pages/auth/Join";
 import Login from "./pages/auth/Login";
+import ManageEmployees from "./pages/employees/ManageEmployees";
+import ManageProducts from "./pages/productManagement/ManageProducts";
+import ManageTables from "./pages/tables/ManageTables";
 import Orders from "./pages/orders/Orders";
-import ProductManagement from "./pages/productManagement/ProductManagement";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { ROLES } from "./types/roles";
 import Register from "./pages/auth/Register";
 import Service from "./pages/service/Service";
-import Tables from "./pages/tables/Tables";
 
 function App() {
   return (
@@ -27,11 +27,12 @@ function App() {
       <Route element={<AppLayout />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/service" element={<Service />} />
+
         <Route element={<ProtectedRoute roles={[ROLES.ADMIN]} />}>
-          <Route path="/tables" element={<Tables />} />
-          <Route path="/products" element={<ProductManagement />} />
+          <Route path="/tables" element={<ManageTables />} />
+          <Route path="/products" element={<ManageProducts />} />
           <Route path="/orders" element={<Orders />} />
-          <Route path="/employees" element={<Employees />} />
+          <Route path="/employees" element={<ManageEmployees />} />
         </Route>
       </Route>
     </Routes>

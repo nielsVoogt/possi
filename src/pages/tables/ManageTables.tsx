@@ -6,7 +6,7 @@ import TableList from "./components/TableList";
 import UpsertTableModal from "./components/UpsertTableModal";
 import { useDisclosure } from "@mantine/hooks";
 
-const Tables = () => {
+const ManageTables = () => {
   const [opened, { open, close }] = useDisclosure(false);
   const [selectedTable, setSelectedTable] = useState<Table | null>(null);
 
@@ -36,4 +36,4 @@ const Tables = () => {
   );
 };
 
-export default Tables;
+export default ManageTables;

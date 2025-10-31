@@ -2,7 +2,7 @@ import Categories from "./categories/Categories";
 import { ProductManagementProvider } from "./context/ProductManagementProvider";
 import Products from "./products/Products";
 
-const ProductManagement = () => {
+const ManageProducts = () => {
   return (
     <div className="">
       <h2>Product management </h2>
@@ -16,4 +16,4 @@ const ProductManagement = () => {
   );
 };
 
-export default ProductManagement;
+export default ManageProducts;

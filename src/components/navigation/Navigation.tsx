@@ -57,8 +57,8 @@ const Navigation = () => {
       <div className="p-6 mt-auto">
         {currentEmployee && (
           <div className="text-sm">
-            Logged in as:
-            <div>{currentEmployee.name} </div>
+            <div className="font-semibold">Logged in as:</div>
+            <div className="text-white/70">{currentEmployee.name} </div>
           </div>
         )}
       </div>
