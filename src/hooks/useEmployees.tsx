@@ -8,7 +8,7 @@ export function useEmployees() {
 
   return useQuery({
     queryKey: ["employees", companyId],
-    queryFn: () => fetchEmployees(companyId!),
+    queryFn: () => fetchEmployees({ companyId: companyId! }),
     enabled: !!companyId,
     staleTime: Infinity, // data never considered stale
     gcTime: Infinity, // keep in cache indefinitely (until page reload)

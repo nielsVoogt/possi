@@ -1,0 +1,8 @@
+.root {
+  &[data-variant='primary'] {
+    background: #FDEC32;
+    color: black;
+    border-width: 0;
+    font-weight: 500;
+  }
+}

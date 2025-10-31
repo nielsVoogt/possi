@@ -1,10 +1,33 @@
-import { MantineProvider, type MantineThemeOverride } from "@mantine/core";
+import {
+  InputWrapper,
+  LoadingOverlay,
+  MantineProvider,
+  createTheme,
+} from "@mantine/core";
 
+import { Button } from "@mantine/core";
 import { ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
 import type { ReactNode } from "react";
+import buttonClasses from "./styles/modules/Button.module.css";
+import inputWrapperClasses from "./styles/modules/InputWrapper.module.css";
 
-const theme: MantineThemeOverride = {};
+const theme = createTheme({
+  components: {
+    Button: Button.extend({
+      classNames: buttonClasses,
+    }),
+    InputWrapper: InputWrapper.extend({
+      classNames: inputWrapperClasses,
+    }),
+    LoadingOverlay: LoadingOverlay.extend({
+      defaultProps: {
+        loaderProps: { type: "dots" },
+        overlayProps: { color: "#111315" },
+      },
+    }),
+  },
+});
 
 const Mantine = ({ children }: { children: ReactNode }) => {
   return (

@@ -1,10 +1,10 @@
-import "./style.css";
+import "./styles/style.css";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import App from "./App.tsx";
 import { BrowserRouter } from "react-router-dom";
-import Mantine from "./mantine.tsx";
+import Mantine from "./Mantine.tsx";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

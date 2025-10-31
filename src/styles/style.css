@@ -10,6 +10,7 @@
   display: none;
 }
 
+
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
@@ -22,5 +23,8 @@
 @theme {
   --color-background: #111315;
   --color-secondary: #292c2d;
+
   --font-rubik: "Rubik", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: 0.313rem; 
+  --radius-md: 0.625rem;  
 }

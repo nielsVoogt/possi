@@ -1,6 +1,8 @@
 import {
   collection,
   getDocs,
+  orderBy,
+  query,
   serverTimestamp,
   setDoc,
 } from "firebase/firestore";
@@ -9,10 +11,16 @@ import { deleteDoc, doc } from "firebase/firestore";
 import type { Employee } from "../types/employee";
 import { db } from "../firebase";
 
-async function fetchEmployees(companyId: string): Promise<Employee[]> {
+async function fetchEmployees({
+  companyId,
+}: {
+  companyId: string;
+}): Promise<Employee[]> {
   try {
+    // @TODO: Sort by createdAt descending
     const employeesRef = collection(db, "companies", companyId, "employees");
-    const employeesSnap = await getDocs(employeesRef);
+    const q = query(employeesRef, orderBy("createdAt", "desc"));
+    const employeesSnap = await getDocs(q);
     const employees = employeesSnap.docs.map((doc) => doc.data() as Employee);
     return employees;
   } catch (error) {
@@ -68,7 +76,6 @@ async function removeEmployee(
   userId: string
 ) {
   try {
-    // 1. Remove from company employees subcollection
     const employeeRef = doc(
       db,
       "companies",
@@ -78,7 +85,6 @@ async function removeEmployee(
     );
     await deleteDoc(employeeRef);
 
-    // 2. Remove user
     const userRef = doc(db, "users", userId);
     await deleteDoc(userRef);
 

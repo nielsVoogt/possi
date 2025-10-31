@@ -1,0 +1,11 @@
+.label {
+  margin-bottom: .5rem;
+
+  + .description {
+    margin-top: -.5rem;
+  }
+}
+
+.description {
+  margin-bottom: .75rem;
+}

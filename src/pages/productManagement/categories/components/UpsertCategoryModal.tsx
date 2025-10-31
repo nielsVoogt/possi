@@ -104,11 +104,10 @@ const UpsertCategoryModal = ({
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <div className="space-y-2">
             <TextInput
+              {...form.getInputProps("name")}
+              placeholder="Naam"
               withAsterisk
               label="Name"
-              placeholder="Naam"
-              className="space-y-1"
-              {...form.getInputProps("name")}
             />
 
             {/* @TODO: UPDATE THE VAT RATES OF ALL AFFECTED ITEMS */}
@@ -116,10 +115,6 @@ const UpsertCategoryModal = ({
             <Select
               label="BTW"
               description="Select the VAT rate for this category, all products in this category will inherit this rate"
-              className="space-y-1"
-              classNames={{
-                description: "mb-2.5 block",
-              }}
               {...form.getInputProps("vatRate")}
               data={[
                 {
@@ -131,6 +126,7 @@ const UpsertCategoryModal = ({
                   value: "9",
                 },
               ]}
+              // @TODO: VATRATE SHOULD BE MANAGABLE IN SETTINGS
             />
 
             <InputWrapper
@@ -140,7 +136,7 @@ const UpsertCategoryModal = ({
               <ColorPicker
                 classNames={{
                   wrapper: "w-full",
-                  swatches: "grid grid-cols-10 gap-1 mt-1.5",
+                  swatches: "grid grid-cols-10 gap-1",
                   swatch: "aspect-square",
                 }}
                 format="hex"
@@ -166,7 +162,7 @@ const UpsertCategoryModal = ({
             <Button variant="transparent" color="white" className="font-normal">
               Cancel
             </Button>
-            <Button type="submit">
+            <Button type="submit" variant="primary">
               {category ? "Update category" : "Create category"}
             </Button>
           </div>
