@@ -1,7 +1,7 @@
-import Categories from "./categories/Categories";
+import CategoryManagement from "./categories/CategoryManagement";
 import PageHeader from "../../components/pageHeader/PageHeader";
+import ProductManagement from "./products/ProductManagement";
 import { ProductManagementProvider } from "./context/ProductManagementProvider";
-import Products from "./products/Products";
 import SearchField from "../../components/searchField/SearchField";
 import { useState } from "react";
 
@@ -22,10 +22,10 @@ const ManageProducts = () => {
       </PageHeader>
 
       <ProductManagementProvider>
-        <>
-          <Categories />
-          <Products />
-        </>
+        <div className="grid grid-cols-[350px_1fr] gap-6">
+          <CategoryManagement />
+          <ProductManagement />
+        </div>
       </ProductManagementProvider>
     </>
   );

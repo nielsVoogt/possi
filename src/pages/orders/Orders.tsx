@@ -41,15 +41,15 @@ const Orders = () => {
 
   return (
     <>
-      <PageHeader title="Orders" subtitle="View and manage your orders">
+      <PageHeader title="Orders" subtitle="View and manage your orders" />
+
+      <div className="flex flex-col gap-6 p-6">
         <SearchField
           placeholder="Search orders..."
           setSearchTerm={setSearchTerm}
           searchTerm={searchTerm}
         />
-      </PageHeader>
 
-      <div className="p-6">
         <DataTable
           withTableBorder
           borderRadius="sm"

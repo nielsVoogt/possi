@@ -39,7 +39,7 @@ const Navigation = () => {
   return (
     <nav className="flex flex-col h-screen bg-black border-r border-white/20">
       <div className="h-24 p-6 border-b border-white/20">
-        <h1 className="mx-auto text-5xl font-bold text-white">POSSI</h1>
+        <h1 className="mx-auto text-5xl font-bold text-white ">POSSI</h1>
       </div>
 
       <nav className="p-6">

@@ -17,6 +17,7 @@ const SearchField = ({
       onChange={(e) => setSearchTerm(e.target.value)}
       leftSection={<Search size={15} />}
       placeholder={placeholder}
+      className="flex-1 max-w-xs min-w-0"
       value={searchTerm}
     />
   );

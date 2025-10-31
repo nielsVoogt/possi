@@ -7,7 +7,7 @@ import UpsertProductModal from "./components/UpsertProductModal";
 import { useDisclosure } from "@mantine/hooks";
 import { useProductManagement } from "../context/useProductManagement";
 
-const Products = () => {
+const ProductManagement = () => {
   const [opened, { open, close }] = useDisclosure(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const { activeCategory } = useProductManagement();
@@ -42,4 +42,4 @@ const Products = () => {
   );
 };
 
-export default Products;
+export default ProductManagement;
