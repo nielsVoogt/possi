@@ -41,14 +41,18 @@ const Orders = () => {
 
   return (
     <>
-      <PageHeader title="Tables" subtitle="Manage your tables">
-        <SearchField setSearchTerm={setSearchTerm} searchTerm={searchTerm} />
+      <PageHeader title="Orders" subtitle="View and manage your orders">
+        <SearchField
+          placeholder="Search orders..."
+          setSearchTerm={setSearchTerm}
+          searchTerm={searchTerm}
+        />
       </PageHeader>
 
       <div className="p-6">
         <DataTable
           withTableBorder
-          borderRadius="md"
+          borderRadius="sm"
           striped
           highlightOnHover
           records={orders || []}

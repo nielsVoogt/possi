@@ -39,7 +39,11 @@ const ManageTables = () => {
 
       <div className="p-6">
         <div className="flex items-center justify-between mb-6">
-          <SearchField searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+          <SearchField
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+            placeholder="Search tables..."
+          />
           <ViewControl
             localStorageKey={LOCALSTORAGE_KEY}
             setPreferredView={setPreferredView}
