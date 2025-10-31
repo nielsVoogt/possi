@@ -1,5 +1,5 @@
 import type { Employee } from "../../../types/employee";
-import EmployeeTile from "./EmployeeTile";
+import EmployeeTile from "../components/EmployeeTile";
 
 interface EmployeesGridProps {
   filteredEmployees: Employee[];

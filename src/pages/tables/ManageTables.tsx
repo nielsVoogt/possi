@@ -1,14 +1,22 @@
 import { useEffect, useState } from "react";
 
 import { Button } from "@mantine/core";
+import PageHeader from "../../components/pageHeader/PageHeader";
+import SearchField from "../../components/searchField/SearchField";
 import type { Table } from "../../types/table";
-import TableList from "./components/TableList";
+import Tables from "./components/Tables";
 import UpsertTableModal from "./components/UpsertTableModal";
+import ViewControl from "../../components/viewControl/ViewControl";
+import type { ViewPreference } from "../../types/preferences";
 import { useDisclosure } from "@mantine/hooks";
 
 const ManageTables = () => {
-  const [opened, { open, close }] = useDisclosure(false);
+  const LOCALSTORAGE_KEY = "tables-view";
+
   const [selectedTable, setSelectedTable] = useState<Table | null>(null);
+  const [opened, { open, close }] = useDisclosure(false);
+  const [searchTerm, setSearchTerm] = useState<string>("");
+  const [, setPreferredView] = useState<ViewPreference | undefined>(undefined);
 
   useEffect(() => {
     if (selectedTable) {
@@ -22,17 +30,35 @@ const ManageTables = () => {
   };
 
   return (
-    <div>
-      <Button variant="default" onClick={open}>
-        Add table
-      </Button>
-      <UpsertTableModal
-        opened={opened}
-        close={handleClose}
-        table={selectedTable}
-      />
-      <TableList onTableSelect={setSelectedTable} />
-    </div>
+    <>
+      <PageHeader title="Tables" subtitle="Manage your tables">
+        <Button variant="primary" onClick={open}>
+          Add table
+        </Button>
+      </PageHeader>
+
+      <div className="p-6">
+        <div className="flex items-center justify-between mb-6">
+          <SearchField searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+          <ViewControl
+            localStorageKey={LOCALSTORAGE_KEY}
+            setPreferredView={setPreferredView}
+          />
+        </div>
+
+        <Tables
+          searchTerm={searchTerm}
+          localStorageKey={LOCALSTORAGE_KEY}
+          setSelectedTable={setSelectedTable}
+        />
+
+        <UpsertTableModal
+          opened={opened}
+          close={handleClose}
+          table={selectedTable}
+        />
+      </div>
+    </>
   );
 };
 

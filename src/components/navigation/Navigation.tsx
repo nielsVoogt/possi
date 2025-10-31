@@ -63,7 +63,7 @@ const Navigation = () => {
         )}
       </div>
 
-      <div className="p-6 border-t border-white/20">
+      <div className="px-6 py-3 border-t border-white/20">
         <UnstyledButton
           onClick={handleLogout}
           className="flex items-center w-full gap-3 px-4 py-3 -ml-3 -mr-3 text-gray-400 transition-colors duration-200 rounded-md hover:text-white"

@@ -31,7 +31,7 @@ const EmployeeTile = ({ employee, onEditClick }: EmployeeTileProps) => {
 
       <div className="flex items-center justify-between">
         <div>
-          <TileButton icon="EDIT" onClick={onEditClick} label="Edit" />
+          <TileButton variant="EDIT" onClick={onEditClick} label="Edit" />
         </div>
         <div>{employee.role}</div>
       </div>

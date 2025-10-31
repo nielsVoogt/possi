@@ -18,7 +18,6 @@ import { useEffect } from "react";
 import { useForm } from "@mantine/form";
 import { useProductManagement } from "../../context/useProductManagement";
 import useProductsByCategory from "../hooks/useProductsByCategory";
-import { useQueryClient } from "@tanstack/react-query";
 
 interface UpsertProductModalProps {
   opened: boolean;
@@ -43,7 +42,6 @@ const UpsertProductModal = ({
   const { companyData } = useAuth();
   const { refetch: refetchProducts } = useProductsByCategory();
   const { refetch: refetchCategories } = useCategories();
-  const queryClient = useQueryClient();
 
   const form = useForm<UpsertProductFormValues>({
     mode: "uncontrolled",

@@ -1,14 +1,15 @@
 import { SquarePen, Trash2 } from "lucide-react";
 
 import { UnstyledButton } from "@mantine/core";
+import clsx from "clsx";
 
 interface TileButtonProps {
   onClick: () => void;
-  icon: "EDIT" | "DELETE";
+  variant: "EDIT" | "DELETE";
   label: string;
 }
 
-const TileButton = ({ onClick, icon, label }: TileButtonProps) => {
+const TileButton = ({ onClick, variant, label }: TileButtonProps) => {
   const icons = {
     EDIT: <SquarePen {...iconProps} />,
     DELETE: <Trash2 {...iconProps} />,
@@ -17,9 +18,13 @@ const TileButton = ({ onClick, icon, label }: TileButtonProps) => {
   return (
     <UnstyledButton
       onClick={onClick}
-      className="flex items-center gap-2 text-sm transition-colors text-white/70 hover:text-white"
+      className={clsx(
+        "flex items-center gap-2 text-sm transition-colors text-white/70",
+        variant === "DELETE" && "hover:text-red-400",
+        variant === "EDIT" && "hover:text-white"
+      )}
     >
-      {icons[icon]}
+      {icons[variant]}
       <span>{label}</span>
     </UnstyledButton>
   );

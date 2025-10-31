@@ -1,6 +1,6 @@
 import type { Employee } from "../../../types/employee";
-import EmployeesGrid from "./EmployeesGrid";
-import EmployeesTable from "./EmployeesTable";
+import EmployeesGrid from "../views/EmployeesGrid";
+import EmployeesTable from "../views/EmployeesTable";
 import { LoadingOverlay } from "@mantine/core";
 import { VIEW_PREFERENCES } from "../../../types/preferences";
 import { matchSorter } from "match-sorter";

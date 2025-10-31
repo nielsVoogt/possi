@@ -7,10 +7,13 @@ import { formatFirestoreDate } from "../../utils/formatFirestoreDate";
 import { useEffect, useState } from "react";
 import { useDisclosure } from "@mantine/hooks";
 import OrderDetailDrawer from "./components/OrderDetailsDrawer";
+import PageHeader from "../../components/pageHeader/PageHeader";
+import SearchField from "../../components/searchField/SearchField";
 
 const Orders = () => {
   const { companyData } = useAuth();
   const companyId = companyData?.id;
+  const [searchTerm, setSearchTerm] = useState<string>("");
 
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [opened, { open, close }] = useDisclosure(false);
@@ -37,9 +40,12 @@ const Orders = () => {
   }
 
   return (
-    <div className="flex flex-col page-container ">
-      <h2>Orders</h2>
-      <div className="flex-1 p-5">
+    <>
+      <PageHeader title="Tables" subtitle="Manage your tables">
+        <SearchField setSearchTerm={setSearchTerm} searchTerm={searchTerm} />
+      </PageHeader>
+
+      <div className="p-6">
         <DataTable
           withTableBorder
           borderRadius="md"
@@ -55,7 +61,7 @@ const Orders = () => {
         close={handleClose}
         order={selectedOrder}
       />
-    </div>
+    </>
   );
 };
 
