@@ -21,11 +21,11 @@ const Navigation = () => {
 
   const routes = [
     { to: "/products", label: "Products", icon: <Hamburger size={20} /> },
-    {
-      to: "/service",
-      label: "Service",
-      icon: <HandPlatter size={20} />,
-    },
+    // {
+    //   to: "/service",
+    //   label: "Service",
+    //   icon: <HandPlatter size={20} />,
+    // },
     { to: "/tables", label: "Tables", icon: <Tag size={20} /> },
     { to: "/orders", label: "Orders", icon: <ClipboardPenLine size={20} /> },
     { to: "/employees", label: "Employees", icon: <Users size={20} /> },
@@ -39,7 +39,10 @@ const Navigation = () => {
   return (
     <nav className="flex flex-col h-screen bg-black border-r border-white/20">
       <div className="h-24 p-6 border-b border-white/20">
-        <h1 className="mx-auto text-5xl font-bold text-white ">POSSI</h1>
+        <h1 className="flex gap-2 mx-auto text-5xl font-bold text-white">
+          {/* <HandPlatter size={42} strokeWidth={2.25} /> */}
+          POSSI
+        </h1>
       </div>
 
       <nav className="p-6">

@@ -84,10 +84,13 @@ const ProductManagement = () => {
               setPreferredView={setPreferredView}
             />
           </div>
-          <Products
-            searchTerm={searchTerm}
-            localStorageKey={LOCALSTORAGE_KEYS.PRODUCTS}
-          />
+
+          <div className="p-6 pt-0">
+            <Products
+              searchTerm={searchTerm}
+              localStorageKey={LOCALSTORAGE_KEYS.PRODUCTS}
+            />
+          </div>
         </ScrollArea>
       </div>
 
