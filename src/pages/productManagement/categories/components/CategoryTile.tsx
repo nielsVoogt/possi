@@ -1,35 +1,59 @@
 import type { Category } from "../../../../types/category";
+import TileButton from "../../../../components/buttons/TileButton";
 import { useProductManagement } from "../../context/useProductManagement";
 
-interface CategoryTileProps {
-  category: Category;
-  setActiveCategoryId: (id: string) => void;
-  handleOnEditClick: (
-    category: Category
-  ) => (e: React.MouseEvent<HTMLButtonElement>) => void;
-}
+const CategoryTile = ({ category }: { category: Category }) => {
+  const { activeCategoryId, setActiveCategoryId, setCategoryToBeEdited } =
+    useProductManagement();
 
-const CategoryTile = ({
-  category,
-  setActiveCategoryId,
-  handleOnEditClick,
-}: CategoryTileProps) => {
-  const { activeCategoryId } = useProductManagement();
+  const handleOnEditClick = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    category: Category
+  ) => {
+    e.stopPropagation();
+    setCategoryToBeEdited(category);
+  };
 
   return (
     <li
       key={category.id}
       style={{ backgroundColor: category.color }}
       onClick={() => category.id && setActiveCategoryId(category.id)}
-      className="relative px-5 py-4 rounded-sm cursor-pointer text-zinc-800"
+      className="relative w-full p-4 px-6 leading-snug text-black transition-colors border rounded-sm border-white/10 hover:cursor-pointer"
     >
       {activeCategoryId === category.id && (
         <div className="absolute left-[5px] bottom-[5px] top-[5px] w-[5px] bg-black rounded-lg"></div>
       )}
-      <div className="text-xl font-medium">{category.name}</div>
-      <div>{category.productCount} items</div>
-      <div className="text-xs">{category.vatRate}% BTW</div>
-      <button onClick={handleOnEditClick(category)}>Edit</button>
+      <div>
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <h3 className="font-medium">{category.name}</h3>
+            <p className="text-sm">{category.productCount} items</p>
+          </div>
+          <div className="shrink-0"></div>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <div className="flex gap-2">
+            <TileButton
+              variant="EDIT"
+              label="Edit"
+              onClick={(e: React.MouseEvent<HTMLButtonElement>) =>
+                handleOnEditClick(e, category)
+              }
+            />
+            <TileButton
+              hoverClass="hover:text-current/100"
+              variant="DELETE"
+              onClick={() => {
+                console.log("Delete category", category.id);
+              }}
+              label="Delete"
+            />
+          </div>
+          <div>{category.vatRate}% BTW</div>
+        </div>
+      </div>
     </li>
   );
 };

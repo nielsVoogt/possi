@@ -1,43 +1,68 @@
-import { useEffect, useState } from "react";
+import { Button, ScrollArea } from "@mantine/core";
 
-import { Button } from "@mantine/core";
-import type { Product } from "../../../types/product";
-import ProductList from "./components/ProductList";
+import ProductsGrid from "./views/ProductsGrid";
 import UpsertProductModal from "./components/UpsertProductModal";
 import { useDisclosure } from "@mantine/hooks";
+import { useEffect } from "react";
 import { useProductManagement } from "../context/useProductManagement";
 
 const ProductManagement = () => {
-  const [opened, { open, close }] = useDisclosure(false);
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [
+    opened,
+    { open: openUpsertProductModal, close: closeUpsertProductModal },
+  ] = useDisclosure(false);
+
+  const { productToBeEdited, setProductToBeEdited } = useProductManagement();
   const { activeCategory } = useProductManagement();
 
   useEffect(() => {
-    if (selectedProduct) {
-      open();
+    if (productToBeEdited) {
+      openUpsertProductModal();
     }
-  }, [selectedProduct, open]);
+  }, [productToBeEdited, openUpsertProductModal]);
 
   const handleClose = () => {
-    setSelectedProduct(null);
-    close();
+    setProductToBeEdited(null);
+    closeUpsertProductModal();
   };
 
-  if (!activeCategory) {
-    return <div>Please select a category to manage products.</div>;
-  }
-
   return (
-    <div className="mt-10">
-      <Button variant="default" onClick={open}>
-        Add product in {activeCategory?.name}
-      </Button>
+    <div className="flex flex-col">
+      <div className="flex items-center justify-between p-6 border-b border-b-white/30">
+        {!activeCategory ? (
+          <h1 className="text-lg font-medium">Products</h1>
+        ) : (
+          <div className="absolute leading-none">
+            <h1 className="text-lg font-medium">{activeCategory.name}</h1>
+            <p className="text-sm opacity-70">{activeCategory.vatRate}% BTW</p>
+          </div>
+        )}
+
+        <Button
+          onClick={openUpsertProductModal}
+          disabled={!activeCategory}
+          className="ml-auto"
+          variant="primary"
+        >
+          Add product
+        </Button>
+      </div>
+
+      <div className="relative flex-1">
+        <ScrollArea
+          className="absolute top-0 bottom-0 left-0 right-0"
+          type="always"
+          h="100%"
+        >
+          <ProductsGrid />
+        </ScrollArea>
+      </div>
+
       <UpsertProductModal
         opened={opened}
         close={handleClose}
-        product={selectedProduct}
+        product={productToBeEdited}
       />
-      <ProductList onProductSelect={setSelectedProduct} />
     </div>
   );
 };

@@ -1,10 +1,4 @@
-import {
-  Button,
-  Checkbox,
-  LoadingOverlay,
-  TextInput,
-  Title,
-} from "@mantine/core";
+import { Button, Checkbox, LoadingOverlay, TextInput } from "@mantine/core";
 import { isNotEmpty, useForm } from "@mantine/form";
 
 import { Link } from "react-router-dom";
@@ -75,48 +69,54 @@ const Register = () => {
     <form onSubmit={form.onSubmit(handleSubmit)}>
       <LoadingOverlay visible={loading} />
 
-      <Title order={2}>Register</Title>
+      <h1 className="text-2xl font-semibold">Register</h1>
+      <p className="mt-2 text-sm text-white/70">
+        Register your restaurant and start managing sales with ease.
+      </p>
 
-      <div className="my-6 space-y-2">
+      <div className="mt-5 space-y-4">
         <TextInput
-          withAsterisk
           type="text"
           label="Restaurant name"
-          placeholder="Restaurant name"
+          placeholder="Your restaurant name"
           {...form.getInputProps("companyName")}
         />
 
         <TextInput
-          withAsterisk
           type="text"
-          label="Name"
-          placeholder="Name"
+          label="Full name"
+          placeholder="Your full name"
           {...form.getInputProps("name")}
         />
 
         <TextInput
-          withAsterisk
           label="Email"
           placeholder="your@email.com"
           {...form.getInputProps("email")}
         />
 
         <TextInput
-          withAsterisk
           type="password"
           label="Password"
-          placeholder="Password"
+          placeholder="Choose a password"
           {...form.getInputProps("password")}
         />
 
         <Checkbox
           mt="md"
-          label="I agree to sell my privacy"
+          label="I agree to the Terms of Service"
+          color="green"
           {...form.getInputProps("termsOfService", { type: "checkbox" })}
         />
       </div>
 
-      <Button type="submit" disabled={!form.values.termsOfService} fullWidth>
+      <Button
+        disabled={!form.values.termsOfService}
+        variant="primary"
+        className="mt-7"
+        type="submit"
+        fullWidth
+      >
         Sign Up
       </Button>
     </form>

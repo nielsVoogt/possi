@@ -4,12 +4,18 @@ import { UnstyledButton } from "@mantine/core";
 import clsx from "clsx";
 
 interface TileButtonProps {
-  onClick: () => void;
+  onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  hoverClass?: string;
   variant: "EDIT" | "DELETE";
   label: string;
 }
 
-const TileButton = ({ onClick, variant, label }: TileButtonProps) => {
+const TileButton = ({
+  onClick,
+  variant,
+  label,
+  hoverClass,
+}: TileButtonProps) => {
   const icons = {
     EDIT: <SquarePen {...iconProps} />,
     DELETE: <Trash2 {...iconProps} />,
@@ -19,9 +25,10 @@ const TileButton = ({ onClick, variant, label }: TileButtonProps) => {
     <UnstyledButton
       onClick={onClick}
       className={clsx(
-        "flex items-center gap-2 text-sm transition-colors text-white/70",
-        variant === "DELETE" && "hover:text-red-400",
-        variant === "EDIT" && "hover:text-white"
+        "flex items-center gap-2 text-sm transition-colors text-current/60",
+        variant === "DELETE" && !hoverClass && "hover:text-red-400",
+        variant === "EDIT" && !hoverClass && "hover:text-current/100",
+        hoverClass
       )}
     >
       {icons[variant]}

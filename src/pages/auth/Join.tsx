@@ -1,4 +1,4 @@
-import { Button, TextInput } from "@mantine/core";
+import { Button, Checkbox, TextInput } from "@mantine/core";
 
 import { signUpWithInvite } from "../../api/invite";
 import { useForm } from "@mantine/form";
@@ -13,10 +13,13 @@ const Join = () => {
       email: "",
       password: "",
       inviteCode: "",
+      termsOfService: false,
     },
 
     validate: {
       email: (value) => (/^\S+@\S+$/.test(value) ? null : "Invalid email"),
+      password: (value) =>
+        value.length >= 6 ? null : "Password must be at least 6 characters",
     },
   });
 
@@ -32,31 +35,49 @@ const Join = () => {
 
   return (
     <form onSubmit={form.onSubmit(handleSubmit)}>
-      <h2>Join</h2>
+      <h1 className="text-2xl font-semibold">Join</h1>
+      <p className="mt-2 text-sm text-white/70">
+        Welcome! Your restaurant has invited you to join their POS team.
+        Complete the form to set up your access.
+      </p>
 
-      <TextInput
-        withAsterisk
-        label="Email"
-        placeholder="your@email.com"
-        {...form.getInputProps("email")}
-      />
+      <div className="mt-5 space-y-4">
+        <TextInput
+          {...form.getInputProps("email")}
+          placeholder="your@email.com"
+          label="Email"
+        />
 
-      <TextInput
-        withAsterisk
-        type="password"
-        label="Password"
-        placeholder="Password"
-        {...form.getInputProps("password")}
-      />
+        <TextInput
+          {...form.getInputProps("password")}
+          placeholder="Choose a password"
+          label="Password"
+          type="password"
+        />
 
-      <TextInput
-        withAsterisk
-        label="InviteCode"
-        placeholder="ABC14"
-        {...form.getInputProps("inviteCode")}
-      />
+        <TextInput
+          {...form.getInputProps("inviteCode")}
+          placeholder="ABC14"
+          label="Invite code"
+        />
 
-      <Button type="submit">Sign Up</Button>
+        <Checkbox
+          mt="md"
+          label="I agree to the Terms of Service"
+          color="green"
+          {...form.getInputProps("termsOfService", { type: "checkbox" })}
+        />
+      </div>
+
+      <Button
+        disabled={!form.values.termsOfService}
+        variant="primary"
+        className="mt-7"
+        type="submit"
+        fullWidth
+      >
+        Register and join
+      </Button>
 
       {error && <p className="error">{error}</p>}
     </form>

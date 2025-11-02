@@ -9,7 +9,7 @@ interface EmployeeTileProps {
 
 const EmployeeTile = ({ employee, onEditClick }: EmployeeTileProps) => {
   return (
-    <div className="w-full p-4 leading-snug transition-colors border rounded-sm bg-white/5 border-white/10">
+    <li className="w-full p-4 leading-snug transition-colors border rounded-sm bg-white/5 border-white/10">
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="font-medium ">{employee.name}</h3>
@@ -35,7 +35,7 @@ const EmployeeTile = ({ employee, onEditClick }: EmployeeTileProps) => {
         </div>
         <div>{employee.role}</div>
       </div>
-    </div>
+    </li>
   );
 };
 

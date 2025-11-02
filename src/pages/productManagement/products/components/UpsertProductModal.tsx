@@ -43,15 +43,17 @@ const UpsertProductModal = ({
   const { refetch: refetchProducts } = useProductsByCategory();
   const { refetch: refetchCategories } = useCategories();
 
+  const formValues = (product?: Product) => ({
+    name: product ? product.name : "",
+    price: product ? String(product.price) : "",
+    allergens: product ? product.allergens : [],
+    description: product ? product.description || "" : "",
+    isOrderable: product ? product.isOrderable : true,
+  });
+
   const form = useForm<UpsertProductFormValues>({
     mode: "uncontrolled",
-    initialValues: {
-      name: "",
-      price: "",
-      allergens: [],
-      description: "",
-      isOrderable: true,
-    },
+    initialValues: formValues(),
 
     validate: {
       name: (value) => (value ? null : "Name is required"),
@@ -107,13 +109,7 @@ const UpsertProductModal = ({
 
   useEffect(() => {
     if (product) {
-      form.setValues({
-        name: product.name,
-        price: String(product.price),
-        allergens: product.allergens,
-        description: product.description,
-        isOrderable: product.isOrderable,
-      });
+      form.setValues(formValues(product));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product]);

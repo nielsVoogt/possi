@@ -11,7 +11,7 @@ const EmployeesGrid = ({
   onEditClick,
 }: EmployeesGridProps) => {
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-4">
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-4">
       {!!filteredEmployees?.length &&
         filteredEmployees.map((employee: Employee) => (
           <EmployeeTile
@@ -20,7 +20,7 @@ const EmployeesGrid = ({
             onEditClick={() => onEditClick(employee)}
           />
         ))}
-    </div>
+    </ul>
   );
 };
 

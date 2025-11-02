@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ProductManagementContext } from "./ProductManagementContext";
 import type { Category } from "../../../types/category";
 import { useCategories } from "../../../hooks/useCategories";
+import type { Product } from "../../../types/product";
 
 export const ProductManagementProvider = ({
   children,
@@ -10,6 +11,14 @@ export const ProductManagementProvider = ({
 }) => {
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<Category | null>(null);
+
+  const [categoryToBeEdited, setCategoryToBeEdited] = useState<Category | null>(
+    null
+  );
+  const [productToBeEdited, setProductToBeEdited] = useState<Product | null>(
+    null
+  );
+
   const { data: categories } = useCategories();
 
   useEffect(() => {
@@ -28,6 +37,10 @@ export const ProductManagementProvider = ({
         activeCategoryId,
         setActiveCategoryId,
         activeCategory,
+        categoryToBeEdited,
+        setCategoryToBeEdited,
+        productToBeEdited,
+        setProductToBeEdited,
       }}
     >
       {children}

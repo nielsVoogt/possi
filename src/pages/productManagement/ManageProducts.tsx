@@ -22,7 +22,7 @@ const ManageProducts = () => {
       </PageHeader>
 
       <ProductManagementProvider>
-        <div className="grid grid-cols-[350px_1fr] gap-6">
+        <div className="grid grid-cols-[350px_1fr] flex-1 h-[calc(100vh-96px)]">
           <CategoryManagement />
           <ProductManagement />
         </div>

@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import { AppLayout } from "./components/layout/AppLayout";
 import { AuthLayout } from "./components/layout/AuthLayout";
 import Dashboard from "./pages/dashboard/Dashboard";
+import ErrorPage from "./pages/error/ErrorPage";
 import Join from "./pages/auth/Join";
 import Login from "./pages/auth/Login";
 import ManageEmployees from "./pages/employees/ManageEmployees";
@@ -35,6 +36,8 @@ function App() {
           <Route path="/employees" element={<ManageEmployees />} />
         </Route>
       </Route>
+
+      <Route path="*" element={<ErrorPage />} />
     </Routes>
   );
 }
