@@ -1,5 +1,6 @@
 import {
   collection,
+  deleteDoc,
   doc,
   getDocs,
   orderBy,
@@ -97,4 +98,27 @@ async function updateCategory({
   }
 }
 
-export { addCategory, updateCategory, fetchCategories };
+async function deleteCategory({
+  companyId,
+  categoryId,
+}: {
+  companyId: string;
+  categoryId: string;
+}): Promise<void> {
+  try {
+    const categoryRef = doc(
+      db,
+      "companies",
+      companyId,
+      "categories",
+      categoryId
+    );
+    await deleteDoc(categoryRef);
+    console.log(`Category removed`);
+  } catch (error) {
+    console.error("Error deleting category:", error);
+    throw error;
+  }
+}
+
+export { addCategory, updateCategory, fetchCategories, deleteCategory };

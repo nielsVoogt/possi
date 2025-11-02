@@ -1,12 +1,11 @@
 import type { Product } from "../../../../types/product";
 import ProductTile from "../components/ProductTile";
-import useProductsByCategory from "../hooks/useProductsByCategory";
 
-const ProductsGrid = () => {
-  const { data: products, isLoading } = useProductsByCategory();
+interface ProductsGridProps {
+  filteredProducts: Product[];
+}
 
-  const filteredProducts = products;
-
+const ProductsGrid = ({ filteredProducts }: ProductsGridProps) => {
   return (
     <ul className="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-4 p-6">
       {!!filteredProducts?.length &&

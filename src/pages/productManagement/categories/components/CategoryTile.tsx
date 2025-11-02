@@ -1,10 +1,20 @@
 import type { Category } from "../../../../types/category";
 import TileButton from "../../../../components/buttons/TileButton";
+import useDeleteCategory from "../../hooks/useDeleteCategory";
 import { useProductManagement } from "../../context/useProductManagement";
 
 const CategoryTile = ({ category }: { category: Category }) => {
+  const { handleDeleteCategory } = useDeleteCategory();
   const { activeCategoryId, setActiveCategoryId, setCategoryToBeEdited } =
     useProductManagement();
+
+  const handleOnDeleteClick = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    category: Category
+  ) => {
+    e.stopPropagation();
+    handleDeleteCategory(category);
+  };
 
   const handleOnEditClick = (
     e: React.MouseEvent<HTMLButtonElement>,
@@ -45,8 +55,8 @@ const CategoryTile = ({ category }: { category: Category }) => {
             <TileButton
               hoverClass="hover:text-current/100"
               variant="DELETE"
-              onClick={() => {
-                console.log("Delete category", category.id);
+              onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
+                handleOnDeleteClick(e, category);
               }}
               label="Delete"
             />

@@ -2,6 +2,7 @@ import {
   InputWrapper,
   LoadingOverlay,
   MantineProvider,
+  Modal,
   createTheme,
 } from "@mantine/core";
 
@@ -24,6 +25,13 @@ const theme = createTheme({
       defaultProps: {
         loaderProps: { type: "dots" },
         overlayProps: { color: "#111315" },
+      },
+    }),
+    Modal: Modal.extend({
+      defaultProps: {
+        centered: true,
+        radius: "md",
+        overlayProps: { backgroundOpacity: 0.8 },
       },
     }),
   },

@@ -1,12 +1,21 @@
 import { Button, ScrollArea } from "@mantine/core";
+import { useEffect, useState } from "react";
 
-import ProductsGrid from "./views/ProductsGrid";
+import Products from "./components/Products";
+import SearchField from "../../../components/searchField/SearchField";
 import UpsertProductModal from "./components/UpsertProductModal";
+import ViewControl from "../../../components/viewControl/ViewControl";
+import type { ViewPreference } from "../../../types/preferences";
 import { useDisclosure } from "@mantine/hooks";
-import { useEffect } from "react";
 import { useProductManagement } from "../context/useProductManagement";
 
+// MOVE THIS TO UTIL?
+const LOCALSTORAGE_KEY = "service-view";
+
 const ProductManagement = () => {
+  const [searchTerm, setSearchTerm] = useState<string>("");
+  const [, setPreferredView] = useState<ViewPreference | undefined>(undefined);
+
   const [
     opened,
     { open: openUpsertProductModal, close: closeUpsertProductModal },
@@ -54,7 +63,21 @@ const ProductManagement = () => {
           type="always"
           h="100%"
         >
-          <ProductsGrid />
+          <div className="flex items-center justify-between p-6 pb-0">
+            <SearchField
+              searchTerm={searchTerm}
+              setSearchTerm={setSearchTerm}
+              placeholder="Search products.."
+            />
+            <ViewControl
+              localStorageKey={LOCALSTORAGE_KEY}
+              setPreferredView={setPreferredView}
+            />
+          </div>
+          <Products
+            searchTerm={searchTerm}
+            localStorageKey={LOCALSTORAGE_KEY}
+          />
         </ScrollArea>
       </div>
 

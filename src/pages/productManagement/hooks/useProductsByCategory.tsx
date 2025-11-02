@@ -1,6 +1,6 @@
-import { fetchProductsByCategory } from "../../../../api/products";
-import { useAuth } from "../../../../context/useAuth";
-import { useProductManagement } from "../../context/useProductManagement";
+import { fetchProductsByCategory } from "../../../api/products";
+import { useAuth } from "../../../context/useAuth";
+import { useProductManagement } from "../context/useProductManagement";
 import { useQuery } from "@tanstack/react-query";
 
 const useProductsByCategory = () => {

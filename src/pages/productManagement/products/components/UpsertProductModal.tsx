@@ -17,7 +17,7 @@ import { useCategories } from "../../../../hooks/useCategories";
 import { useEffect } from "react";
 import { useForm } from "@mantine/form";
 import { useProductManagement } from "../../context/useProductManagement";
-import useProductsByCategory from "../hooks/useProductsByCategory";
+import useProductsByCategory from "../../hooks/useProductsByCategory";
 
 interface UpsertProductModalProps {
   opened: boolean;

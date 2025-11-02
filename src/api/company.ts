@@ -66,7 +66,6 @@ async function createCompany(
   userId: string
 ): Promise<string> {
   try {
-    // 1️⃣ Create company
     const companyRef = await addDoc(collection(db, "companies"), {
       companyName,
       adminId: userId,
