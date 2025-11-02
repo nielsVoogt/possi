@@ -9,6 +9,7 @@ import {
 import { addProduct, updateProduct } from "../../../../api/products";
 
 import AllergensMultiselect from "./AllergensMultiselect";
+import type { Category } from "../../../../types/category";
 import PriceInput from "./PriceInput";
 import type { Product } from "../../../../types/product";
 import { showNotification } from "@mantine/notifications";
@@ -16,29 +17,21 @@ import { useAuth } from "../../../../context/useAuth";
 import { useCategories } from "../../../../hooks/useCategories";
 import { useEffect } from "react";
 import { useForm } from "@mantine/form";
-import { useProductManagement } from "../../context/useProductManagement";
 import useProductsByCategory from "../../hooks/useProductsByCategory";
 
 interface UpsertProductModalProps {
   opened: boolean;
   close: () => void;
   product?: Product | null;
-}
-
-export interface UpsertProductFormValues {
-  name: string;
-  price: string;
-  allergens: string[];
-  description: string;
-  isOrderable: boolean;
+  activeCategory?: Category | null;
 }
 
 const UpsertProductModal = ({
   opened,
   close,
   product,
+  activeCategory,
 }: UpsertProductModalProps) => {
-  const { activeCategoryId, activeCategory } = useProductManagement();
   const { companyData } = useAuth();
   const { refetch: refetchProducts } = useProductsByCategory();
   const { refetch: refetchCategories } = useCategories();
@@ -64,7 +57,7 @@ const UpsertProductModal = ({
     try {
       if (
         !activeCategory ||
-        !activeCategoryId ||
+        !activeCategory.id ||
         !companyData ||
         !companyData.id
       )
@@ -78,7 +71,7 @@ const UpsertProductModal = ({
         allergens,
         description,
         isOrderable,
-        categoryId: activeCategoryId,
+        categoryId: activeCategory.id,
         companyId: companyData.id,
         vatRate: activeCategory?.vatRate,
       };
@@ -165,3 +158,11 @@ const UpsertProductModal = ({
 };
 
 export default UpsertProductModal;
+
+export interface UpsertProductFormValues {
+  name: string;
+  price: string;
+  allergens: string[];
+  description: string;
+  isOrderable: boolean;
+}

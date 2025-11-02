@@ -1,11 +1,11 @@
 import { fetchProductsByCategory } from "../../../api/products";
 import { useAuth } from "../../../context/useAuth";
-import { useProductManagement } from "../context/useProductManagement";
+import { useProductManagementStore } from "../store/productManagementStore";
 import { useQuery } from "@tanstack/react-query";
 
 const useProductsByCategory = () => {
   const { companyData } = useAuth();
-  const { activeCategoryId } = useProductManagement();
+  const { activeCategoryId } = useProductManagementStore();
 
   return useQuery({
     queryKey: ["products", activeCategoryId],

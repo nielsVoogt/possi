@@ -4,6 +4,7 @@
     color: black;
     border-width: 0;
     font-weight: 500;
+    transition: color .2s, background .2s;
 
     &[data-disabled='true'] {
       opacity: .5;

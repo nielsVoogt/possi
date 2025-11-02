@@ -1,12 +1,15 @@
 import type { Category } from "../../../../types/category";
 import TileButton from "../../../../components/buttons/TileButton";
+import clsx from "clsx";
 import useDeleteCategory from "../../hooks/useDeleteCategory";
-import { useProductManagement } from "../../context/useProductManagement";
+import { useProductManagementStore } from "../../store/productManagementStore";
+
+// import { useProductManagement } from "../../context/useProductManagement";
 
 const CategoryTile = ({ category }: { category: Category }) => {
   const { handleDeleteCategory } = useDeleteCategory();
   const { activeCategoryId, setActiveCategoryId, setCategoryToBeEdited } =
-    useProductManagement();
+    useProductManagementStore();
 
   const handleOnDeleteClick = (
     e: React.MouseEvent<HTMLButtonElement>,
@@ -29,11 +32,14 @@ const CategoryTile = ({ category }: { category: Category }) => {
       key={category.id}
       style={{ backgroundColor: category.color }}
       onClick={() => category.id && setActiveCategoryId(category.id)}
-      className="relative w-full p-4 px-6 leading-snug text-black transition-colors border rounded-sm border-white/10 hover:cursor-pointer"
+      className="relative w-full p-4 px-6 leading-snug text-black transition-colors border rounded-sm border-white/10 hover:cursor-pointer "
     >
-      {activeCategoryId === category.id && (
-        <div className="absolute left-[5px] bottom-[5px] top-[5px] w-[5px] bg-black rounded-lg"></div>
-      )}
+      <div
+        className={clsx(
+          "absolute left-[5px] bottom-[5px] top-[5px] w-[5px] bg-black rounded-lg opacity-0 transition-all 1-translate-y-1 ",
+          activeCategoryId === category.id && "opacity-100 translate-0"
+        )}
+      ></div>
 
       <div>
         <div className="flex items-center justify-between mb-4">
@@ -45,7 +51,7 @@ const CategoryTile = ({ category }: { category: Category }) => {
         </div>
 
         <div className="flex items-center justify-between">
-          <div className="flex gap-2">
+          <div className="flex gap-4">
             <TileButton
               variant="EDIT"
               label="Edit"

@@ -3,10 +3,10 @@ import type { Product } from "../../../../types/product";
 import TileButton from "../../../../components/buttons/TileButton";
 import { formatPrice } from "../../../../utils/formatPrice";
 import useDeleteProduct from "../../hooks/useDeleteProduct";
-import { useProductManagement } from "../../context/useProductManagement";
+import { useProductManagementStore } from "../../store/productManagementStore";
 
 const ProductTile = ({ product }: { product: Product }) => {
-  const { setProductToBeEdited } = useProductManagement();
+  const { setProductToBeEdited } = useProductManagementStore();
   const { handleDeleteProduct } = useDeleteProduct();
 
   return (

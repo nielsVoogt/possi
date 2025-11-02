@@ -7,8 +7,11 @@ const AuthLayout = () => {
       <div className="p-6 border border-white/10 bg-[#111315] rounded-md max-w-xs w-full mx-auto mt-20">
         <Outlet />
       </div>
+
+      {/* @TODO: Implement the authentication portal */}
+      <div id="auth-portal"></div>
     </div>
   );
 };
 
-export { AuthLayout };
+export default AuthLayout;

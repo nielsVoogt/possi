@@ -1,7 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 
-import { AppLayout } from "./components/layout/AppLayout";
-import { AuthLayout } from "./components/layout/AuthLayout";
+import AppLayout from "./components/layout/AppLayout";
+import AuthLayout from "./components/layout/AuthLayout";
 import Dashboard from "./pages/dashboard/Dashboard";
 import ErrorPage from "./pages/error/ErrorPage";
 import Join from "./pages/auth/Join";

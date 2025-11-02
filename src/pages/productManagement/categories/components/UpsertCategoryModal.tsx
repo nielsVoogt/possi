@@ -14,7 +14,7 @@ import { useAuth } from "../../../../context/useAuth";
 import { useCategories } from "../../../../hooks/useCategories";
 import { useEffect } from "react";
 import { useForm } from "@mantine/form";
-import { useProductManagement } from "../../context/useProductManagement";
+import { useProductManagementStore } from "../../store/productManagementStore";
 
 interface UpsertCategoryModalProps {
   opened: boolean;
@@ -28,7 +28,7 @@ const UpsertCategoryModal = ({
   category,
 }: UpsertCategoryModalProps) => {
   const { companyData } = useAuth();
-  const { setActiveCategoryId } = useProductManagement();
+  const { setActiveCategoryId } = useProductManagementStore();
 
   const form = useForm({
     initialValues: {
@@ -115,6 +115,7 @@ const UpsertCategoryModal = ({
             />
 
             {/* @TODO: UPDATE THE VAT RATES OF ALL AFFECTED ITEMS */}
+            {/* {/* @TODO: VATRATE SHOULD BE MANAGABLE IN SETTINGS */}
 
             <Select
               label="VAT"
@@ -130,7 +131,6 @@ const UpsertCategoryModal = ({
                   value: "9",
                 },
               ]}
-              // @TODO: VATRATE SHOULD BE MANAGABLE IN SETTINGS
             />
 
             <InputWrapper

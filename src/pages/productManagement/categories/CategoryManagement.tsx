@@ -4,7 +4,7 @@ import Categories from "./components/Categories";
 import UpsertCategoryModal from "./components/UpsertCategoryModal";
 import { useDisclosure } from "@mantine/hooks";
 import { useEffect } from "react";
-import { useProductManagement } from "../context/useProductManagement";
+import { useProductManagementStore } from "../store/productManagementStore";
 
 const CategoryManagement = () => {
   const [
@@ -12,7 +12,8 @@ const CategoryManagement = () => {
     { open: openUpsertCategoryModal, close: closeUpsertCategoryModal },
   ] = useDisclosure(false);
 
-  const { categoryToBeEdited, setCategoryToBeEdited } = useProductManagement();
+  const { categoryToBeEdited, setCategoryToBeEdited } =
+    useProductManagementStore();
 
   useEffect(() => {
     if (categoryToBeEdited) {
