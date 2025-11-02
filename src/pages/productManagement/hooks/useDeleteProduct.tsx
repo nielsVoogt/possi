@@ -3,13 +3,15 @@ import { deleteProduct } from "../../../api/products";
 import { modals } from "@mantine/modals";
 import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../context/useAuth";
-import { useProducts } from "../../service/hooks/useProducts";
+import { useCategories } from "../../../hooks/useCategories";
+import useProductsByCategory from "./useProductsByCategory";
 
 // @TODO: WHY ARE WE USING THE SERVICE HOOK HERE???
 
 const useDeleteProduct = () => {
   const { companyData } = useAuth();
-  const { refetchProducts } = useProducts();
+  const { refetch: refetchProductsByCategory } = useProductsByCategory();
+  const { refetch: refetchCategories } = useCategories();
 
   // @TODO: looks like doodoo atm, make it prettier later
 
@@ -33,8 +35,8 @@ const useDeleteProduct = () => {
           categoryId: product.categoryId,
         });
 
-        refetchProducts();
-
+        refetchProductsByCategory();
+        refetchCategories();
         showNotification({
           title: "Success",
           message: `Product deleted`,
