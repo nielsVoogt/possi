@@ -97,6 +97,10 @@ const UpsertCategoryModal = ({
         opened={opened}
         onClose={handleClose}
         title={category ? "Edit category" : "Create category"}
+        classNames={{
+          header: "mb-5 py-4 border-b border-white/10",
+          title: "font-medium uppercase",
+        }}
         radius={"lg"}
         withOverlay
         centered
@@ -113,7 +117,7 @@ const UpsertCategoryModal = ({
             {/* @TODO: UPDATE THE VAT RATES OF ALL AFFECTED ITEMS */}
 
             <Select
-              label="BTW"
+              label="VAT"
               description="Select the VAT rate for this category, all products in this category will inherit this rate"
               {...form.getInputProps("vatRate")}
               data={[
@@ -158,8 +162,14 @@ const UpsertCategoryModal = ({
             </InputWrapper>
           </div>
 
-          <div className="flex justify-between mt-5">
-            <Button variant="transparent" color="white" className="font-normal">
+          <div className="flex justify-between p-6 mt-5 -m-6 border-t border-white/10">
+            <Button
+              variant="light"
+              color="rgba(255, 255, 255, 1)"
+              className="font-normal"
+              onClick={handleClose}
+              type="button"
+            >
               Cancel
             </Button>
             <Button type="submit" variant="primary">

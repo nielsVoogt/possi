@@ -31,6 +31,7 @@ const theme = createTheme({
       defaultProps: {
         centered: true,
         radius: "md",
+        padding: 24,
         overlayProps: { backgroundOpacity: 0.8 },
       },
     }),

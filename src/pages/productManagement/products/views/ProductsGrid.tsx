@@ -7,7 +7,7 @@ interface ProductsGridProps {
 
 const ProductsGrid = ({ filteredProducts }: ProductsGridProps) => {
   return (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-4 p-6">
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-4">
       {!!filteredProducts?.length &&
         filteredProducts.map((product: Product) => (
           <ProductTile key={product.id} product={product} />

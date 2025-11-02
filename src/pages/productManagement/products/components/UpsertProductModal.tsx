@@ -2,7 +2,6 @@ import {
   Button,
   Input,
   Modal,
-  NumberInput,
   Switch,
   TextInput,
   Textarea,
@@ -10,6 +9,7 @@ import {
 import { addProduct, updateProduct } from "../../../../api/products";
 
 import AllergensMultiselect from "./AllergensMultiselect";
+import PriceInput from "./PriceInput";
 import type { Product } from "../../../../types/product";
 import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../../context/useAuth";
@@ -136,13 +136,7 @@ const UpsertProductModal = ({
             label="Name"
           />
 
-          <NumberInput
-            {...form.getInputProps("price")}
-            label="Prijs ex. BTW"
-            placeholder="00.00"
-            hideControls
-            prefix="€"
-          />
+          <PriceInput form={form} vatRate={activeCategory?.vatRate} />
 
           <Textarea
             {...form.getInputProps("description")}
@@ -162,7 +156,7 @@ const UpsertProductModal = ({
           />
         </div>
 
-        <Button type="submit">
+        <Button type="submit" variant="primary">
           {product ? "Update product" : "Create product"}
         </Button>
       </form>

@@ -1,14 +1,13 @@
 import { Button } from "@mantine/core";
 import Employees from "./components/Employees";
 import InviteEmployeeModal from "./components/InviteEmployeeModal";
+import { LOCALSTORAGE_KEYS } from "../../types/localStorageKeys";
 import PageHeader from "../../components/pageHeader/PageHeader";
 import SearchField from "../../components/searchField/SearchField";
 import ViewControl from "../../components/viewControl/ViewControl";
 import type { ViewPreference } from "../../types/preferences";
 import { useDisclosure } from "@mantine/hooks";
 import { useState } from "react";
-
-const LOCALSTORAGE_KEY = "employees-view";
 
 const ManageEmployees = () => {
   const [opened, { open, close }] = useDisclosure(false);
@@ -31,12 +30,15 @@ const ManageEmployees = () => {
             placeholder="Search employees..."
           />
           <ViewControl
-            localStorageKey={LOCALSTORAGE_KEY}
+            localStorageKey={LOCALSTORAGE_KEYS.EMPLOYEES}
             setPreferredView={setPreferredView}
           />
         </div>
 
-        <Employees searchTerm={searchTerm} localStorageKey={LOCALSTORAGE_KEY} />
+        <Employees
+          searchTerm={searchTerm}
+          localStorageKey={LOCALSTORAGE_KEYS.EMPLOYEES}
+        />
 
         <InviteEmployeeModal opened={opened} close={close} />
       </div>

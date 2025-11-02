@@ -34,6 +34,7 @@ const CategoryTile = ({ category }: { category: Category }) => {
       {activeCategoryId === category.id && (
         <div className="absolute left-[5px] bottom-[5px] top-[5px] w-[5px] bg-black rounded-lg"></div>
       )}
+
       <div>
         <div className="flex items-center justify-between mb-4">
           <div>

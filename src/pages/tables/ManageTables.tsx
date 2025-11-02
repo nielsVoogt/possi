@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { Button } from "@mantine/core";
+import { LOCALSTORAGE_KEYS } from "../../types/localStorageKeys";
 import PageHeader from "../../components/pageHeader/PageHeader";
 import SearchField from "../../components/searchField/SearchField";
 import type { Table } from "../../types/table";
@@ -11,8 +12,6 @@ import type { ViewPreference } from "../../types/preferences";
 import { useDisclosure } from "@mantine/hooks";
 
 const ManageTables = () => {
-  const LOCALSTORAGE_KEY = "tables-view";
-
   const [selectedTable, setSelectedTable] = useState<Table | null>(null);
   const [opened, { open, close }] = useDisclosure(false);
   const [searchTerm, setSearchTerm] = useState<string>("");
@@ -45,14 +44,14 @@ const ManageTables = () => {
             placeholder="Search tables..."
           />
           <ViewControl
-            localStorageKey={LOCALSTORAGE_KEY}
+            localStorageKey={LOCALSTORAGE_KEYS.TABLES}
             setPreferredView={setPreferredView}
           />
         </div>
 
         <Tables
           searchTerm={searchTerm}
-          localStorageKey={LOCALSTORAGE_KEY}
+          localStorageKey={LOCALSTORAGE_KEYS.TABLES}
           setSelectedTable={setSelectedTable}
         />
 

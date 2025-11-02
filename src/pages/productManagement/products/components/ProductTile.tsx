@@ -17,7 +17,7 @@ const ProductTile = ({ product }: { product: Product }) => {
           <p className="mt-2 text-sm text-white/70">{product.description}</p>
 
           {product.allergens.length > 0 && (
-            <ul className="mt-2">
+            <ul className="my-2">
               {product.allergens.map((allergen) => (
                 <li key={allergen} className="inline-block mr-2 text-xs">
                   <Badge
