@@ -26,6 +26,16 @@ interface UpsertProductModalProps {
   activeCategory?: Category | null;
 }
 
+function formValues(product?: Product): UpsertProductFormValues {
+  return {
+    name: product ? product.name : "",
+    price: product ? String(product.price) : "",
+    allergens: product ? product.allergens : [],
+    description: product ? product.description || "" : "",
+    isOrderable: product ? product.isOrderable : true,
+  };
+}
+
 const UpsertProductModal = ({
   opened,
   close,
@@ -35,14 +45,6 @@ const UpsertProductModal = ({
   const { companyData } = useAuth();
   const { refetch: refetchProducts } = useProductsByCategory();
   const { refetch: refetchCategories } = useCategories();
-
-  const formValues = (product?: Product) => ({
-    name: product ? product.name : "",
-    price: product ? String(product.price) : "",
-    allergens: product ? product.allergens : [],
-    description: product ? product.description || "" : "",
-    isOrderable: product ? product.isOrderable : true,
-  });
 
   const form = useForm<UpsertProductFormValues>({
     mode: "uncontrolled",
@@ -95,8 +97,8 @@ const UpsertProductModal = ({
         message: `Product ${values.name} ${product ? "updated" : "created"}`,
         color: "green",
       });
-      form.reset();
-      close();
+
+      handleClose();
     } catch (err) {
       console.log("Something went wrong:", err);
     }
@@ -110,20 +112,20 @@ const UpsertProductModal = ({
   }, [product]);
 
   const handleClose = () => {
-    form.reset();
+    setTimeout(() => form.reset(), 200);
     close();
   };
 
   return (
     <Modal
-      title={product ? "Edit product" : "Create product"}
+      title={product ? "Add product" : "Create product"}
       onClose={handleClose}
       opened={opened}
       withOverlay
       centered
     >
       <form onSubmit={form.onSubmit(handleSubmit)}>
-        <div className="mb-5 space-y-4">
+        <div className="mb-5 space-y-3">
           <TextInput
             {...form.getInputProps("name")}
             placeholder="E.G. Cappuccino"
@@ -144,7 +146,7 @@ const UpsertProductModal = ({
 
           <Switch
             {...form.getInputProps("isOrderable", { type: "checkbox" })}
-            label="Product is bestelbaar"
+            label="Available for order"
             withThumbIndicator={false}
             color="green"
           />

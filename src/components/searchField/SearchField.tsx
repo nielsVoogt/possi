@@ -5,7 +5,7 @@ interface SearchFieldProps {
   searchTerm: string;
   setSearchTerm: (term: string) => void;
   placeholder: string;
-  disabled: boolean;
+  disabled?: boolean;
 }
 
 const SearchField = ({
@@ -19,7 +19,7 @@ const SearchField = ({
       onChange={(e) => setSearchTerm(e.target.value)}
       leftSection={<Search size={15} />}
       placeholder={placeholder}
-      disabled={disabled}
+      disabled={disabled || false}
       className="flex-1 max-w-xs min-w-0"
       value={searchTerm}
     />

@@ -14,11 +14,9 @@ const useDeleteCategory = () => {
     if (category.productCount > 0) {
       modals.open({
         title: (
-          <div className="text-lg font-semibold">
-            Can't delete category {category.name}
-          </div>
+          <div className="text-lg font-semibold">Can't delete category</div>
         ),
-        size: "md",
+        size: "sm",
         children: (
           <>
             <div className="text-sm">
@@ -29,6 +27,7 @@ const useDeleteCategory = () => {
               variant="primary"
               onClick={() => modals.closeAll()}
               className="mt-5"
+              fullWidth
             >
               I understand
             </Button>

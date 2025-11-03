@@ -69,7 +69,7 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
   }, [table]);
 
   const handleClose = () => {
-    form.reset();
+    setTimeout(() => form.reset(), 200);
     close();
   };
 

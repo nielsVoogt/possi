@@ -68,15 +68,15 @@ const UpsertCategoryModal = ({
         message: `Category ${values.name} ${category ? "updated" : "created"}`,
         color: "green",
       });
-      form.reset();
-      close();
+
+      handleClose();
     } catch (err) {
       console.log("Something went wrong:", err);
     }
   };
 
   const handleClose = () => {
-    form.reset();
+    setTimeout(() => form.reset(), 200);
     close();
   };
 
@@ -99,12 +99,11 @@ const UpsertCategoryModal = ({
         title={category ? "Edit category" : "Add category"}
       >
         <form onSubmit={form.onSubmit(handleSubmit)}>
-          <div className="space-y-4">
+          <div className="space-y-3">
             <TextInput
               {...form.getInputProps("name")}
-              placeholder="Naam"
-              withAsterisk
-              label="Name"
+              placeholder="E.G. Beverages"
+              label="Category name"
             />
 
             {/* @TODO: UPDATE THE VAT RATES OF ALL AFFECTED ITEMS */}
