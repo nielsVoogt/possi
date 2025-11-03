@@ -10,9 +10,7 @@ interface ProtectedRouteProps {
 }
 
 const ProtectedRoute = ({ roles, children }: ProtectedRouteProps) => {
-  const { user, currentEmployee, companyData, loading } = useAuth();
-
-  console.log(user, currentEmployee, companyData, loading);
+  const { user, currentEmployee, loading } = useAuth();
 
   if (loading) {
     console.log("loading triggered inside ProtectedRoute.tsx");

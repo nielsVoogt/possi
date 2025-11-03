@@ -1,7 +1,10 @@
+import { AnimatePresence, motion } from "motion/react";
+
 import { LoadingOverlay } from "@mantine/core";
 import type { Product } from "../../../../types/product";
 import ProductTile from "./ProductTile";
 import { matchSorter } from "match-sorter";
+import useActiveCategory from "../../hooks/useActiveCategory";
 import { useMemo } from "react";
 import useProductsByCategory from "../../hooks/useProductsByCategory";
 
@@ -11,6 +14,7 @@ interface ProductsProps {
 
 const Products = ({ searchTerm }: ProductsProps) => {
   const { data: products, isLoading } = useProductsByCategory();
+  const { activeCategory } = useActiveCategory();
 
   const filteredProducts = useMemo(() => {
     return products && searchTerm
@@ -20,15 +24,26 @@ const Products = ({ searchTerm }: ProductsProps) => {
 
   if (isLoading) return <LoadingOverlay />;
 
-  return filteredProducts?.length ? (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-4 ">
-      {!!filteredProducts?.length &&
-        filteredProducts.map((product: Product) => (
-          <ProductTile key={product.id} product={product} />
-        ))}
-    </ul>
-  ) : (
-    <div>No products found</div>
+  return (
+    <AnimatePresence mode="wait">
+      {filteredProducts?.length ? (
+        <motion.ul
+          key={activeCategory?.id || "no-category"}
+          initial={{ x: -20, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          exit={{ x: 20, opacity: 0 }}
+          transition={{ duration: 0.2, ease: "easeInOut" }}
+          className="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-4"
+        >
+          {!!filteredProducts?.length &&
+            filteredProducts.map((product: Product) => (
+              <ProductTile key={product.id} product={product} />
+            ))}
+        </motion.ul>
+      ) : (
+        <div>No products found</div>
+      )}
+    </AnimatePresence>
   );
 };
 

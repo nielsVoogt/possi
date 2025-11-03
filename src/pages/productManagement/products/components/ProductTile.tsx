@@ -17,7 +17,7 @@ const ProductTile = ({ product }: { product: Product }) => {
     <li
       className={clsx(
         "relative flex flex-col w-full p-4 leading-snug transition-colors border rounded-sm pl-7 bg-white/5 border-white/10 min-h-40",
-        !product.isOrderable && "[&>*]:opacity-50"
+        !product.isOrderable && "[&>*]:opacity-20"
       )}
     >
       <div
