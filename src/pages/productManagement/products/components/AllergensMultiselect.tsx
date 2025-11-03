@@ -12,11 +12,11 @@ import { ALLERGENS } from "../../../../types/product";
 import type { UpsertProductFormValues } from "./UpsertProductModal";
 import type { UseFormReturnType } from "@mantine/form";
 
-const AllergensMultiselect = ({
-  form,
-}: {
+interface AllergensMultiselectProps {
   form: UseFormReturnType<UpsertProductFormValues>;
-}) => {
+}
+
+const AllergensMultiselect = ({ form }: AllergensMultiselectProps) => {
   const combobox = useCombobox({
     onDropdownClose: () => combobox.resetSelectedOption(),
     onDropdownOpen: () => combobox.updateSelectedOptionIndex("active"),
@@ -34,9 +34,19 @@ const AllergensMultiselect = ({
       current.filter((v) => v !== val)
     );
 
-  const values = form.values.allergens.map((item) => (
-    <Pill key={item} withRemoveButton onRemove={() => handleValueRemove(item)}>
-      {item}
+  const values = form.values.allergens.map((allergen) => (
+    <Pill
+      key={allergen}
+      withRemoveButton
+      variant="filled"
+      radius="sm"
+      onRemove={() => handleValueRemove(allergen)}
+      classNames={{
+        root: "rounded-[3px] bg-black text-white",
+        label: "!leading-[20px]",
+      }}
+    >
+      {ALLERGENS[allergen as keyof typeof ALLERGENS]}
     </Pill>
   ));
 
@@ -50,7 +60,7 @@ const AllergensMultiselect = ({
         {form.values.allergens.includes(allergen) ? (
           <CheckIcon size={12} />
         ) : null}
-        <span>{allergen}</span>
+        <span>{ALLERGENS[allergen as keyof typeof ALLERGENS]}</span>
       </Group>
     </Combobox.Option>
   ));

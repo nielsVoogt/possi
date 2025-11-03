@@ -1,6 +1,7 @@
 import { Button, Checkbox, LoadingOverlay, TextInput } from "@mantine/core";
 import { isNotEmpty, useForm } from "@mantine/form";
 
+import AuthContainer from "./components/AuthContainer";
 import { Link } from "react-router-dom";
 import { ROLES } from "../../types/roles";
 import { addEmployee } from "../../api/employees";
@@ -66,60 +67,62 @@ const Register = () => {
   }
 
   return (
-    <form onSubmit={form.onSubmit(handleSubmit)}>
-      <LoadingOverlay visible={loading} />
+    <AuthContainer>
+      <form onSubmit={form.onSubmit(handleSubmit)}>
+        <LoadingOverlay visible={loading} />
 
-      <h1 className="text-2xl font-semibold">Register</h1>
-      <p className="mt-2 text-sm text-white/70">
-        Register your restaurant and start managing sales with ease.
-      </p>
+        <h1 className="text-2xl font-semibold">Register</h1>
+        <p className="mt-2 text-sm text-white/70">
+          Register your restaurant and start managing sales with ease.
+        </p>
 
-      <div className="mt-5 space-y-4">
-        <TextInput
-          type="text"
-          label="Restaurant name"
-          placeholder="Your restaurant name"
-          {...form.getInputProps("companyName")}
-        />
+        <div className="mt-5 space-y-4">
+          <TextInput
+            type="text"
+            label="Restaurant name"
+            placeholder="Your restaurant name"
+            {...form.getInputProps("companyName")}
+          />
 
-        <TextInput
-          type="text"
-          label="Full name"
-          placeholder="Your full name"
-          {...form.getInputProps("name")}
-        />
+          <TextInput
+            type="text"
+            label="Full name"
+            placeholder="Your full name"
+            {...form.getInputProps("name")}
+          />
 
-        <TextInput
-          label="Email"
-          placeholder="your@email.com"
-          {...form.getInputProps("email")}
-        />
+          <TextInput
+            label="Email"
+            placeholder="your@email.com"
+            {...form.getInputProps("email")}
+          />
 
-        <TextInput
-          type="password"
-          label="Password"
-          placeholder="Choose a password"
-          {...form.getInputProps("password")}
-        />
+          <TextInput
+            type="password"
+            label="Password"
+            placeholder="Choose a password"
+            {...form.getInputProps("password")}
+          />
 
-        <Checkbox
-          mt="md"
-          label="I agree to the Terms of Service"
-          color="green"
-          {...form.getInputProps("termsOfService", { type: "checkbox" })}
-        />
-      </div>
+          <Checkbox
+            mt="md"
+            label="I agree to the Terms of Service"
+            color="green"
+            {...form.getInputProps("termsOfService", { type: "checkbox" })}
+          />
+        </div>
 
-      <Button
-        disabled={!form.values.termsOfService}
-        variant="primary"
-        className="mt-7"
-        type="submit"
-        fullWidth
-      >
-        Sign Up
-      </Button>
-    </form>
+        <Button
+          disabled={!form.values.termsOfService}
+          variant="primary"
+          className="mt-7"
+          type="submit"
+          fullWidth
+        >
+          Sign Up
+        </Button>
+      </form>
+    </AuthContainer>
   );
 };
 

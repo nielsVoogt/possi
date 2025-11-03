@@ -1,4 +1,5 @@
 import {
+  Button,
   InputWrapper,
   LoadingOverlay,
   MantineProvider,
@@ -6,7 +7,6 @@ import {
   createTheme,
 } from "@mantine/core";
 
-import { Button } from "@mantine/core";
 import { ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
 import type { ReactNode } from "react";
@@ -31,8 +31,13 @@ const theme = createTheme({
       defaultProps: {
         centered: true,
         radius: "md",
-        padding: 24,
         overlayProps: { backgroundOpacity: 0.8 },
+        classNames: {
+          header: "p-6 ",
+          title: "font-medium text-xl",
+          body: "p-6 pt-0",
+        },
+        withOverlay: true,
       },
     }),
   },

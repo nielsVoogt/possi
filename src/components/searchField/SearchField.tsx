@@ -5,18 +5,21 @@ interface SearchFieldProps {
   searchTerm: string;
   setSearchTerm: (term: string) => void;
   placeholder: string;
+  disabled: boolean;
 }
 
 const SearchField = ({
   searchTerm,
   setSearchTerm,
   placeholder,
+  disabled,
 }: SearchFieldProps) => {
   return (
     <TextInput
       onChange={(e) => setSearchTerm(e.target.value)}
       leftSection={<Search size={15} />}
       placeholder={placeholder}
+      disabled={disabled}
       className="flex-1 max-w-xs min-w-0"
       value={searchTerm}
     />

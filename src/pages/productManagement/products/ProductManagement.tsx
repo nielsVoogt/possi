@@ -1,33 +1,24 @@
 import { Button, ScrollArea } from "@mantine/core";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
-import { LOCALSTORAGE_KEYS } from "../../../types/localStorageKeys";
 import Products from "./components/Products";
 import SearchField from "../../../components/searchField/SearchField";
 import UpsertProductModal from "./components/UpsertProductModal";
-import ViewControl from "../../../components/viewControl/ViewControl";
-import type { ViewPreference } from "../../../types/preferences";
-import { useCategories } from "../../../hooks/useCategories";
+import useActiveCategory from "../hooks/useActiveCategory";
 import { useDisclosure } from "@mantine/hooks";
 import { useProductManagementStore } from "../store/productManagementStore";
 
 const ProductManagement = () => {
+  const { productToBeEdited, setProductToBeEdited, activeCategoryId } =
+    useProductManagementStore();
+  const { activeCategory } = useActiveCategory();
+
   const [searchTerm, setSearchTerm] = useState<string>("");
-  const [, setPreferredView] = useState<ViewPreference | undefined>(undefined);
 
   const [
     opened,
     { open: openUpsertProductModal, close: closeUpsertProductModal },
   ] = useDisclosure(false);
-
-  const { productToBeEdited, setProductToBeEdited, activeCategoryId } =
-    useProductManagementStore();
-
-  const { data: categories } = useCategories();
-
-  const activeCategory = useMemo(() => {
-    return categories?.find((cat) => cat.id === activeCategoryId) || null;
-  }, [categories, activeCategoryId]);
 
   useEffect(() => {
     if (productToBeEdited) {
@@ -48,22 +39,36 @@ const ProductManagement = () => {
     <div className="flex flex-col">
       <div className="flex items-center justify-between p-6 border-b border-b-white/30">
         {!activeCategory ? (
-          <h1 className="text-lg font-medium">Products</h1>
+          <div className="absolute leading-none">
+            <h1 className="text-lg font-medium">Products</h1>
+            <p className="text-sm opacity-70">
+              Select a category to view products
+            </p>
+          </div>
         ) : (
           <div className="absolute leading-none">
             <h1 className="text-lg font-medium">{activeCategory.name}</h1>
-            <p className="text-sm opacity-70">{activeCategory.vatRate}% BTW</p>
+            <p className="text-sm opacity-70">{activeCategory.vatRate}% VAT</p>
           </div>
         )}
 
-        <Button
-          onClick={openUpsertProductModal}
-          disabled={!activeCategory}
-          className="ml-auto"
-          variant="primary"
-        >
-          Add product
-        </Button>
+        <div className="flex gap-3 ml-auto">
+          <SearchField
+            placeholder="Search products.."
+            setSearchTerm={setSearchTerm}
+            disabled={!activeCategory}
+            searchTerm={searchTerm}
+          />
+
+          <Button
+            onClick={openUpsertProductModal}
+            disabled={!activeCategory}
+            className="ml-auto"
+            variant="primary"
+          >
+            Add product
+          </Button>
+        </div>
       </div>
 
       <div className="relative flex-1">
@@ -73,23 +78,8 @@ const ProductManagement = () => {
           type="always"
           h="100%"
         >
-          <div className="sticky top-0 flex items-center justify-between mb-6 bg-[#111315] z-10 p-6 pb-0">
-            <SearchField
-              searchTerm={searchTerm}
-              setSearchTerm={setSearchTerm}
-              placeholder="Search products.."
-            />
-            <ViewControl
-              localStorageKey={LOCALSTORAGE_KEYS.PRODUCTS}
-              setPreferredView={setPreferredView}
-            />
-          </div>
-
-          <div className="p-6 pt-0">
-            <Products
-              searchTerm={searchTerm}
-              localStorageKey={LOCALSTORAGE_KEYS.PRODUCTS}
-            />
+          <div className="p-6 ">
+            <Products searchTerm={searchTerm} />
           </div>
         </ScrollArea>
       </div>

@@ -1,3 +1,4 @@
+import { Button } from "@mantine/core";
 import type { Category } from "../../../types/category";
 import { deleteCategory } from "../../../api/category";
 import { modals } from "@mantine/modals";
@@ -11,10 +12,29 @@ const useDeleteCategory = () => {
 
   const handleDeleteCategory = (category: Category) => {
     if (category.productCount > 0) {
-      showNotification({
-        title: "Error",
-        message: `Category has products, cannot delete`,
-        color: "red",
+      modals.open({
+        title: (
+          <div className="text-lg font-semibold">
+            Can't delete category {category.name}
+          </div>
+        ),
+        size: "md",
+        children: (
+          <>
+            <div className="text-sm">
+              You cannot delete a category that still contains products. Please
+              remove all products from this category before deleting it.
+            </div>
+            <Button
+              variant="primary"
+              onClick={() => modals.closeAll()}
+              className="mt-5"
+            >
+              I understand
+            </Button>
+          </>
+        ),
+        padding: "lg",
       });
 
       return;

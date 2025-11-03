@@ -28,6 +28,11 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
     },
   });
 
+  const handleClose = () => {
+    setTimeout(() => form.reset(), 200);
+    close();
+  };
+
   const handleSubmit = async (values: typeof form.values) => {
     try {
       const { name, role, email } = values;
@@ -49,28 +54,49 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
 
   return (
     <>
-      <Modal opened={opened} onClose={close} title="Invite employee">
+      <Modal opened={opened} onClose={close} title="Add employee" size={"sm"}>
         <form onSubmit={form.onSubmit(handleSubmit)}>
-          <TextInput
-            withAsterisk
-            label="Name"
-            placeholder="Naam"
-            {...form.getInputProps("name")}
-          />
+          <p className="mb-4 text-sm text-gray-300">
+            Invite a new employee to your company. The employee will receive an
+            email with a invitecode to set up their account.
+          </p>
+          <div className="space-y-4">
+            <TextInput
+              label="Full name"
+              placeholder="Full name of employee"
+              {...form.getInputProps("name")}
+            />
 
-          <TextInput
-            withAsterisk
-            label="Email"
-            placeholder="your@email.com"
-            {...form.getInputProps("email")}
-          />
+            <TextInput
+              label="Email"
+              placeholder="employee@email.com"
+              {...form.getInputProps("email")}
+            />
 
-          <Radio.Group name="Role" label="Role" {...form.getInputProps("role")}>
-            <Radio value={ROLES.SERVICE} label="Service" />
-            <Radio value={ROLES.KITCHEN} label="Kitchen" />
-          </Radio.Group>
+            <Radio.Group
+              name="Role"
+              label="Role"
+              {...form.getInputProps("role")}
+            >
+              <Radio value={ROLES.SERVICE} label="Service" />
+              <Radio value={ROLES.KITCHEN} label="Kitchen" />
+            </Radio.Group>
+          </div>
+          <div className="flex justify-between p-6 mt-5 -m-6 border-t border-white/10">
+            <Button
+              color="rgba(255, 255, 255, 1)"
+              className="font-normal"
+              onClick={handleClose}
+              variant="light"
+              type="button"
+            >
+              Cancel
+            </Button>
 
-          <Button type="submit">sdd</Button>
+            <Button type="submit" variant="primary">
+              Send invite
+            </Button>
+          </div>
         </form>
       </Modal>
     </>

@@ -53,6 +53,8 @@ const UpsertProductModal = ({
     },
   });
 
+  console.log(product?.isOrderable, form.values.isOrderable);
+
   const handleSubmit = async (values: typeof form.values) => {
     try {
       if (
@@ -114,24 +116,24 @@ const UpsertProductModal = ({
 
   return (
     <Modal
-      opened={opened}
-      onClose={handleClose}
       title={product ? "Edit product" : "Create product"}
+      onClose={handleClose}
+      opened={opened}
       withOverlay
       centered
     >
       <form onSubmit={form.onSubmit(handleSubmit)}>
-        <div className="mb-5 space-y-3">
+        <div className="mb-5 space-y-4">
           <TextInput
             {...form.getInputProps("name")}
-            placeholder="Naam"
-            withAsterisk
+            placeholder="E.G. Cappuccino"
             label="Name"
           />
 
           <PriceInput form={form} vatRate={activeCategory?.vatRate} />
 
           <Textarea
+            placeholder="E.G. A classic Italian coffee drink"
             {...form.getInputProps("description")}
             label="Description"
           />
@@ -141,17 +143,28 @@ const UpsertProductModal = ({
           </Input.Wrapper>
 
           <Switch
-            defaultChecked
-            {...form.getInputProps("isOrderable")}
+            {...form.getInputProps("isOrderable", { type: "checkbox" })}
             label="Product is bestelbaar"
             withThumbIndicator={false}
             color="green"
           />
         </div>
 
-        <Button type="submit" variant="primary">
-          {product ? "Update product" : "Create product"}
-        </Button>
+        <div className="flex justify-between p-6 mt-5 -m-6 border-t border-white/10">
+          <Button
+            color="rgba(255, 255, 255, 1)"
+            className="font-normal"
+            onClick={handleClose}
+            variant="light"
+            type="button"
+          >
+            Cancel
+          </Button>
+
+          <Button type="submit" variant="primary">
+            {product ? "Update product" : "Create product"}
+          </Button>
+        </div>
       </form>
     </Modal>
   );

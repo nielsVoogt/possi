@@ -68,7 +68,7 @@ const CategoryTile = ({ category }: { category: Category }) => {
               label="Delete"
             />
           </div>
-          <div>{category.vatRate}% BTW</div>
+          <div>{category.vatRate}% VAT</div>
         </div>
       </div>
     </li>

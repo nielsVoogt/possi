@@ -6,8 +6,6 @@ import { useAuth } from "../../../context/useAuth";
 import { useCategories } from "../../../hooks/useCategories";
 import useProductsByCategory from "./useProductsByCategory";
 
-// @TODO: WHY ARE WE USING THE SERVICE HOOK HERE???
-
 const useDeleteProduct = () => {
   const { companyData } = useAuth();
   const { refetch: refetchProductsByCategory } = useProductsByCategory();
@@ -37,6 +35,7 @@ const useDeleteProduct = () => {
 
         refetchProductsByCategory();
         refetchCategories();
+
         showNotification({
           title: "Success",
           message: `Product deleted`,

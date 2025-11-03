@@ -96,17 +96,10 @@ const UpsertCategoryModal = ({
       <Modal
         opened={opened}
         onClose={handleClose}
-        title={category ? "Edit category" : "Create category"}
-        classNames={{
-          header: "mb-5 py-4 border-b border-white/10",
-          title: "font-medium uppercase",
-        }}
-        radius={"lg"}
-        withOverlay
-        centered
+        title={category ? "Edit category" : "Add category"}
       >
         <form onSubmit={form.onSubmit(handleSubmit)}>
-          <div className="space-y-2">
+          <div className="space-y-4">
             <TextInput
               {...form.getInputProps("name")}
               placeholder="Naam"
@@ -121,16 +114,7 @@ const UpsertCategoryModal = ({
               label="VAT"
               description="Select the VAT rate for this category, all products in this category will inherit this rate"
               {...form.getInputProps("vatRate")}
-              data={[
-                {
-                  label: "21%",
-                  value: "21",
-                },
-                {
-                  label: "9%",
-                  value: "9",
-                },
-              ]}
+              data={vatRates}
             />
 
             <InputWrapper
@@ -139,35 +123,24 @@ const UpsertCategoryModal = ({
             >
               <ColorPicker
                 classNames={{
-                  wrapper: "w-full",
                   swatches: "grid grid-cols-10 gap-1",
                   swatch: "aspect-square",
+                  wrapper: "w-full",
                 }}
                 format="hex"
                 withPicker={false}
                 {...form.getInputProps("color")}
-                swatches={[
-                  "#f65356",
-                  "#fb8066",
-                  "#fea671",
-                  "#fec979",
-                  "#feea80",
-                  "#d7e586",
-                  "#a5de94",
-                  "#5daad8",
-                  "#8187c7",
-                  "#c56bba",
-                ]}
+                swatches={swatches}
               />
             </InputWrapper>
           </div>
 
           <div className="flex justify-between p-6 mt-5 -m-6 border-t border-white/10">
             <Button
-              variant="light"
               color="rgba(255, 255, 255, 1)"
               className="font-normal"
               onClick={handleClose}
+              variant="light"
               type="button"
             >
               Cancel
@@ -183,3 +156,27 @@ const UpsertCategoryModal = ({
 };
 
 export default UpsertCategoryModal;
+
+const vatRates = [
+  {
+    label: "21%",
+    value: "21",
+  },
+  {
+    label: "9%",
+    value: "9",
+  },
+];
+
+const swatches = [
+  "#f65356",
+  "#fb8066",
+  "#fea671",
+  "#fec979",
+  "#feea80",
+  "#d7e586",
+  "#a5de94",
+  "#5daad8",
+  "#8187c7",
+  "#c56bba",
+];

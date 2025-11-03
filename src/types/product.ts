@@ -14,20 +14,20 @@ export interface Product {
 }
 
 export const ALLERGENS = {
-  MILK: "MILK",
-  EGGS: "EGGS",
-  PEANUTS: "PEANUTS",
-  TREE_NUTS: "TREE_NUTS",
-  SOY: "SOY",
-  WHEAT: "WHEAT",
-  FISH: "FISH",
-  SHELLFISH: "SHELLFISH",
-  SESAME: "SESAME",
-  MUSTARD: "MUSTARD",
-  CELERY: "CELERY",
-  SULPHITES: "SULPHITES",
-  LUPIN: "LUPIN",
-  MOLLUSKS: "MOLLUSKS",
+  MILK: "Milk",
+  EGGS: "Eggs",
+  PEANUTS: "Peanuts",
+  TREE_NUTS: "Tree Nuts",
+  SOY: "Soy",
+  WHEAT: "Wheat",
+  FISH: "Fish",
+  SHELLFISH: "Shellfish",
+  SESAME: "Sesame",
+  MUSTARD: "Mustard",
+  CELERY: "Celery",
+  SULPHITES: "Sulphites",
+  LUPIN: "Lupin",
+  MOLLUSKS: "Mollusks",
 } as const;
 
 export type Allergen = keyof typeof ALLERGENS;

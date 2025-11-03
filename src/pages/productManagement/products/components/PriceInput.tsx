@@ -8,36 +8,47 @@ interface PriceInputProps {
   vatRate?: number;
 }
 
-const PriceInput = ({ form, vatRate }: PriceInputProps) => {
+const PriceInput = ({ form, vatRate = 0 }: PriceInputProps) => {
+  const priceExclVat = Number(form.values.price) || 0;
+  const priceInclVat = vatRate
+    ? +(priceExclVat * (1 + vatRate / 100)).toFixed(2)
+    : priceExclVat;
+
+  const handlePriceExclVatChange = (value: string | number | null) => {
+    const newValue = Number(value) || 0;
+    form.setFieldValue("price", newValue.toString());
+  };
+
+  const handlePriceInclVatChange = (value: string | number | null) => {
+    const newIncl = Number(value) || 0;
+    const newExcl = +(newIncl / (1 + vatRate / 100)).toFixed(2);
+    form.setFieldValue("price", newExcl.toString());
+  };
+
   return (
     <div className="flex gap-5">
       <NumberInput
-        {...omit(form.getInputProps("price"), ["onChange"])}
+        {...omit(form.getInputProps("price"), ["onChange", "value"])}
         label="Price ex. VAT"
         placeholder="0,00"
         hideControls
         leftSection={<span>€</span>}
-        onChange={(value) => {
-          form.setFieldValue("price", value.toString());
-        }}
+        value={priceExclVat}
+        onChange={handlePriceExclVatChange}
         decimalScale={2}
         decimalSeparator=","
         fixedDecimalScale
         min={0}
       />
 
-      {vatRate && (
+      {vatRate > 0 && (
         <NumberInput
           label={`Price incl. ${vatRate}% VAT`}
           placeholder="0,00"
           hideControls
-          disabled
           leftSection={<span>€</span>}
-          value={
-            form.values.price
-              ? (Number(form.values.price) * (1 + vatRate / 100)).toFixed(2)
-              : ""
-          }
+          value={priceInclVat}
+          onChange={handlePriceInclVatChange}
           decimalScale={2}
           decimalSeparator=","
           fixedDecimalScale
