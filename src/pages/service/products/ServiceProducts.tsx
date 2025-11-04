@@ -1,16 +1,14 @@
+import { AnimatePresence, motion } from "motion/react";
+
 import type { Product } from "../../../types/product";
 import { ScrollArea } from "@mantine/core";
-import { createInitialOrder } from "../../../api/orders";
-import { useAuth } from "../../../context/useAuth";
-import { useCartStore } from "../store/cartStore";
+import ServiceProductTile from "./ServiceProductTile";
 import { useProducts } from "../hooks/useProducts";
 import { useServiceStore } from "../store/serviceStore";
 
 const ServiceProducts = () => {
-  const { companyData } = useAuth();
-  const { filteredProducts, selectedTable } = useServiceStore();
-  const { loadingProducts } = useProducts();
-  const { addProductToCart } = useCartStore();
+  const { filteredProducts, categoryId } = useServiceStore();
+  const { loadingProducts } = useProducts(); // This is actually not that great, we force a trigger for fetching by calling this hook
 
   if (loadingProducts) {
     return <div>Loading products...</div>;
@@ -20,25 +18,6 @@ const ServiceProducts = () => {
     return <div>Select a category to show products</div>;
   }
 
-  const handleAddProduct = async (product: Product) => {
-    if (!selectedTable?.id || !companyData?.id || !selectedTable.name) return;
-
-    if (!selectedTable.orderId) {
-      console.log("No active order for table, creating one...");
-
-      // Creating the order
-      await createInitialOrder({
-        table: {
-          id: selectedTable.id,
-          name: selectedTable.name,
-        },
-        companyId: companyData.id,
-      });
-    }
-
-    addProductToCart(product, 1);
-  };
-
   return (
     <div className="relative flex-1">
       <ScrollArea
@@ -46,12 +25,25 @@ const ServiceProducts = () => {
         type="always"
         h="100%"
       >
-        <div className="text-white">
-          {filteredProducts.map((product: Product) => (
-            <div key={product.id} onClick={() => handleAddProduct(product)}>
-              {product.name}
-            </div>
-          ))}
+        <div className="p-4">
+          <AnimatePresence mode="wait">
+            {filteredProducts?.length ? (
+              <motion.ul
+                key={categoryId || "no-category"}
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: 20, opacity: 0 }}
+                transition={{ duration: 0.2, ease: "easeInOut" }}
+                className="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-4"
+              >
+                {filteredProducts.map((product: Product) => (
+                  <ServiceProductTile key={product.id} product={product} />
+                ))}
+              </motion.ul>
+            ) : (
+              <div>No products found</div>
+            )}
+          </AnimatePresence>
         </div>
       </ScrollArea>
     </div>

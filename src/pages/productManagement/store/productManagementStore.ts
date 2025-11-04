@@ -6,10 +6,8 @@ import { devtools } from "zustand/middleware";
 interface ProductManagementState {
   activeCategoryId: string | null;
   setActiveCategoryId: (id: string | null) => void;
-
   categoryToBeEdited: Category | null;
   setCategoryToBeEdited: (category: Category | null) => void;
-
   productToBeEdited: Product | null;
   setProductToBeEdited: (product: Product | null) => void;
 }
@@ -19,11 +17,9 @@ export const useProductManagementStore = create<ProductManagementState>()(
     (set) => ({
       activeCategoryId: null,
       setActiveCategoryId: (id) => set({ activeCategoryId: id }),
-
       categoryToBeEdited: null,
       setCategoryToBeEdited: (category) =>
         set({ categoryToBeEdited: category }),
-
       productToBeEdited: null,
       setProductToBeEdited: (product) => set({ productToBeEdited: product }),
     }),

@@ -21,7 +21,9 @@ const OrderViewHeader = () => {
         </Button>
         <div className="leading-none">
           <h2 className="text-xl font-medium">{selectedTable.name}</h2>
-          <div className="text-sm opacity-70">{selectedTable.capacity}</div>
+          <div className="text-sm opacity-70">
+            Seats {selectedTable.capacity}
+          </div>
         </div>
       </div>
     </div>

@@ -4,7 +4,7 @@ import ServiceCategoryTile from "./components/ServiceCategoryTile";
 import { useCategories } from "../../../hooks/useCategories";
 
 const ServiceCategories = () => {
-  const { data: categories, isLoading: loadingCategories } = useCategories();
+  const { categories, isLoading: loadingCategories } = useCategories();
 
   if (loadingCategories) {
     return <div>Loading categories...</div>;

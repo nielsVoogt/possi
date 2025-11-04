@@ -6,7 +6,11 @@ export function useCategories() {
   const { companyData } = useAuth();
   const companyId = companyData?.id;
 
-  return useQuery({
+  const {
+    data: categories,
+    isLoading,
+    refetch,
+  } = useQuery({
     queryKey: ["categories", companyId],
     queryFn: () => fetchCategories(companyId!),
     enabled: !!companyId,
@@ -15,4 +19,12 @@ export function useCategories() {
     refetchOnMount: false,
     refetchOnWindowFocus: false,
   });
+
+  function getActiveCategoryById(categoryId: string) {
+    if (categoryId) {
+      return categories?.find((cat) => cat.id === categoryId) || null;
+    }
+  }
+
+  return { categories, isLoading, getActiveCategoryById, refetch };
 }

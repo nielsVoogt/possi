@@ -4,7 +4,7 @@ import { LoadingOverlay } from "@mantine/core";
 import { useCategories } from "../../../../hooks/useCategories";
 
 const Categories = () => {
-  const { data: categories, isLoading } = useCategories();
+  const { categories, isLoading } = useCategories();
   return (
     <div className="p-6">
       {isLoading && <LoadingOverlay />}

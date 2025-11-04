@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { useProductManagementStore } from "../store/productManagementStore";
 
 const useActiveCategory = () => {
-  const { data: categories } = useCategories();
+  const { categories } = useCategories();
   const { activeCategoryId } = useProductManagementStore();
 
   const activeCategory = useMemo(() => {
