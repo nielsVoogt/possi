@@ -25,6 +25,7 @@ const useServiceTables = () => {
     const tablesRef = collection(db, "companies", companyData.id, "tables");
 
     setIsLoading(true);
+
     const unsubscribe = onSnapshot(
       tablesRef,
       (snapshot) => {
