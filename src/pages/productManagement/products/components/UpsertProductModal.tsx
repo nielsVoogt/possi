@@ -118,7 +118,7 @@ const UpsertProductModal = ({
 
   return (
     <Modal
-      title={product ? "Add product" : "Create product"}
+      title={product ? "Edit product" : "Add product"}
       onClose={handleClose}
       opened={opened}
       withOverlay

@@ -31,8 +31,10 @@ const ProductManagement = () => {
   }, [activeCategoryId]);
 
   const handleClose = () => {
-    setProductToBeEdited(null);
     closeUpsertProductModal();
+    setTimeout(() => {
+      setProductToBeEdited(null);
+    }, 300);
   };
 
   return (
