@@ -14,14 +14,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, authLoading] = useAuthState(auth);
   const queryClient = useQueryClient();
 
-  // 🔹 Clear React Query cache on sign-out
+  // Clear React Query cache on sign-out
   useEffect(() => {
     if (!user) {
       queryClient.clear();
     }
   }, [user, queryClient]);
 
-  // 🔹 Step 1: Fetch user document (depends on Firebase user)
+  // Fetch user document (depends on Firebase user)
   const userQuery = useQuery({
     queryKey: ["user", user?.uid],
     queryFn: () => fetchUser(user!.uid),
@@ -30,7 +30,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     gcTime: Infinity,
   });
 
-  // 🔹 Step 2: Fetch company data (depends on fetched user)
+  // Fetch company data (depends on fetched user)
   const companyQuery = useQuery({
     queryKey: ["company", userQuery.data?.companyId],
     queryFn: () => fetchCompanyData(userQuery.data!.companyId),
@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     gcTime: Infinity,
   });
 
-  // 🔹 Derive employee
+  // Derive employee
   const currentEmployee: Employee | null =
     companyQuery.data?.employees?.find((emp) => emp.userId === user?.uid) ??
     null;
@@ -51,7 +51,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     return <LoadingOverlay visible />;
   }
 
-  // 🔹 Handle unauthenticated state
+  // Handle unauthenticated state
   if (!user) {
     return (
       <AuthContext.Provider
@@ -67,7 +67,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     );
   }
 
-  // 🔹 Handle errors (optional)
+  // Handle errors
   if (userQuery.error || companyQuery.error) {
     console.error(userQuery.error ?? companyQuery.error);
     return <p>Error loading account data.</p>;

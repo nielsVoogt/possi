@@ -1,31 +1,26 @@
 import type { Category } from "../../../types/category";
+import ServiceCategoryTile from "./components/ServiceCategoryTile";
 import { useCategories } from "../../../hooks/useCategories";
-import { useServiceStore } from "../store/serviceStore";
 
 const ServiceCategories = () => {
-  const { data: categories } = useCategories();
-  const { categoryId, setCategoryId } = useServiceStore();
+  const { data: categories, isLoading: loadingCategories } = useCategories();
+
+  if (loadingCategories) {
+    return <div>Loading categories...</div>;
+  }
+
+  if (!categories || categories?.length === 0) {
+    return <div>No categories found.</div>;
+  }
 
   return (
-    categories && (
-      <div>
-        {categories
-          .filter((category: Category) => category.productCount > 0)
-          .map((category) => (
-            <div
-              key={category.id}
-              onClick={() =>
-                categoryId !== category.id && setCategoryId(category.id!)
-              }
-              className={
-                categoryId === category.id ? "bg-green-500" : "bg-gray-200"
-              }
-            >
-              {category.name}
-            </div>
-          ))}
-      </div>
-    )
+    <ul className="h-full p-4 space-y-3 overflow-y-auto">
+      {categories
+        .filter((category: Category) => category.productCount > 0)
+        .map((category: Category) => (
+          <ServiceCategoryTile key={category.id} category={category} />
+        ))}
+    </ul>
   );
 };
 

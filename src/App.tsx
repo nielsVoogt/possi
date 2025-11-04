@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 
 import AppLayout from "./components/layout/AppLayout";
 import AuthLayout from "./components/layout/AuthLayout";
+import { AuthProvider } from "./context/AuthProvider";
 import Dashboard from "./pages/dashboard/Dashboard";
 import ErrorPage from "./pages/error/ErrorPage";
 import Join from "./pages/auth/Join";
@@ -25,9 +26,17 @@ function App() {
         <Route path="/register" element={<Register />} />
       </Route>
 
+      <Route
+        path="/service"
+        element={
+          <AuthProvider>
+            <Service />
+          </AuthProvider>
+        }
+      />
+
       <Route element={<AppLayout />}>
         <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/service" element={<Service />} />
 
         <Route element={<ProtectedRoute roles={[ROLES.ADMIN]} />}>
           <Route path="/tables" element={<ManageTables />} />
