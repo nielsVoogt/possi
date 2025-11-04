@@ -1,11 +1,12 @@
 import { Badge } from "@mantine/core";
-import { ALLERGENS, type Product } from "../../../../types/product";
+import { type Product } from "../../../../types/product";
 import ContextActionButton from "../../../../components/buttons/ContextActionButton";
 import { formatPrice } from "../../../../utils/formatPrice";
 import useActiveCategory from "../../hooks/useActiveCategory";
 import useDeleteProduct from "../../hooks/useDeleteProduct";
 import { useProductManagementStore } from "../../store/productManagementStore";
 import clsx from "clsx";
+import { ALLERGENS } from "../../../../constants/allergens";
 
 const ProductTile = ({ product }: { product: Product }) => {
   const { setProductToBeEdited } = useProductManagementStore();

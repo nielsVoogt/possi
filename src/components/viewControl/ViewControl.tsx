@@ -1,9 +1,10 @@
 import { LayoutGrid, List } from "lucide-react";
 import { SegmentedControl, VisuallyHidden } from "@mantine/core";
 
-import { VIEW_PREFERENCES, type ViewPreference } from "../../types/preferences";
 import { useLocalStorage } from "@mantine/hooks";
 import { useEffect, type Dispatch, type SetStateAction } from "react";
+import { VIEW_PREFERENCES } from "../../constants/viewPreferences";
+import type { ViewPreference } from "../../types/viewPreference";
 
 interface ViewControlProps {
   localStorageKey: string;

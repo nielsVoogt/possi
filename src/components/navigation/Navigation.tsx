@@ -9,7 +9,7 @@ import {
 
 import LoggedInAs from "../loggedInAs/LoggedInAs";
 import NavigationLink from "./components/NavigationLink";
-import { ROLES } from "../../types/roles";
+import { ROLES } from "../../constants/roles";
 import { UnstyledButton } from "@mantine/core";
 import { auth } from "../../firebase";
 import { signOut } from "firebase/auth";

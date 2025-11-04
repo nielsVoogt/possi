@@ -1,10 +1,12 @@
+import { ALLERGENS } from "../../../constants/allergens";
+import type { Allergen } from "../../../types/allergen";
 import { Badge } from "@mantine/core";
-import { ALLERGENS, type Allergen, type Product } from "../../../types/product";
-import { useCategories } from "../../../hooks/useCategories";
-import { useServiceStore } from "../store/serviceStore";
+import type { Product } from "../../../types/product";
 import { createInitialOrder } from "../../../api/orders";
 import { useAuth } from "../../../context/useAuth";
 import { useCartStore } from "../store/cartStore";
+import { useCategories } from "../../../hooks/useCategories";
+import { useServiceStore } from "../store/serviceStore";
 
 const ProductTile = ({ product }: { product: Product }) => {
   const { getActiveCategoryById } = useCategories();

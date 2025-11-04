@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 
 import { Button } from "@mantine/core";
-import { LOCALSTORAGE_KEYS } from "../../types/localStorageKeys";
+import { LOCALSTORAGE_KEYS } from "../../constants/localStorageKeys";
 import PageHeader from "../../components/pageHeader/PageHeader";
 import SearchField from "../../components/searchField/SearchField";
 import type { Table } from "../../types/table";
 import Tables from "./components/Tables";
 import UpsertTableModal from "./components/UpsertTableModal";
 import ViewControl from "../../components/viewControl/ViewControl";
-import type { ViewPreference } from "../../types/preferences";
+import type { ViewPreference } from "../../types/viewPreference";
 import { useDisclosure } from "@mantine/hooks";
 
 const ManageTables = () => {

@@ -8,7 +8,7 @@ import {
   updateDoc,
 } from "firebase/firestore";
 
-import type { Role } from "../types/roles";
+import type { Role } from "../constants/roles";
 import { addEmployee } from "./employees";
 import { createUser } from "./user";
 import { createUserWithEmailAndPassword } from "firebase/auth";

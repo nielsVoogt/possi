@@ -4,7 +4,7 @@ import { LoadingOverlay } from "@mantine/core";
 import type { Table } from "../../../types/table";
 import TablesGrid from "../views/TablesGrid";
 import TablesTable from "../views/TablesTable";
-import { VIEW_PREFERENCES } from "../../../types/preferences";
+import { VIEW_PREFERENCES } from "../../../constants/viewPreferences";
 import { matchSorter } from "match-sorter";
 import { readLocalStorageValue } from "@mantine/hooks";
 import { useTables } from "../../../hooks/useTables";

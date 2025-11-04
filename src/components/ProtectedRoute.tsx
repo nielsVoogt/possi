@@ -2,10 +2,11 @@ import { Navigate, Outlet } from "react-router-dom";
 
 import { LoadingOverlay } from "@mantine/core";
 import React from "react";
+import type { Role } from "../types/role";
 import { useAuth } from "../context/useAuth";
 
 interface ProtectedRouteProps {
-  roles?: string[];
+  roles?: Role[];
   children?: React.ReactNode;
 }
 

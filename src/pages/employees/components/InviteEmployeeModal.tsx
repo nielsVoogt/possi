@@ -1,6 +1,6 @@
 import { Button, Modal, Radio, TextInput } from "@mantine/core";
 
-import { ROLES } from "../../../types/roles";
+import { ROLES } from "../../../constants/roles";
 import { createInvite } from "../../../api/invite";
 import { useAuth } from "../../../context/useAuth";
 import { useEmployees } from "../../../hooks/useEmployees";

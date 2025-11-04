@@ -8,7 +8,7 @@ import {
   useCombobox,
 } from "@mantine/core";
 
-import { ALLERGENS } from "../../../../types/product";
+import { ALLERGENS } from "../../../../constants/allergens";
 import type { UpsertProductFormValues } from "./UpsertProductModal";
 import type { UseFormReturnType } from "@mantine/form";
 

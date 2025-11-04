@@ -12,7 +12,7 @@ import ManageProducts from "./pages/productManagement/ManageProducts";
 import ManageTables from "./pages/tables/ManageTables";
 import Orders from "./pages/orders/Orders";
 import ProtectedRoute from "./components/ProtectedRoute";
-import { ROLES } from "./types/roles";
+import { ROLES } from "./constants/roles";
 import Register from "./pages/auth/Register";
 import Service from "./pages/service/Service";
 

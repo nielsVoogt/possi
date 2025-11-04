@@ -1,11 +1,11 @@
 import { Button } from "@mantine/core";
 import Employees from "./components/Employees";
 import InviteEmployeeModal from "./components/InviteEmployeeModal";
-import { LOCALSTORAGE_KEYS } from "../../types/localStorageKeys";
+import { LOCALSTORAGE_KEYS } from "../../constants/localStorageKeys";
 import PageHeader from "../../components/pageHeader/PageHeader";
 import SearchField from "../../components/searchField/SearchField";
 import ViewControl from "../../components/viewControl/ViewControl";
-import type { ViewPreference } from "../../types/preferences";
+import type { ViewPreference } from "../../types/viewPreference";
 import { useDisclosure } from "@mantine/hooks";
 import { useState } from "react";
 

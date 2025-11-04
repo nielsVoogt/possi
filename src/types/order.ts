@@ -1,5 +1,6 @@
-import type { Allergen, Product } from "./product";
-
+import type { Allergen } from "./allergen";
+import type { PaymentMethod } from "./paymentMethod";
+import type { Product } from "./product";
 import type { Timestamp } from "firebase/firestore";
 
 export interface Order {
@@ -27,14 +28,3 @@ export interface OrderLine {
   addedBy?: string;
   note?: string;
 }
-
-export const PaymentMethods = {
-  CASH: "cash",
-  CARD: "card",
-  APPLE_PAY: "apple_pay",
-  GOOGLE_PAY: "google_pay",
-  OTHER: "other",
-} as const;
-
-export type PaymentMethod =
-  (typeof PaymentMethods)[keyof typeof PaymentMethods];

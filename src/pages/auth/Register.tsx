@@ -3,7 +3,7 @@ import { isNotEmpty, useForm } from "@mantine/form";
 
 import AuthContainer from "./components/AuthContainer";
 import { Link } from "react-router-dom";
-import { ROLES } from "../../types/roles";
+import { ROLES } from "../../constants/roles";
 import { addEmployee } from "../../api/employees";
 import { auth } from "../../firebase";
 import { createCompany } from "../../api/company";

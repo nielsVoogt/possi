@@ -1,0 +1,16 @@
+export const ALLERGENS = {
+  MILK: "Milk",
+  EGGS: "Eggs",
+  PEANUTS: "Peanuts",
+  TREE_NUTS: "Tree Nuts",
+  SOY: "Soy",
+  WHEAT: "Wheat",
+  FISH: "Fish",
+  SHELLFISH: "Shellfish",
+  SESAME: "Sesame",
+  MUSTARD: "Mustard",
+  CELERY: "Celery",
+  SULPHITES: "Sulphites",
+  LUPIN: "Lupin",
+  MOLLUSKS: "Mollusks",
+} as const;

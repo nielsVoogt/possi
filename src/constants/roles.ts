@@ -3,5 +3,3 @@ export const ROLES = {
   SERVICE: "SERVICE",
   KITCHEN: "KITCHEN",
 } as const;
-
-export type Role = keyof typeof ROLES;
