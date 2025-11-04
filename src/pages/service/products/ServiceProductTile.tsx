@@ -5,7 +5,6 @@ import { useServiceStore } from "../store/serviceStore";
 import { createInitialOrder } from "../../../api/orders";
 import { useAuth } from "../../../context/useAuth";
 import { useCartStore } from "../store/cartStore";
-import React from "react";
 
 const ProductTile = ({ product }: { product: Product }) => {
   const { getActiveCategoryById } = useCategories();
@@ -74,4 +73,4 @@ const ProductTile = ({ product }: { product: Product }) => {
   );
 };
 
-export default React.memo(ProductTile);
+export default ProductTile;

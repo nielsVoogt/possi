@@ -30,11 +30,10 @@ const ServiceProducts = () => {
             {filteredProducts?.length ? (
               <motion.ul
                 key={categoryId || "no-category"}
-                initial={{ x: -20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 exit={{ x: 20, opacity: 0 }}
                 transition={{ duration: 0.2, ease: "easeInOut" }}
-                className="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-4"
+                className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4"
               >
                 {filteredProducts.map((product: Product) => (
                   <ServiceProductTile key={product.id} product={product} />

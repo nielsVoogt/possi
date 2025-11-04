@@ -59,7 +59,7 @@ const ServiceCart = () => {
     );
   }
 
-  return <div>Service Cart Component</div>;
+  return <div>Service Cart Component {selectedTable?.orderId}</div>;
 };
 
 export default ServiceCart;

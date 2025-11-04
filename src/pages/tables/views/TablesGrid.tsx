@@ -10,7 +10,7 @@ interface TablesGridProps {
 
 const TablesGrid = ({ filteredTables, setSelectedTable }: TablesGridProps) => {
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-4">
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-4">
       {!!filteredTables?.length &&
         filteredTables.map((table: Table) => (
           <TableTile
@@ -19,7 +19,7 @@ const TablesGrid = ({ filteredTables, setSelectedTable }: TablesGridProps) => {
             onEditClick={() => setSelectedTable(table)}
           />
         ))}
-    </div>
+    </ul>
   );
 };
 

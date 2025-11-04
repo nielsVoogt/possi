@@ -11,11 +11,11 @@ const TableTile = ({ table, onEditClick }: TableTileProps) => {
   const { handleDeleteTable } = useDeleteTable();
 
   return (
-    <div className="w-full p-4 leading-snug transition-colors border rounded-sm bg-white/5 border-white/10">
+    <li className="w-full p-4 leading-snug transition-colors border rounded-sm bg-white/5 border-white/10">
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="font-medium ">{table.name}</h3>
-          <p className="text-sm text-white/70">{table.capacity}</p>
+          <p className="text-sm text-white/70">Seats {table.capacity}</p>
         </div>
       </div>
 
@@ -31,7 +31,7 @@ const TableTile = ({ table, onEditClick }: TableTileProps) => {
           onClick={() => handleDeleteTable(table)}
         />
       </div>
-    </div>
+    </li>
   );
 };
 
