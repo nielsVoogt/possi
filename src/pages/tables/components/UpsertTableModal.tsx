@@ -22,10 +22,16 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
     mode: "uncontrolled",
     initialValues: {
       name: "",
-      capacity: 1,
+      capacity: "",
     },
     validate: {
       name: (value) => (value ? null : "Name is required"),
+      capacity: (value) => {
+        if (!value) return "Capacity is required";
+        if (isNaN(Number(value))) return "Capacity must be a number";
+        if (Number(value) <= 0) return "Capacity must be greater than 0";
+        return null;
+      },
     },
   });
 
@@ -34,7 +40,11 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
       const { name, capacity } = values;
       if (!companyData || !companyData.id) return;
 
-      const payload = { name, capacity, companyId: companyData.id };
+      const payload = {
+        name,
+        capacity: Number(capacity),
+        companyId: companyData.id,
+      };
 
       if (table && table.id) {
         await updateTable({
@@ -62,7 +72,7 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
     if (table) {
       form.setValues({
         name: table.name,
-        capacity: table.capacity,
+        capacity: table.capacity.toString(),
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -77,24 +87,39 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
     <Modal
       opened={opened}
       onClose={handleClose}
-      title={table ? "Edit table" : "Create table"}
+      title={table ? "Edit table" : "Add a table"}
     >
       <form onSubmit={form.onSubmit(handleSubmit)}>
-        <TextInput
-          withAsterisk
-          label="Name"
-          placeholder="Naam"
-          {...form.getInputProps("name")}
-        />
+        <div className="space-y-3">
+          <TextInput
+            {...form.getInputProps("name")}
+            placeholder="E.G. Patio Table 1"
+            label="Name"
+          />
 
-        <NumberInput
-          label="Capacity"
-          hideControls
-          min={1}
-          {...form.getInputProps("capacity")}
-        />
+          <NumberInput
+            {...form.getInputProps("capacity")}
+            label="Capacity"
+            hideControls
+            placeholder="0"
+            min={1}
+          />
+        </div>
 
-        <Button type="submit">{table ? "Update table" : "Create table"}</Button>
+        <div className="flex justify-between p-6 mt-5 -m-6 border-t border-white/10">
+          <Button
+            color="rgba(255, 255, 255, 1)"
+            className="font-normal"
+            onClick={handleClose}
+            variant="light"
+            type="button"
+          >
+            Cancel
+          </Button>
+          <Button type="submit" variant="primary">
+            {table ? "Update table" : "Create table"}
+          </Button>
+        </div>
       </form>
     </Modal>
   );

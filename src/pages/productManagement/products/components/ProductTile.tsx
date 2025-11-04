@@ -1,6 +1,6 @@
 import { Badge } from "@mantine/core";
 import { ALLERGENS, type Product } from "../../../../types/product";
-import TileButton from "../../../../components/buttons/TileButton";
+import ContextActionButton from "../../../../components/buttons/ContextActionButton";
 import { formatPrice } from "../../../../utils/formatPrice";
 import useActiveCategory from "../../hooks/useActiveCategory";
 import useDeleteProduct from "../../hooks/useDeleteProduct";
@@ -51,14 +51,14 @@ const ProductTile = ({ product }: { product: Product }) => {
 
       <div className="flex items-center justify-between mt-auto !opacity-100">
         <div className="flex items-center gap-4">
-          <TileButton
+          <ContextActionButton
             variant="EDIT"
             onClick={() => {
               setProductToBeEdited(product);
             }}
             label="Edit"
           />
-          <TileButton
+          <ContextActionButton
             variant="DELETE"
             onClick={() => handleDeleteProduct(product)}
             label="Delete"

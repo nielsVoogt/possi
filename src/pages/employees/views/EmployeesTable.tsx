@@ -3,6 +3,7 @@ import type { Employee } from "../../../types/employee";
 
 interface EmployeesTableProps {
   filteredEmployees: Employee[];
+  // @TODO: IMPLEMENT OR REMOVE THIS
   onEditClick: (employee: Employee) => void;
 }
 
@@ -11,12 +12,12 @@ const EmployeesTable = ({
   onEditClick,
 }: EmployeesTableProps) => {
   const columns: DataTableColumn<Employee>[] = [
-    { accessor: "id", hidden: true },
-    { accessor: "name", title: "Name" },
-    { accessor: "email", title: "Email" },
-    { accessor: "role", title: "Role" },
+    { accessor: "name", title: "Name", width: "25%" },
+    { accessor: "email", title: "Email", width: "25%" },
+    { accessor: "role", title: "Role", width: "25%" },
     {
       accessor: "inviteCode",
+      width: "25%",
       title: "Status",
       render: (employee) => (
         <span>{employee.inviteCode ? "Invited" : "Active"}</span>
@@ -25,7 +26,7 @@ const EmployeesTable = ({
   ];
 
   return (
-    <div>
+    <>
       <DataTable
         withTableBorder
         borderRadius="md"
@@ -35,7 +36,7 @@ const EmployeesTable = ({
         columns={columns}
         onRowClick={({ record }) => onEditClick(record as Employee)}
       />
-    </div>
+    </>
   );
 };
 

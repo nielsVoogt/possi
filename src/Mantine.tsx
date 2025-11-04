@@ -1,5 +1,6 @@
 import {
   Button,
+  Input,
   InputWrapper,
   LoadingOverlay,
   MantineProvider,
@@ -11,6 +12,7 @@ import { ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
 import type { ReactNode } from "react";
 import buttonClasses from "./styles/modules/Button.module.css";
+import inputClasses from "./styles/modules/Input.module.css";
 import inputWrapperClasses from "./styles/modules/InputWrapper.module.css";
 
 const theme = createTheme({
@@ -26,6 +28,9 @@ const theme = createTheme({
         loaderProps: { type: "dots" },
         overlayProps: { color: "#111315" },
       },
+    }),
+    Input: Input.extend({
+      classNames: inputClasses,
     }),
     Modal: Modal.extend({
       defaultProps: {

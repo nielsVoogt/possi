@@ -1,5 +1,5 @@
+import ContextActionButton from "../../../components/buttons/ContextActionButton";
 import type { Table } from "../../../types/table";
-import TileButton from "../../../components/buttons/TileButton";
 import useDeleteTable from "../hooks/useDeleteTable";
 
 interface TableTileProps {
@@ -20,12 +20,12 @@ const TableTile = ({ table, onEditClick }: TableTileProps) => {
       </div>
 
       <div className="flex items-center gap-4">
-        <TileButton
+        <ContextActionButton
           variant="EDIT"
           onClick={() => onEditClick(table)}
           label="Edit"
         />
-        <TileButton
+        <ContextActionButton
           variant="DELETE"
           label="Delete"
           onClick={() => handleDeleteTable(table)}

@@ -74,12 +74,37 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
             />
 
             <Radio.Group
-              name="Role"
-              label="Role"
               {...form.getInputProps("role")}
+              label="Role"
+              name="Role"
+              description="Select the role for this employee. The role defines the access level and permissions within the system."
             >
-              <Radio value={ROLES.SERVICE} label="Service" />
-              <Radio value={ROLES.KITCHEN} label="Kitchen" />
+              <div className="flex flex-col gap-3 mt-3">
+                <Radio
+                  value={ROLES.SERVICE}
+                  color="green"
+                  label={
+                    <>
+                      <div className="!text-sm">Service personnel</div>
+                      <div className="text-xs !font-normal text-white/50">
+                        Access to service management only
+                      </div>
+                    </>
+                  }
+                />
+                <Radio
+                  value={ROLES.KITCHEN}
+                  color="green"
+                  label={
+                    <>
+                      <div className="!text-sm">Kitchen personnel</div>
+                      <div className="text-xs !font-normal text-white/50">
+                        Access to orderline management only
+                      </div>
+                    </>
+                  }
+                />
+              </div>
             </Radio.Group>
           </div>
           <div className="flex justify-between p-6 mt-5 -m-6 border-t border-white/10">

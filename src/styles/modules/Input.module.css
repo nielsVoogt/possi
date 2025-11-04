@@ -1,0 +1,7 @@
+.input {
+  /* transition: none; */
+
+  &:focus-within {
+    border-color: var(--color-primary);
+  }
+}

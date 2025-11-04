@@ -21,6 +21,9 @@
 
 @theme {
   --color-background: #111315;
+
+  --color-primary: #FDEC32;
+
   --color-secondary: #292c2d;
 
   --font-rubik: "Rubik", ui-sans-serif, system-ui, sans-serif;

@@ -13,25 +13,26 @@ import { useDisclosure } from "@mantine/hooks";
 
 const ManageTables = () => {
   const [selectedTable, setSelectedTable] = useState<Table | null>(null);
-  const [opened, { open, close }] = useDisclosure(false);
+  const [opened, { open: openUpsertTableModal, close: closeUpsertTableModal }] =
+    useDisclosure(false);
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [, setPreferredView] = useState<ViewPreference | undefined>(undefined);
 
   useEffect(() => {
     if (selectedTable) {
-      open();
+      openUpsertTableModal();
     }
-  }, [selectedTable, open]);
+  }, [selectedTable, openUpsertTableModal]);
 
-  const handleClose = () => {
+  const handleOpenAddTableClick = () => {
     setSelectedTable(null);
-    close();
+    openUpsertTableModal();
   };
 
   return (
     <>
       <PageHeader title="Tables" subtitle="Manage your tables">
-        <Button variant="primary" onClick={open}>
+        <Button variant="primary" onClick={handleOpenAddTableClick}>
           Add table
         </Button>
       </PageHeader>
@@ -57,7 +58,7 @@ const ManageTables = () => {
 
         <UpsertTableModal
           opened={opened}
-          close={handleClose}
+          close={closeUpsertTableModal}
           table={selectedTable}
         />
       </div>

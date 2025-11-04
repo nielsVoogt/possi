@@ -9,18 +9,20 @@ const useDeleteTable = () => {
   const { companyData } = useAuth();
   const { refetch: refetchTables } = useTables();
 
-  // @TODO: looks like doodoo atm, make it prettier later
-
   const handleDeleteTable = (table: Table) => {
     modals.openConfirmModal({
-      title: "Please confirm your action",
+      title: (
+        <div className="text-lg font-semibold">Delete table {table.name}</div>
+      ),
       children: (
-        <>
+        <div className="text-sm">
           Are you sure you want to delete this table? This action is
           irreversible.
-        </>
+        </div>
       ),
-      labels: { confirm: "Confirm", cancel: "Cancel" },
+      padding: "lg",
+      labels: { confirm: "Yes, delete this table", cancel: "Cancel" },
+      confirmProps: { color: "red" },
       onConfirm: async () => {
         if (!companyData || !companyData.id || !table.id) return;
 

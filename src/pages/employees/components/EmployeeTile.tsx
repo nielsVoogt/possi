@@ -1,6 +1,6 @@
 import { Badge } from "@mantine/core";
+import ContextActionButton from "../../../components/buttons/ContextActionButton";
 import type { Employee } from "../../../types/employee";
-import TileButton from "../../../components/buttons/TileButton";
 
 interface EmployeeTileProps {
   employee: Employee;
@@ -31,7 +31,11 @@ const EmployeeTile = ({ employee, onEditClick }: EmployeeTileProps) => {
 
       <div className="flex items-center justify-between">
         <div>
-          <TileButton variant="EDIT" onClick={onEditClick} label="Edit" />
+          <ContextActionButton
+            variant="EDIT"
+            onClick={onEditClick}
+            label="Edit"
+          />
         </div>
         <div>{employee.role}</div>
       </div>

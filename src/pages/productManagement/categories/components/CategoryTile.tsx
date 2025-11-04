@@ -1,5 +1,5 @@
 import type { Category } from "../../../../types/category";
-import TileButton from "../../../../components/buttons/TileButton";
+import ContextActionButton from "../../../../components/buttons/ContextActionButton";
 import clsx from "clsx";
 import useDeleteCategory from "../../hooks/useDeleteCategory";
 import { useProductManagementStore } from "../../store/productManagementStore";
@@ -52,14 +52,14 @@ const CategoryTile = ({ category }: { category: Category }) => {
 
         <div className="flex items-center justify-between">
           <div className="flex gap-4">
-            <TileButton
+            <ContextActionButton
               variant="EDIT"
               label="Edit"
               onClick={(e: React.MouseEvent<HTMLButtonElement>) =>
                 handleOnEditClick(e, category)
               }
             />
-            <TileButton
+            <ContextActionButton
               hoverClass="hover:text-current/100"
               variant="DELETE"
               onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
