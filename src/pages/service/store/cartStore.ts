@@ -101,18 +101,27 @@ export const useCartStore = create<CartState>()(
       },
 
       decrementProductQuantity: (orderLineId) => {
-        const { order, calculateTotals } = get();
-        set({
-          order: {
-            ...order,
-            orderLines: order.orderLines.map((line) =>
-              line.id === orderLineId && line.quantity > 1
-                ? { ...line, quantity: line.quantity - 1 }
-                : line
-            ),
-          },
-        });
-        calculateTotals();
+        const { order, calculateTotals, removeProductFromCart } = get();
+
+        const orderLine = order.orderLines.find(
+          (line) => line.id === orderLineId
+        );
+
+        if (orderLine && orderLine.quantity === 1) {
+          removeProductFromCart(orderLineId);
+        } else {
+          set({
+            order: {
+              ...order,
+              orderLines: order.orderLines.map((line) =>
+                line.id === orderLineId && line.quantity > 1
+                  ? { ...line, quantity: line.quantity - 1 }
+                  : line
+              ),
+            },
+          });
+          calculateTotals();
+        }
       },
 
       calculateTotals: () => {

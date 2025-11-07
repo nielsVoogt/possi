@@ -9,11 +9,7 @@ export function useProducts() {
   const companyId = companyData?.id;
   const setProducts = useServiceStore((state) => state.setProducts);
 
-  const {
-    isLoading,
-    data,
-    refetch: refetchProducts,
-  } = useQuery({
+  const { isLoading, data, refetch } = useQuery({
     queryKey: ["products", companyId],
     queryFn: () => fetchProducts(companyId!),
     enabled: !!companyId,
@@ -27,5 +23,5 @@ export function useProducts() {
     if (data) setProducts(data);
   }, [data, setProducts]);
 
-  return { isLoading, refetchProducts };
+  return { isLoading, refetch };
 }

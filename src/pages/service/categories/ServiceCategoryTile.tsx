@@ -1,6 +1,6 @@
-import type { Category } from "../../../../types/category";
+import type { Category } from "../../../types/category";
 import clsx from "clsx";
-import { useServiceStore } from "../../store/serviceStore";
+import { useServiceStore } from "../store/serviceStore";
 
 const ServiceCategoryTile = ({ category }: { category: Category }) => {
   const { categoryId, setCategoryId } = useServiceStore();

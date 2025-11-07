@@ -6,7 +6,14 @@
 @import "@mantine/notifications/styles.css";
 @import "mantine-datatable/styles.layer.css";
 
+
+/*  EMULATOR AND DEVELOPMENT ELEMENTS */
+
 .firebase-emulator-warning {
+  display: none;
+}
+
+.tsqd-parent-container {
   display: none;
 }
 

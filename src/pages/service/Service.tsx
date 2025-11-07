@@ -69,26 +69,22 @@ const Service = () => {
     <div className="flex flex-col h-screen">
       <ServiceHeader />
 
-      <div className="relative flex-1">
-        {!selectedTable ? (
-          <div className="p-4">
-            <ServiceTables loading={loadingTables} />
-          </div>
-        ) : (
-          <div className="grid grid-cols-[1fr_450px] h-full">
-            <div className="flex flex-col border-r border-white/20">
-              <OrderViewHeader />
+      {!selectedTable ? (
+        <ServiceTables loading={loadingTables} />
+      ) : (
+        <div className="grid grid-cols-[1fr_450px] h-full">
+          <div className="flex flex-col border-r border-white/20">
+            <OrderViewHeader />
 
-              <div className="grid grid-cols-[180px_1fr] flex-1">
-                <ServiceCategories loading={loadingCategories} />
-                <ServiceProducts loading={loadingProducts} />
-              </div>
+            <div className="grid grid-cols-[180px_1fr] flex-1">
+              <ServiceCategories loading={loadingCategories} />
+              <ServiceProducts loading={loadingProducts} />
             </div>
-
-            <ServiceCart key={selectedTable?.orderId} />
           </div>
-        )}
-      </div>
+
+          <ServiceCart key={selectedTable?.orderId} />
+        </div>
+      )}
     </div>
   );
 };

@@ -10,7 +10,7 @@ import { useState } from "react";
 const OrderViewHeader = () => {
   const { selectedTable, setSelectedTable } = useServiceStore();
   const { companyData } = useAuth();
-  const { order } = useCartStore();
+  const { order, clearCart } = useCartStore();
 
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -35,12 +35,11 @@ const OrderViewHeader = () => {
           tableId: selectedTable.id,
         });
       }
-
-      setSelectedTable(null);
-      setLoading(false);
-    } else {
-      setSelectedTable(null);
     }
+
+    setSelectedTable(null);
+    setLoading(false);
+    clearCart();
   };
 
   return (
