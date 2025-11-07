@@ -10,7 +10,7 @@ export function useProducts() {
   const setProducts = useServiceStore((state) => state.setProducts);
 
   const {
-    isLoading: loadingProducts,
+    isLoading,
     data,
     refetch: refetchProducts,
   } = useQuery({
@@ -27,5 +27,5 @@ export function useProducts() {
     if (data) setProducts(data);
   }, [data, setProducts]);
 
-  return { loadingProducts, refetchProducts };
+  return { isLoading, refetchProducts };
 }

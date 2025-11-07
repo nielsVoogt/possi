@@ -1,8 +1,4 @@
-import { deleteOrder, updateOrder } from "../../../api/orders";
-
 import type { Table } from "../../../types/table";
-import { useAuth } from "../../../context/useAuth";
-import { useCartStore } from "../store/cartStore";
 import { useServiceStore } from "../store/serviceStore";
 
 interface ServiceTableTileProps {
@@ -10,38 +6,12 @@ interface ServiceTableTileProps {
 }
 
 const ServiceTableTile = ({ table }: ServiceTableTileProps) => {
-  const { companyData } = useAuth();
-  const { selectedTable, setSelectedTable } = useServiceStore();
-  const { order } = useCartStore();
-
-  const handleTableChange = async (table: Table) => {
-    if (selectedTable?.orderId && companyData?.id) {
-      console.log("Updating order for previous table before switching...");
-
-      await updateOrder({
-        companyId: companyData?.id,
-        orderId: selectedTable.orderId,
-        order,
-      });
-
-      if (order.orderLines.length === 0 && selectedTable.id) {
-        await deleteOrder({
-          companyId: companyData.id,
-          orderId: selectedTable.orderId,
-          tableId: selectedTable.id,
-        });
-      }
-
-      setSelectedTable(table);
-    } else {
-      setSelectedTable(table);
-    }
-  };
+  const { setSelectedTable } = useServiceStore();
 
   return (
     <li
       className="w-full p-4 leading-snug transition-colors border rounded-sm bg-white/5 border-white/10"
-      onClick={() => handleTableChange(table)}
+      onClick={() => setSelectedTable(table)}
     >
       <div className="flex items-center justify-between mb-4">
         <div>

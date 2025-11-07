@@ -10,12 +10,18 @@ import ServiceTables from "./tables/ServiceTables";
 import type { Table } from "../../types/table";
 import { db } from "../../firebase";
 import { useAuth } from "../../context/useAuth";
+import { useCategories } from "../../hooks/useCategories";
+import { useProducts } from "./hooks/useProducts";
 import { useServiceStore } from "./store/serviceStore";
 
 const Service = () => {
-  const { selectedTable, setSelectedTable } = useServiceStore();
+  const { selectedTable } = useServiceStore();
   const { companyData } = useAuth();
   const [loadingTables, setLoadingTables] = useState<boolean>(true);
+
+  // This is actually not that great, we force a trigger for fetching by calling this hook
+  const { isLoading: loadingCategories } = useCategories();
+  const { isLoading: loadingProducts } = useProducts();
 
   const setTables = useServiceStore((state) => state.setTables);
 
@@ -59,10 +65,6 @@ const Service = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [companyData?.id]);
 
-  useEffect(() => {
-    setSelectedTable(null);
-  }, [setSelectedTable]);
-
   return (
     <div className="flex flex-col h-screen">
       <ServiceHeader />
@@ -78,8 +80,8 @@ const Service = () => {
               <OrderViewHeader />
 
               <div className="grid grid-cols-[180px_1fr] flex-1">
-                <ServiceCategories />
-                <ServiceProducts />
+                <ServiceCategories loading={loadingCategories} />
+                <ServiceProducts loading={loadingProducts} />
               </div>
             </div>
 

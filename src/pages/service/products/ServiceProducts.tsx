@@ -1,18 +1,12 @@
 import { AnimatePresence, motion } from "motion/react";
+import { LoadingOverlay, ScrollArea } from "@mantine/core";
 
 import type { Product } from "../../../types/product";
-import { ScrollArea } from "@mantine/core";
 import ServiceProductTile from "./ServiceProductTile";
-import { useProducts } from "../hooks/useProducts";
 import { useServiceStore } from "../store/serviceStore";
 
-const ServiceProducts = () => {
+const ServiceProducts = ({ loading }: { loading: boolean }) => {
   const { filteredProducts, categoryId } = useServiceStore();
-  const { loadingProducts } = useProducts(); // This is actually not that great, we force a trigger for fetching by calling this hook
-
-  if (loadingProducts) {
-    return <div>Loading products...</div>;
-  }
 
   if (filteredProducts.length === 0) {
     return <div>Select a category to show products</div>;
@@ -25,15 +19,20 @@ const ServiceProducts = () => {
         type="always"
         h="100%"
       >
+        <LoadingOverlay visible={loading} />
         <div className="p-4">
           <AnimatePresence mode="wait">
             {filteredProducts?.length ? (
               <motion.ul
-                key={categoryId || "no-category"}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: 20, opacity: 0 }}
-                transition={{ duration: 0.2, ease: "easeInOut" }}
                 className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4"
+                key={categoryId || "no-category"}
+                initial={{ x: -40, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: 40, opacity: 0 }}
+                transition={{
+                  duration: 0.2,
+                  ease: "easeInOut",
+                }}
               >
                 {filteredProducts.map((product: Product) => (
                   <ServiceProductTile key={product.id} product={product} />

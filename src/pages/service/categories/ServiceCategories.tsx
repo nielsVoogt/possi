@@ -1,14 +1,11 @@
+import { LoadingOverlay, ScrollArea } from "@mantine/core";
+
 import type { Category } from "../../../types/category";
-import { ScrollArea } from "@mantine/core";
 import ServiceCategoryTile from "./components/ServiceCategoryTile";
 import { useCategories } from "../../../hooks/useCategories";
 
-const ServiceCategories = () => {
-  const { categories, isLoading: loadingCategories } = useCategories();
-
-  if (loadingCategories) {
-    return <div>Loading categories...</div>;
-  }
+const ServiceCategories = ({ loading }: { loading: boolean }) => {
+  const { categories } = useCategories();
 
   if (!categories || categories?.length === 0) {
     return <div>No categories found.</div>;
@@ -21,6 +18,7 @@ const ServiceCategories = () => {
         type="always"
         h="100%"
       >
+        <LoadingOverlay visible={loading} />
         <ul className="h-full p-4 space-y-3 overflow-y-auto">
           {categories
             .filter((category: Category) => category.productCount > 0)

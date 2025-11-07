@@ -66,33 +66,29 @@ async function createInitialOrder({
   };
 }): Promise<void> {
   try {
-    let activeOrderId;
-
     //  Create order if none exists
-    if (!activeOrderId) {
-      const orderRef = doc(collection(db, "companies", companyId, "orders"));
-      await setDoc(orderRef, {
-        table: {
-          id: table.id,
-          name: table.name,
-        },
-        status: "open",
-        orderLines: [],
-        subtotalAmount: 0,
-        totalAmount: 0,
-        vatAmount: 0,
-        createdAt: serverTimestamp(),
-      });
+    const orderRef = doc(collection(db, "companies", companyId, "orders"));
+    await setDoc(orderRef, {
+      table: {
+        id: table.id,
+        name: table.name,
+      },
+      status: "open",
+      orderLines: [],
+      subtotalAmount: 0,
+      totalAmount: 0,
+      vatAmount: 0,
+      createdAt: serverTimestamp(),
+    });
 
-      // Link order to table
-      await updateDoc(doc(db, "companies", companyId, "tables", table.id!), {
-        orderId: orderRef.id,
-        updatedAt: serverTimestamp(),
-      });
-    }
+    // Link order to table
+    await updateDoc(doc(db, "companies", companyId, "tables", table.id!), {
+      orderId: orderRef.id,
+      updatedAt: serverTimestamp(),
+    });
   } catch (error) {
-    console.error("Error upserting order", error);
-    throw new Error("Failed to upsert order");
+    console.error("Error creating initial order", error);
+    throw new Error("Failed to create initial order");
   }
 }
 

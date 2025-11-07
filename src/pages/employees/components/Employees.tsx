@@ -2,7 +2,7 @@ import type { Employee } from "../../../types/employee";
 import EmployeesGrid from "../views/EmployeesGrid";
 import EmployeesTable from "../views/EmployeesTable";
 import { LoadingOverlay } from "@mantine/core";
-import { VIEW_PREFERENCES } from "../../../types/preferences";
+import { VIEW_PREFERENCES } from "../../../constants/viewPreferences";
 import { matchSorter } from "match-sorter";
 import { readLocalStorageValue } from "@mantine/hooks";
 import { useEmployees } from "../../../hooks/useEmployees";

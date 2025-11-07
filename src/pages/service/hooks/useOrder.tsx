@@ -8,13 +8,15 @@ import { useServiceStore } from "../store/serviceStore";
 const useOrder = () => {
   const { companyData } = useAuth();
   const companyId = companyData?.id;
+
   const setOrder = useCartStore((state) => state.setOrder);
+
   const selectedTable = useServiceStore((state) => state.selectedTable);
   const orderId = selectedTable?.orderId;
 
-  useEffect(() => {
-    console.log(selectedTable, "selectedTable in useOrder");
-  }, [selectedTable]);
+  // useEffect(() => {
+  //   console.log(selectedTable, "selectedTable in useOrder");
+  // }, [selectedTable]);
 
   const { isLoading: loadingOrder, data } = useQuery({
     queryKey: ["order", orderId],
