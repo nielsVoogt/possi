@@ -57,6 +57,11 @@ export const useCartStore = create<CartState>()(
             id: uuidv4(),
             product,
             quantity,
+            // addedBy: {
+            //   userId: user?.id || "",
+            //   name: user?.name || "Guest",
+            // },
+            // readyForServing: false,
           };
 
           set({

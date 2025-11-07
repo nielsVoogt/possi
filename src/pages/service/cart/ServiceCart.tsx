@@ -1,6 +1,6 @@
-import { OrderLine } from "./components/OrderLine";
+import { OrderLine } from "./OrderLine";
 import type { OrderLine as OrderLineType } from "../../../types/order";
-import OrderSummary from "./components/OrderSummary";
+import OrderSummary from "./OrderSummary";
 import ScrollableContainer from "../components/ScrollableContainer";
 import { useCartStore } from "../store/cartStore";
 import useOrder from "../hooks/useOrder";

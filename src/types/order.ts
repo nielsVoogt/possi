@@ -25,6 +25,10 @@ export interface OrderLine {
   product: Product;
   quantity: number;
   omittedAllergens?: Allergen[];
-  addedBy?: string;
+  // addedBy: {
+  //   userId: string;
+  //   name: string;
+  // };
   note?: string;
+  // readyForServing: boolean;
 }

@@ -1,6 +1,6 @@
-import type { OrderLine as OrderLineType } from "../../../../types/order";
+import type { OrderLine as OrderLineType } from "../../../types/order";
 import { SquarePen } from "lucide-react";
-import { formatPrice } from "../../../../utils/formatPrice";
+import { formatPrice } from "../../../utils/formatPrice";
 
 const OrderLine = ({ orderLine }: { orderLine: OrderLineType }) => {
   return (
