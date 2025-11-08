@@ -45,7 +45,7 @@ const OrderViewHeader = () => {
   return (
     <>
       <LoadingOverlay visible={loading} />
-      <div className="p-6 border-b border-white/20">
+      <div className="flex items-center h-20 px-4 border-b border-white/20">
         <div className="flex items-center gap-5">
           <Button
             variant="primary"
