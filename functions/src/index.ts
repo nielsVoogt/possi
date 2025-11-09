@@ -36,7 +36,7 @@ interface MailData {
 export const sendEmail = functions.firestore.onDocumentCreated(
   {
     document: "invites/{inviteId}",
-    region: "us-central1",
+    region: "europe-west4",
   },
   async (event) => {
     const mail = event.data as unknown as MailData;
