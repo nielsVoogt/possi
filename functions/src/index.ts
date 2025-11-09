@@ -19,12 +19,6 @@ import Mailgun from "mailgun-js";
 
 admin.initializeApp();
 
-const mailgun = new Mailgun({
-  apiKey: process.env.MAILGUN_API_KEY!,
-  domain: process.env.MAILGUN_DOMAIN!,
-  host: process.env.MAILGUN_HOST!,
-});
-
 interface MailData {
   from: string;
   email: string;
@@ -33,10 +27,11 @@ interface MailData {
   html: string;
 }
 
-export const sendEmail = functions.firestore.onDocumentCreated(
+export const sendInviteEmail = functions.firestore.onDocumentCreated(
   {
     document: "invites/{inviteId}",
     region: "europe-west4",
+    secrets: ["MAILGUN_API_KEY", "MAILGUN_DOMAIN", "MAILGUN_HOST"],
   },
   async (event) => {
     const mail = event.data as unknown as MailData;
@@ -46,8 +41,14 @@ export const sendEmail = functions.firestore.onDocumentCreated(
       return;
     }
 
+    const mailgun = new Mailgun({
+      apiKey: process.env.MAILGUN_API_KEY!,
+      domain: process.env.MAILGUN_DOMAIN!,
+      host: process.env.MAILGUN_HOST!,
+    });
+
     const data: Mailgun.messages.SendData = {
-      from: "Possi <no-reply@" + functions.config().mailgun.domain + ">",
+      from: `Possi <no-reply@${process.env.MAILGUN_DOMAIN}>`,
       to: mail.email,
       subject: "You're invited to join Possi",
       text: `This is your invite code: ${event.params.inviteId}`,
