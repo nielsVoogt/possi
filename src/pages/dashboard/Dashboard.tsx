@@ -5,7 +5,7 @@ const Dashboard = () => {
 
   return (
     <div className="page-container">
-      <h2>Dashboard {companyData?.name}</h2>
+      <h2>Dashboard {companyData?.companyName}</h2>
       <p>Welcome to the POS system!</p>
     </div>
   );
