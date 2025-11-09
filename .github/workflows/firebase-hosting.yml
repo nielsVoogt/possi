@@ -30,7 +30,7 @@ jobs:
         run: yarn install
 
       - name: Build the app
-        run: yarn build 
+        run: yarn run build
 
       - name: Install Firebase CLI
         run: yarn global add firebase-tools
