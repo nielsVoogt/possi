@@ -20,9 +20,9 @@ import Mailgun from "mailgun-js";
 admin.initializeApp();
 
 const mailgun = new Mailgun({
-  apiKey: process.env.MAILGUN_API_KEY,
-  domain: process.env.MAILGUN_DOMAIN,
-  host: process.env.MAILGUN_HOST,
+  apiKey: process.env.MAILGUN_API_KEY!,
+  domain: process.env.MAILGUN_DOMAIN!,
+  host: process.env.MAILGUN_HOST!,
 });
 
 interface MailData {
