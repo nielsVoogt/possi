@@ -1,36 +1,64 @@
-/**
- * Import function triggers from their respective submodules:
- *
- * import {onCall} from "firebase-functions/v2/https";
- * import {onDocumentWritten} from "firebase-functions/v2/firestore";
- *
- * See a full list of supported triggers at https://firebase.google.com/docs/functions
- */
+// @TODO: MIGRATE DUE TO DEPRECATION OF functions.config()
 
-const functions = require("firebase-functions/v1");
+// ! DEPRECATION NOTICE: Action required to deploy after March 2026
+//   functions.config() API is deprecated.
+//   Cloud Runtime Configuration API, the Google Cloud service used to store function configuration data, will be shut down in March 2026. As a result, you must migrate away from using functions.config() to continue deploying your functions after March 2026.
 
-import { setGlobalOptions } from "firebase-functions";
+//   What this means for you:
+//   - The Firebase CLI commands for managing this configuration (functions:config:set, get, unset, clone, and export) are deprecated. These commands will
+// no longer work after March 2026.
+//   - firebase deploy command will fail for functions that use the legacy functions.config() API after March 2026.
 
-// Start writing functions
-// https://firebase.google.com/docs/functions/typescript
+//   Existing deployments will continue to work with their current configuration.
+//   See your migration options at: https://firebase.google.com/docs/functions/config-env#migrate-to-dotenv
 
-// For cost control, you can set the maximum number of containers that can be
-// running at the same time. This helps mitigate the impact of unexpected
-// traffic spikes by instead downgrading performance. This limit is a
-// per-function limit. You can override the limit for each function using the
-// `maxInstances` option in the function's options, e.g.
-// `onRequest({ maxInstances: 5 }, (req, res) => { ... })`.
-// NOTE: setGlobalOptions does not apply to functions using the v1 API. V1
-// functions should each use functions.runWith({ maxInstances: 10 }) instead.
-// In the v1 API, each function can only serve one request per container, so
-// this will be the maximum concurrent request count.
-setGlobalOptions({ maxInstances: 10 });
+import * as admin from "firebase-admin";
+import * as functions from "firebase-functions/v2";
 
-exports.makeUppercase = functions.firestore
-  .document("/messages/{documentId}")
-  .onCreate((snap: any, context: any) => {
-    const original = snap.data().original;
-    console.log("Uppercasing", context.params.documentId, original);
-    const uppercase = original.toUpperCase();
-    return snap.ref.set({ uppercase }, { merge: true });
-  });
+import Mailgun from "mailgun-js";
+
+admin.initializeApp();
+
+const mailgun = new Mailgun({
+  apiKey: functions.config().mailgun.api_key,
+  domain: functions.config().mailgun.domain,
+  host: functions.config().mailgun.host || "api.mailgun.org",
+});
+
+interface MailData {
+  from: string;
+  email: string;
+  subject: string;
+  text: string;
+  html: string;
+}
+
+export const sendEmail = functions.firestore.onDocumentCreated(
+  {
+    document: "invites/{inviteId}",
+    region: "us-central1",
+  },
+  async (event) => {
+    const mail = event.data as unknown as MailData;
+
+    if (!mail) {
+      console.error("No mail data found!");
+      return;
+    }
+
+    const data: Mailgun.messages.SendData = {
+      from: "Possi <no-reply@" + functions.config().mailgun.domain + ">",
+      to: mail.email,
+      subject: "You're invited to join Possi",
+      text: `This is your invite code: ${event.params.inviteId}`,
+      html: `<p>This is your invite code: <strong>${event.params.inviteId}</strong></p>`,
+    };
+
+    try {
+      const body = await mailgun.messages().send(data);
+      console.log("Mail sent:", body);
+    } catch (error) {
+      console.error("Mailgun error:", error);
+    }
+  }
+);

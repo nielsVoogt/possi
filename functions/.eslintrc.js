@@ -26,7 +26,17 @@ module.exports = {
     quotes: ["error", "double"],
     "import/no-unresolved": 0,
     "no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
-    "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
+    "@typescript-eslint/no-unused-vars": [
+      "error",
+      {
+        vars: "all",
+        args: "after-used",
+        ignoreRestSiblings: true,
+        argsIgnorePattern: "^_",
+        varsIgnorePattern: "^_",
+        caughtErrorsIgnorePattern: "^_",
+      },
+    ],
     indent: ["error", 2],
   },
 };

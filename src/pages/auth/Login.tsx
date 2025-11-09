@@ -28,6 +28,7 @@ const Login = () => {
       const { email, password } = values;
       await signInWithEmailAndPassword(auth, email, password);
       navigate("/dashboard");
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (_) {
       setError("Username or password is incorrect");
     }
