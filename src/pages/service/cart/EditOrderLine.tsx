@@ -13,11 +13,11 @@ const EditOrderLine = ({ orderLine, onBackClick }: EditOrderLineProps) => {
   return (
     <div className="flex flex-col h-full">
       <div className="flex items-center w-full h-20 px-6 border-b border-white/20">
-        <div className="flex items-center w-full gap-5">
+        <div className="flex items-center w-full gap-4">
           <Button
             variant="primary"
             onClick={() => onBackClick()}
-            className="flex items-center justify-center w-12 h-12 p-0 shrink-0"
+            className="flex items-center justify-center w-10 h-10 p-0 shrink-0"
           >
             <ChevronLeft />
           </Button>
