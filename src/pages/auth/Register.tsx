@@ -1,4 +1,8 @@
 import { Button, Checkbox, LoadingOverlay, TextInput } from "@mantine/core";
+import {
+  createUserWithEmailAndPassword,
+  sendEmailVerification,
+} from "firebase/auth";
 import { isNotEmpty, useForm } from "@mantine/form";
 
 import AuthContainer from "./components/AuthContainer";
@@ -8,7 +12,6 @@ import { addEmployee } from "../../api/employees";
 import { auth } from "../../firebase";
 import { createCompany } from "../../api/company";
 import { createUser } from "../../api/user";
-import { createUserWithEmailAndPassword } from "firebase/auth";
 import { useState } from "react";
 
 const Register = () => {
@@ -46,6 +49,8 @@ const Register = () => {
         email,
         password
       );
+
+      await sendEmailVerification(userCredential.user);
 
       const userId = userCredential.user.uid;
       const companyId = await createCompany(companyName, userId);
@@ -128,15 +133,17 @@ const Register = () => {
 
 const CompanyCreated = () => {
   return (
-    <div>
-      <h2>Success!</h2>
-      <p>
+    <AuthContainer>
+      <h1 className="text-2xl font-semibold">Success!</h1>
+      <p className="mt-2 text-sm text-white/70">
         Your account has been created. You can now close this window and login.
       </p>
-      <Link to="/login">
-        <Button>go to login</Button>
+      <Link to="/login" className="block mt-5">
+        <Button variant="primary" fullWidth>
+          Back to login
+        </Button>
       </Link>
-    </div>
+    </AuthContainer>
   );
 };
 

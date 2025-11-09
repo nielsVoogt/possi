@@ -28,8 +28,8 @@ const Login = () => {
       const { email, password } = values;
       await signInWithEmailAndPassword(auth, email, password);
       navigate("/dashboard");
-    } catch (err) {
-      setError(`Failed to login: ${err}`);
+    } catch (_) {
+      setError("Username or password is incorrect");
     }
   };
 
@@ -60,7 +60,11 @@ const Login = () => {
           Login
         </Button>
 
-        {error && <p className="error">{error}</p>}
+        {error && (
+          <small className="block mt-5 text-center text-red-400 f-full">
+            Username or password is incorrect
+          </small>
+        )}
       </form>
     </AuthContainer>
   );
