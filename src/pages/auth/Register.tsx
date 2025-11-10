@@ -151,7 +151,7 @@ async function sendVerificationEmail(email: string) {
     // Call the Firebase Function
     const response = await fetch(
       // TODO: change to your region and project
-      "https://sendverificationemail-keawhz7ghq-uc.a.run.app",
+      "https://us-central1-possi-16d17.cloudfunctions.net/sendVerificationEmail",
       {
         method: "POST",
         headers: {

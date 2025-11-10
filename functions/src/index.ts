@@ -6,6 +6,7 @@ import { onRequest } from "firebase-functions/v2/https";
 
 // Load environment variables in development
 if (process.env.NODE_ENV !== "production") {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
   require("dotenv").config();
 }
 
@@ -46,11 +47,10 @@ export const sendVerificationEmail = onRequest(async (request, response) => {
 
     // Generate verification link
     const actionCodeSettings = {
-      // The URL you want to redirect back to.
+      // The URL you want to redirect back to. The domain (www.example.com) for this
       // URL must be whitelisted in the Firebase Console.
-      // url: `${process.env.VERIFICATION_REDIRECT_URL || ""}`,
-      url: "https://possi-16d17.web.app/register",
-      handleCodeInApp: true,
+      url: `${process.env.VERIFICATION_REDIRECT_URL || "www.test.nl"}`,
+      handleCodeInApp: true, // This must be true
     };
 
     const verificationLink = await auth.generateEmailVerificationLink(
@@ -58,21 +58,22 @@ export const sendVerificationEmail = onRequest(async (request, response) => {
       actionCodeSettings
     );
 
+    // Log the verification link for debugging
+    logger.info("Generated verification link:", verificationLink);
+
     // Replace the base URL while keeping all parameters
-    // Not sure if there is another cleaner way to this
-    // I feel like the `actionCodeSettings` should handle custom domain
     const firebaseUrl = new URL(verificationLink);
     const customUrl = new URL(
       firebaseUrl.search, // Use our custom path with Firebase's query parameters
-      process.env.CUSTOM_VERIFICATION_BASE_URL
+      process.env.CUSTOM_VERIFICATION_BASE_URL ||
+        "https://firebase-pro.local/verify-email"
     );
 
-    // Generate email HTML using the template
+    logger.info("Custom verification URL:", customUrl.toString());
 
     // Send email using Resend
     const data = await resend.emails.send({
-      // TODO: change to your email
-      from: "dale@techcater.com",
+      from: "n.voogt@gmail.com",
       to: email,
       subject: "Verify Your Email",
       html: `<div>${customUrl.toString()}</div>`,
