@@ -1,8 +1,4 @@
 import { Button, Checkbox, LoadingOverlay, TextInput } from "@mantine/core";
-import {
-  createUserWithEmailAndPassword,
-  sendEmailVerification,
-} from "firebase/auth";
 import { isNotEmpty, useForm } from "@mantine/form";
 
 import AuthContainer from "./components/AuthContainer";
@@ -12,6 +8,7 @@ import { addEmployee } from "../../api/employees";
 import { auth } from "../../firebase";
 import { createCompany } from "../../api/company";
 import { createUser } from "../../api/user";
+import { createUserWithEmailAndPassword } from "firebase/auth";
 import { useState } from "react";
 
 const Register = () => {
@@ -50,7 +47,7 @@ const Register = () => {
         password
       );
 
-      await sendEmailVerification(userCredential.user);
+      await sendVerificationEmail(email);
 
       const userId = userCredential.user.uid;
       const companyId = await createCompany(companyName, userId);
@@ -148,3 +145,33 @@ const CompanyCreated = () => {
 };
 
 export default Register;
+
+async function sendVerificationEmail(email: string) {
+  try {
+    // Call the Firebase Function
+    const response = await fetch(
+      // TODO: change to your region and project
+      "http://localhost:5000/integrate-firebase-pro-qa/us-central1/sendVerificationEmail",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Failed to send verification email");
+    }
+
+    // Handle success
+    console.log("Verification email sent successfully");
+    return data;
+  } catch (error) {
+    console.error("Error sending verification email:", error);
+    throw error;
+  }
+}

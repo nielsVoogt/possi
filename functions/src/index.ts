@@ -1,53 +1,97 @@
 import * as admin from "firebase-admin";
+import * as logger from "firebase-functions/logger";
 
-import FormData from "form-data";
-import Mailgun from "mailgun.js";
-import { onDocumentCreated } from "firebase-functions/v2/firestore";
+import { Resend } from "resend";
+import { onRequest } from "firebase-functions/v2/https";
 
-admin.initializeApp();
-
-interface MailData {
-  from: string;
-  email: string;
-  subject: string;
-  text: string;
-  html: string;
+// Load environment variables in development
+if (process.env.NODE_ENV !== "production") {
+  require("dotenv").config();
 }
 
-export const sendInviteEmail = onDocumentCreated(
-  {
-    document: "invites/{inviteId}",
-    region: "europe-west4",
-    secrets: ["MAILGUN_API_KEY", "MAILGUN_DOMAIN", "MAILGUN_HOST"],
-  },
-  async (event) => {
-    const mail = event.data?.data() as MailData | undefined;
+// Initialize Firebase Admin
+admin.initializeApp();
 
-    if (!mail) {
-      console.error("No mail data found!");
+// Initialize Resend with API key from environment variables
+const resendApiKey = process.env.RESEND_API_KEY;
+if (!resendApiKey) {
+  throw new Error("Missing RESEND_API_KEY environment variable");
+}
+const resend = new Resend(resendApiKey);
+
+// Start writing functions
+// https://firebase.google.com/docs/functions/typescript
+
+export const sendVerificationEmail = onRequest(async (request, response) => {
+  try {
+    const { email } = request.body;
+
+    if (!email) {
+      response.status(400).json({ error: "Email is required" });
       return;
     }
 
-    const mailgun = new Mailgun(FormData);
+    // Check if user exists and is already verified
+    const auth = admin.auth();
+    try {
+      const userRecord = await auth.getUserByEmail(email);
+      if (userRecord.emailVerified) {
+        response.status(200).json({ message: "Email is already verified" });
+        return;
+      }
+    } catch (error) {
+      response.status(404).json({ error: "User not found" });
+      return;
+    }
 
-    const mg = mailgun.client({
-      username: "api",
-      key: process.env.MAILGUN_API_KEY || "API_KEY",
-      // When you have an EU-domain, you must specify the endpoint:
-      // url: "https://api.eu.mailgun.net"
+    // Generate verification link
+    const actionCodeSettings = {
+      // The URL you want to redirect back to.
+      // URL must be whitelisted in the Firebase Console.
+      // url: `${process.env.VERIFICATION_REDIRECT_URL || ""}`,
+      url: "https://possi-16d17.web.app/register",
+      handleCodeInApp: true,
+    };
+
+    const verificationLink = await auth.generateEmailVerificationLink(
+      email,
+      actionCodeSettings
+    );
+
+    // Replace the base URL while keeping all parameters
+    // Not sure if there is another cleaner way to this
+    // I feel like the `actionCodeSettings` should handle custom domain
+    const firebaseUrl = new URL(verificationLink);
+    const customUrl = new URL(
+      firebaseUrl.search, // Use our custom path with Firebase's query parameters
+      process.env.CUSTOM_VERIFICATION_BASE_URL
+    );
+
+    // Generate email HTML using the template
+
+    // Send email using Resend
+    const data = await resend.emails.send({
+      // TODO: change to your email
+      from: "dale@techcater.com",
+      to: email,
+      subject: "Verify Your Email",
+      html: `<div>${customUrl.toString()}</div>`,
     });
 
-    try {
-      const data = await mg.messages.create(process.env.MAILGUN_DOMAIN!, {
-        from: `Possi <no-reply@${process.env.MAILGUN_DOMAIN}>`,
-        to: mail.email,
-        subject: "You're invited to join Possi",
-        text: `This is your invite code: ${event.params.inviteId}`,
-        html: `<p>This is your invite code: <strong>${event.params.inviteId}</strong></p>`,
-      });
-      console.log("Mail sent:", data);
-    } catch (error) {
-      console.error("Mailgun error:", error);
-    }
+    logger.info("Verification email sent successfully", {
+      email,
+      messageId: data.data?.id,
+    });
+
+    response.status(200).json({
+      message: "Verification email sent successfully",
+      messageId: data.data?.id,
+    });
+  } catch (error) {
+    logger.error("Error sending verification email", error);
+    response.status(500).json({
+      error: "Error sending verification email",
+      details: error instanceof Error ? error.message : "Unknown error",
+    });
   }
-);
+});
