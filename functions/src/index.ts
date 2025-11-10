@@ -1,5 +1,6 @@
 import * as admin from "firebase-admin";
 
+import FormData from "form-data";
 import Mailgun from "mailgun.js";
 import { onDocumentCreated } from "firebase-functions/v2/firestore";
 
@@ -28,22 +29,23 @@ export const sendInviteEmail = onDocumentCreated(
     }
 
     const mailgun = new Mailgun(FormData);
+
     const mg = mailgun.client({
       username: "api",
-      key: process.env.API_KEY || "API_KEY",
+      key: process.env.MAILGUN_API_KEY || "API_KEY",
       // When you have an EU-domain, you must specify the endpoint:
       // url: "https://api.eu.mailgun.net"
     });
 
     try {
-      const body = await mg.messages.create(process.env.MAILGUN_DOMAIN!, {
+      const data = await mg.messages.create(process.env.MAILGUN_DOMAIN!, {
         from: `Possi <no-reply@${process.env.MAILGUN_DOMAIN}>`,
         to: mail.email,
         subject: "You're invited to join Possi",
         text: `This is your invite code: ${event.params.inviteId}`,
         html: `<p>This is your invite code: <strong>${event.params.inviteId}</strong></p>`,
       });
-      console.log("Mail sent:", body);
+      console.log("Mail sent:", data);
     } catch (error) {
       console.error("Mailgun error:", error);
     }
