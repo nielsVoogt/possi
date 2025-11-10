@@ -151,7 +151,7 @@ async function sendVerificationEmail(email: string) {
     // Call the Firebase Function
     const response = await fetch(
       // TODO: change to your region and project
-      "http://localhost:5000/integrate-firebase-pro-qa/us-central1/sendVerificationEmail",
+      "https://sendverificationemail-keawhz7ghq-uc.a.run.app",
       {
         method: "POST",
         headers: {
