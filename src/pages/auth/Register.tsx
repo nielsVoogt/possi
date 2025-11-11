@@ -47,8 +47,6 @@ const Register = () => {
         password
       );
 
-      await sendVerificationEmail(email);
-
       const userId = userCredential.user.uid;
       const companyId = await createCompany(companyName, userId);
 
@@ -145,33 +143,3 @@ const CompanyCreated = () => {
 };
 
 export default Register;
-
-async function sendVerificationEmail(email: string) {
-  try {
-    // Call the Firebase Function
-    const response = await fetch(
-      // TODO: change to your region and project
-      "https://us-central1-possi-16d17.cloudfunctions.net/sendVerificationEmail",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email }),
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Failed to send verification email");
-    }
-
-    // Handle success
-    console.log("Verification email sent successfully");
-    return data;
-  } catch (error) {
-    console.error("Error sending verification email:", error);
-    throw error;
-  }
-}
