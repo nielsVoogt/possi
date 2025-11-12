@@ -5,6 +5,7 @@ import { createInvite } from "../../../api/invite";
 import { useAuth } from "../../../context/useAuth";
 import { useEmployees } from "../../../hooks/useEmployees";
 import { useForm } from "@mantine/form";
+import { Resend } from "resend";
 
 interface InviteEmployeeModalProps {
   opened: boolean;
@@ -38,12 +39,27 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
       const { name, role, email } = values;
       if (!companyData || !companyData.id) return;
 
-      await createInvite({
+      const inviteCode = await createInvite({
         name,
         role,
         email,
         companyId: companyData.id,
       });
+
+      const resend = new Resend(import.meta.env.VITE_RESEND_API_KEY);
+
+      const { data, error } = await resend.emails.send({
+        from: "POSSI <noreply@possi.dev>",
+        to: [email],
+        subject: "Hello World",
+        html: `<strong>It works! ${inviteCode}</strong>`,
+      });
+
+      if (error) {
+        return console.error({ error });
+      }
+
+      console.log({ data });
 
       refetchEmployees();
       close();
@@ -85,8 +101,8 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
                   color="green"
                   label={
                     <>
-                      <div className="!text-sm">Service personnel</div>
-                      <div className="text-xs !font-normal text-white/50">
+                      <div className="text-sm!">Service personnel</div>
+                      <div className="text-xs font-normal! text-white/50">
                         Access to service management only
                       </div>
                     </>
@@ -97,8 +113,8 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
                   color="green"
                   label={
                     <>
-                      <div className="!text-sm">Kitchen personnel</div>
-                      <div className="text-xs !font-normal text-white/50">
+                      <div className="text-sm!">Kitchen personnel</div>
+                      <div className="text-xs font-normal! text-white/50">
                         Access to orderline management only
                       </div>
                     </>

@@ -19,7 +19,7 @@ const ProductTile = ({ product }: { product: Product }) => {
   return (
     <li className="relative flex flex-col w-full p-4 leading-snug transition-colors border rounded-sm pl-7 bg-white/5 border-white/10 min-h-40">
       <div
-        className="absolute left-[7px] bottom-[7px] top-[7px] w-[6px] bg-black rounded-lg"
+        className="absolute left-[7px] bottom-[7px] top-[7px] w-1.5 bg-black rounded-lg"
         style={{ backgroundColor: activeCategory?.color || "#000000" }}
       ></div>
       <div className="mb-4">
