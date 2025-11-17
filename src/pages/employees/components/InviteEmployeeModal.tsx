@@ -45,13 +45,13 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
         companyId: companyData.id,
       });
 
-      await fetch(import.meta.env.VITE_API_URL + "send-email", {
+      await fetch("/api/send-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           from: "Possi <support@nielsvoogt.nl>",
           to: email,
-          subject: "Hello from Possi + Resend",
+          subject: "Hello from Firebase + Resend",
           html: `<strong>It works! ${inviteCode}</strong>`,
         }),
       });

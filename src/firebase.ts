@@ -21,7 +21,7 @@ export const db = getFirestore(app);
 export const functions = getFunctions(app);
 
 if (import.meta.env.DEV) {
-  connectAuthEmulator(auth, "http://127.0.0.1:9099");
+  connectAuthEmulator(auth, "http://127.0.0.1:9099"); // <- weird that this needs a single url instead of host+port
   connectFirestoreEmulator(db, "127.0.0.1", 8080);
   connectFunctionsEmulator(functions, "127.0.0.1", 5001);
 }
