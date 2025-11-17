@@ -1,8 +1,7 @@
-import * as functions from "firebase-functions";
-
 import cors from "cors";
 import express from "express";
 import fetch from "node-fetch";
+import { onRequest } from "firebase-functions/v2/https";
 
 const app = express();
 
@@ -28,4 +27,4 @@ app.post("/send-email", async (req, res) => {
   }
 });
 
-export const api = functions.https.onRequest(app);
+export const api = onRequest(app);
