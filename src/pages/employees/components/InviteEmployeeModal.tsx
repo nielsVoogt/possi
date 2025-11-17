@@ -5,7 +5,6 @@ import { createInvite } from "../../../api/invite";
 import { useAuth } from "../../../context/useAuth";
 import { useEmployees } from "../../../hooks/useEmployees";
 import { useForm } from "@mantine/form";
-import { Resend } from "resend";
 
 interface InviteEmployeeModalProps {
   opened: boolean;
@@ -46,20 +45,16 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
         companyId: companyData.id,
       });
 
-      const resend = new Resend(import.meta.env.VITE_RESEND_API_KEY);
-
-      const { data, error } = await resend.emails.send({
-        from: "POSSI <noreply@possi.dev>",
-        to: [email],
-        subject: "Hello World",
-        html: `<strong>It works! ${inviteCode}</strong>`,
+      await fetch(import.meta.env.VITE_API_URL + "send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: "Possi <support@nielsvoogt.nl>",
+          to: email,
+          subject: "Hello from Possi + Resend",
+          html: `<strong>It works! ${inviteCode}</strong>`,
+        }),
       });
-
-      if (error) {
-        return console.error({ error });
-      }
-
-      console.log({ data });
 
       refetchEmployees();
       close();
