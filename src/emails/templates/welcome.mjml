@@ -1,15 +1,31 @@
 <mjml>
-  <mj-include path="components/head.mjml" />
+  <mj-head>
+    <mj-title>Say hello to card</mj-title>
+    <mj-attributes>
+      <mj-all font-family="Helvetica, Arial, sans-serif"></mj-all>
+      <mj-text font-weight="400" font-size="16px" color="#464646" line-height="24px"></mj-text>
+    </mj-attributes>
+
+    <mj-style>
+      @media only screen and (min-width:480px) {
+        .desktop-hide { display:none !important; max-height:0; overflow:hidden; }
+      }
+      @media only screen and (max-width:479px) {
+        .mobile-hide { display:none !important; max-height:0; overflow:hidden; }
+      }
+    </mj-style>
+  </mj-head>
+
   <mj-body background-color="#F2F2F2">
     <mj-include path="components/header.mjml" />
 
     <mj-section padding="40px 20px 0 20px" background-color="#ffffff">
       <mj-column width="85%">
-        <mj-text font-weight="500" font-size="32px" color="#000000" align="center" line-height="32px">
-          Welcome {{firstName}}!
+        <mj-text font-weight="700" font-size="28px" color="#000000" align="center" line-height="32px">
+          Welcome {{name}}!
         </mj-text>
     
-        <mj-text align="center" padding-top="10px" padding="0px" font-size="21px" line-height="26px">
+        <mj-text align="center" padding-top="10px" padding="0px" font-size="19px" line-height="26px">
           Your account and company {{companyName}} have been created successfully.
           You are all set to start setting up your point-of-sale system.
         </mj-text>
@@ -26,10 +42,10 @@
           align="center"
           background-color="#fdec32"
           color="#000000"
-          font-weight="500"
+          font-weight="700"
           font-size="19px"
           border-radius="6px"
-          href="#"
+          href="https://possi-16d17.web.app/login"
           inner-padding="20px 60px"
         >
           Login to your account

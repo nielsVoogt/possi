@@ -21,6 +21,7 @@ const Navigation = () => {
   const navigate = useNavigate();
 
   const routes = [
+    { to: "/orders", label: "Orders", icon: <ClipboardPenLine size={20} /> },
     { to: "/products", label: "Products", icon: <Hamburger size={20} /> },
     {
       to: "/service",
@@ -28,7 +29,6 @@ const Navigation = () => {
       icon: <HandPlatter size={20} />,
     },
     { to: "/tables", label: "Tables", icon: <Tag size={20} /> },
-    { to: "/orders", label: "Orders", icon: <ClipboardPenLine size={20} /> },
     { to: "/employees", label: "Employees", icon: <Users size={20} /> },
   ];
 

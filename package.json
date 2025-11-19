@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "emulate": "firebase emulators:start --import ./emulator-data --export-on-exit ./emulator-data",
+    "build:emails": "mjml ./src/emails/templates/*.mjml -o  ./src/emails/html/ --config.minify",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
@@ -21,7 +22,6 @@
     "@tailwindcss/vite": "^4.1.13",
     "@tanstack/react-query": "^5.90.3",
     "@tanstack/react-query-devtools": "^5.90.2",
-    "@types/lodash-es": "^4.17.12",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.18",
     "firebase": "^12.3.0",
@@ -42,6 +42,7 @@
     "zustand": "^5.0.8"
   },
   "devDependencies": {
+    "@types/lodash-es": "^4.17.12",
     "@eslint/js": "^9.36.0",
     "@tanstack/eslint-plugin-query": "^5.91.0",
     "@types/react": "^19.1.13",

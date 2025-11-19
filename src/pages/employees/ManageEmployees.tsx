@@ -23,6 +23,7 @@ const ManageEmployees = () => {
       </PageHeader>
 
       <div className="p-6">
+        {/* {JSON.stringify(import.meta.env.DEV)} */}
         <div className="flex items-center justify-between mb-6">
           <SearchField
             searchTerm={searchTerm}

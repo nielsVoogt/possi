@@ -25,7 +25,7 @@ const ProtectedRoute = ({ roles, children }: ProtectedRouteProps) => {
   }
 
   if (roles && !roles.some((role) => currentEmployee?.role?.includes(role))) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/orders" replace />;
   }
 
   return children ? <>{children}</> : <Outlet />;

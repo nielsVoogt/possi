@@ -8,8 +8,10 @@ import { addEmployee } from "../../api/employees";
 import { auth } from "../../firebase";
 import { createCompany } from "../../api/company";
 import { createUser } from "../../api/user";
-import { createUserWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, signOut } from "firebase/auth";
 import { useState } from "react";
+import welcomeEmailTemplate from "../../emails/html/welcome.html?raw";
+import { fillTemplate } from "../../emails/utils/fillTemplate";
 
 const Register = () => {
   const [loading, setLoading] = useState(false);
@@ -53,12 +55,30 @@ const Register = () => {
       await createUser({ companyId, userId });
       await addEmployee({ name, email, companyId, userId, role: ROLES.ADMIN });
 
-      setLoading(false);
-      setCompanyCreated(true);
+      // Sign out the user after registration
+      await signOut(auth);
 
+      await fetch(import.meta.env.VITE_API_URL + "send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: "Possi <support@nielsvoogt.nl>",
+          to: email,
+          subject: "Welcome to Possi!",
+          html: fillTemplate(welcomeEmailTemplate, {
+            name,
+            companyName,
+            timestamp: new Date().toLocaleString("nl-NL"),
+          }),
+        }),
+      });
+
+      setCompanyCreated(true);
       console.log("success");
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -68,7 +88,7 @@ const Register = () => {
 
   return (
     <AuthContainer>
-      <form onSubmit={form.onSubmit(handleSubmit)}>
+      <form onSubmit={form.onSubmit(handleSubmit)} className="relative">
         <LoadingOverlay visible={loading} />
 
         <h1 className="text-2xl font-semibold">Register</h1>
@@ -78,37 +98,37 @@ const Register = () => {
 
         <div className="mt-5 space-y-4">
           <TextInput
-            type="text"
-            label="Restaurant name"
-            placeholder="Your restaurant name"
             {...form.getInputProps("companyName")}
-          />
-
-          <TextInput
+            placeholder="Your restaurant name"
+            label="Restaurant name"
             type="text"
-            label="Full name"
-            placeholder="Your full name"
+          />
+
+          <TextInput
             {...form.getInputProps("name")}
+            placeholder="Your full name"
+            label="Full name"
+            type="text"
           />
 
           <TextInput
-            label="Email"
-            placeholder="your@email.com"
             {...form.getInputProps("email")}
+            placeholder="your@email.com"
+            label="Email"
           />
 
           <TextInput
-            type="password"
-            label="Password"
-            placeholder="Choose a password"
             {...form.getInputProps("password")}
+            placeholder="Choose a password"
+            label="Password"
+            type="password"
           />
 
           <Checkbox
-            mt="md"
+            {...form.getInputProps("termsOfService", { type: "checkbox" })}
             label="I agree to the Terms of Service"
             color="green"
-            {...form.getInputProps("termsOfService", { type: "checkbox" })}
+            mt="md"
           />
         </div>
 
