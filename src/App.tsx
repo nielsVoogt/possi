@@ -21,7 +21,7 @@ function App() {
       <Route path="/" element={<AuthLayout />}>
         <Route index element={<Login />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/join" element={<Join />} />
+        <Route path="/join/:inviteCode" element={<Join />} />
         <Route path="/register" element={<Register />} />
       </Route>
 

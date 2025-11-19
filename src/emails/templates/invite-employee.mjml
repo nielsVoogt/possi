@@ -1,0 +1,47 @@
+<mjml>
+  <mj-include path="components/head.mjml" />
+
+  <mj-body background-color="#F2F2F2">
+    <mj-include path="components/header.mjml" />
+
+    <mj-section padding="40px 20px 0 20px" background-color="#ffffff">
+      <mj-column width="85%">
+        <mj-text font-weight="700" font-size="28px" color="#000000" align="center" line-height="32px">
+          Hi {{userName}}!
+        </mj-text>
+    
+        <mj-text align="center" padding-top="10px" padding="0px" font-size="19px" line-height="26px">
+          You have been invited to join {{companyName}} on POSSI.
+          Click the button below to set up your account and get started.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="30px 0px" background-color="#ffffff">
+      <mj-column>
+        <mj-button
+          align="center"
+          background-color="#fdec32"
+          color="#000000"
+          font-weight="700"
+          font-size="19px"
+          border-radius="6px"
+          href="https://possi-16d17.web.app/join/{{inviteCode}}"
+          inner-padding="20px 60px"
+        >
+          Join {{companyName}}
+        </mj-button>
+      </mj-column>
+    </mj-section>
+    
+    <mj-section padding="0 0 50px" background-color="#ffffff">
+      <mj-column width="70%">
+        <mj-text align="center" padding="0px" font-size="13px" line-height="16px">
+          If you did not ask for a invite or believe this was sent in error, please ignore this email.  
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+     <mj-include path="components/footer.mjml" />
+  </mj-body>
+</mjml>

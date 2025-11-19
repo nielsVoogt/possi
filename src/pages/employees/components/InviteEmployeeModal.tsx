@@ -2,6 +2,8 @@ import { Button, LoadingOverlay, Modal, Radio, TextInput } from "@mantine/core";
 
 import { ROLES } from "../../../constants/roles";
 import { createInvite } from "../../../api/invite";
+import { fillTemplate } from "../../../emails/utils/fillTemplate";
+import inviteEmployeeEmailTemplate from "../../../emails/html/welcome-employee.html?raw";
 import { useAuth } from "../../../context/useAuth";
 import { useEmployees } from "../../../hooks/useEmployees";
 import { useForm } from "@mantine/form";
@@ -46,7 +48,10 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
         name,
         role,
         email,
-        companyId: companyData.id,
+        company: {
+          id: companyData.id,
+          companyName: companyData.companyName,
+        },
       });
 
       await fetch(import.meta.env.VITE_API_URL + "send-email", {
@@ -55,8 +60,13 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
         body: JSON.stringify({
           from: "Possi <support@nielsvoogt.nl>",
           to: email,
-          subject: "Hello from Firebase + Resend",
-          html: `<strong>It works! ${inviteCode}</strong>`,
+          subject: `You're invited to join ${companyData.companyName} on Possi`,
+          html: fillTemplate(inviteEmployeeEmailTemplate, {
+            inviteCode,
+            userName: name,
+            companyName: companyData.companyName,
+            timestamp: new Date().toLocaleString("nl-NL"),
+          }),
         }),
       });
 

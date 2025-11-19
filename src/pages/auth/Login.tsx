@@ -1,4 +1,4 @@
-import { Button, TextInput } from "@mantine/core";
+import { Button, LoadingOverlay, TextInput } from "@mantine/core";
 
 import AuthContainer from "./components/AuthContainer";
 import { auth } from "../../firebase";
@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 const Login = () => {
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
@@ -25,18 +26,27 @@ const Login = () => {
 
   const handleSubmit = async (values: typeof form.values) => {
     try {
+      setLoading(true);
       const { email, password } = values;
       await signInWithEmailAndPassword(auth, email, password);
+
+      // @TODO: how to catch user roles and redirect accordingly?
+      // maybe use the authprovider context?
+
       navigate("/dashboard");
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (_) {
+    } catch {
+      // @TODO: improve error handling
       setError("Username or password is incorrect");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <AuthContainer>
       <form onSubmit={form.onSubmit(handleSubmit)}>
+        <LoadingOverlay visible={loading} />
+
         <h1 className="text-2xl font-semibold">Login</h1>
         <p className="mt-2 text-sm text-white/70">
           Welcome back. Please sign in to continue.

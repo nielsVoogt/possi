@@ -1,19 +1,26 @@
-import { Button, Checkbox, TextInput } from "@mantine/core";
+import { Button, Checkbox, LoadingOverlay, TextInput } from "@mantine/core";
 
 import AuthContainer from "./components/AuthContainer";
+import RegistrationSuccessMessage from "./components/registrationSuccessMessage";
+import { fillTemplate } from "../../emails/utils/fillTemplate";
 import { signUpWithInvite } from "../../api/invite";
 import { useForm } from "@mantine/form";
+import { useParams } from "react-router-dom";
 import { useState } from "react";
+import welcomeEmployeeEmailTemplate from "../../emails/html/welcome-employee.html?raw";
 
 const Join = () => {
+  const { inviteCode } = useParams();
+
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [joined, setJoined] = useState(false);
 
   const form = useForm({
     mode: "uncontrolled",
     initialValues: {
       email: "",
       password: "",
-      inviteCode: "",
       termsOfService: false,
     },
 
@@ -26,17 +33,63 @@ const Join = () => {
 
   const handleSubmit = async (values: typeof form.values) => {
     try {
-      const { email, password, inviteCode } = values;
-      const result = await signUpWithInvite({ email, password, inviteCode });
-      console.log("result", result);
+      if (!inviteCode) {
+        throw new Error("Invite code is missing");
+      }
+
+      setLoading(true);
+
+      const { email, password } = values;
+
+      const { companyName, userName } = await signUpWithInvite({
+        email,
+        password,
+        inviteCode,
+      });
+
+      await fetch(import.meta.env.VITE_API_URL + "send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: "Possi <support@nielsvoogt.nl>",
+          to: email,
+          subject: `You've joined ${companyName} on Possi`,
+          html: fillTemplate(welcomeEmployeeEmailTemplate, {
+            userName,
+            companyName,
+            timestamp: new Date().toLocaleString("nl-NL"),
+          }),
+        }),
+      });
+
+      setJoined(true);
     } catch (err) {
+      // @TODO: improve error handling
       setError(`Something went wrong: ${err}`);
+    } finally {
+      setLoading(false);
     }
   };
 
+  if (joined) {
+    return <RegistrationSuccessMessage />;
+  }
+
+  if (!inviteCode) {
+    return (
+      <AuthContainer>
+        <p>
+          Invite code is missing from the URL, please contact your company
+          administrator for assistance.
+        </p>
+      </AuthContainer>
+    );
+  }
+
   return (
     <AuthContainer>
-      <form onSubmit={form.onSubmit(handleSubmit)}>
+      <form onSubmit={form.onSubmit(handleSubmit)} className="relative">
+        <LoadingOverlay visible={loading} />
         <h1 className="text-2xl font-semibold">Join</h1>
         <p className="mt-2 text-sm text-white/70">
           Welcome! Your restaurant has invited you to join their POS team.
@@ -55,12 +108,6 @@ const Join = () => {
             placeholder="Choose a password"
             label="Password"
             type="password"
-          />
-
-          <TextInput
-            {...form.getInputProps("inviteCode")}
-            placeholder="ABC14"
-            label="Invite code"
           />
 
           <Checkbox

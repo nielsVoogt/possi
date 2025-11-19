@@ -1,17 +1,17 @@
 import { Button, Checkbox, LoadingOverlay, TextInput } from "@mantine/core";
+import { createUserWithEmailAndPassword, signOut } from "firebase/auth";
 import { isNotEmpty, useForm } from "@mantine/form";
 
 import AuthContainer from "./components/AuthContainer";
-import { Link } from "react-router-dom";
 import { ROLES } from "../../constants/roles";
+import RegistrationSuccessMessage from "./components/registrationSuccessMessage";
 import { addEmployee } from "../../api/employees";
 import { auth } from "../../firebase";
 import { createCompany } from "../../api/company";
 import { createUser } from "../../api/user";
-import { createUserWithEmailAndPassword, signOut } from "firebase/auth";
-import { useState } from "react";
-import welcomeEmailTemplate from "../../emails/html/welcome.html?raw";
 import { fillTemplate } from "../../emails/utils/fillTemplate";
+import { useState } from "react";
+import welcomeAdminEmailTemplate from "../../emails/html/welcome-admin.html?raw";
 
 const Register = () => {
   const [loading, setLoading] = useState(false);
@@ -41,8 +41,6 @@ const Register = () => {
       setLoading(true);
       const { email, password, companyName, name } = values;
 
-      // ADD USER TO FIREBASE
-
       const userCredential = await createUserWithEmailAndPassword(
         auth,
         email,
@@ -65,8 +63,8 @@ const Register = () => {
           from: "Possi <support@nielsvoogt.nl>",
           to: email,
           subject: "Welcome to Possi!",
-          html: fillTemplate(welcomeEmailTemplate, {
-            name,
+          html: fillTemplate(welcomeAdminEmailTemplate, {
+            userName: name,
             companyName,
             timestamp: new Date().toLocaleString("nl-NL"),
           }),
@@ -74,8 +72,8 @@ const Register = () => {
       });
 
       setCompanyCreated(true);
-      console.log("success");
     } catch (err) {
+      // @TODO: improve error handling
       console.error(err);
     } finally {
       setLoading(false);
@@ -83,7 +81,7 @@ const Register = () => {
   };
 
   if (companyCreated) {
-    return <CompanyCreated />;
+    return <RegistrationSuccessMessage />;
   }
 
   return (
@@ -142,22 +140,6 @@ const Register = () => {
           Sign Up
         </Button>
       </form>
-    </AuthContainer>
-  );
-};
-
-const CompanyCreated = () => {
-  return (
-    <AuthContainer>
-      <h1 className="text-2xl font-semibold">Success!</h1>
-      <p className="mt-2 text-sm text-white/70">
-        Your account has been created. You can now close this window and login.
-      </p>
-      <Link to="/login" className="block mt-5">
-        <Button variant="primary" fullWidth>
-          Back to login
-        </Button>
-      </Link>
     </AuthContainer>
   );
 };
