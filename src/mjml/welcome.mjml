@@ -1,0 +1,51 @@
+<mjml>
+  <mj-include path="components/head.mjml" />
+  <mj-body background-color="#F2F2F2">
+    <mj-include path="components/header.mjml" />
+
+    <mj-section padding="40px 20px 0 20px" background-color="#ffffff">
+      <mj-column width="85%">
+        <mj-text font-weight="500" font-size="32px" color="#000000" align="center" line-height="32px">
+          Welcome {{firstName}}!
+        </mj-text>
+    
+        <mj-text align="center" padding-top="10px" padding="0px" font-size="21px" line-height="26px">
+          Your account and company {{companyName}} have been created successfully.
+          You are all set to start setting up your point-of-sale system.
+        </mj-text>
+        
+        <mj-text align="center" padding-top="20px" padding="0px">
+          Thanks for choosing POSSI to power your business!
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="30px 0px" background-color="#ffffff">
+      <mj-column>
+        <mj-button
+          align="center"
+          background-color="#fdec32"
+          color="#000000"
+          font-weight="500"
+          font-size="19px"
+          border-radius="6px"
+          href="#"
+          inner-padding="20px 60px"
+        >
+          Login to your account
+        </mj-button>
+      </mj-column>
+    </mj-section>
+    
+    <mj-section padding="0 0 50px" background-color="#ffffff">
+      <mj-column width="70%">
+        <mj-text align="center" padding-top="20px" padding="0px" font-size="13px" line-height="16px">
+          We`re here to help you get up and running smoothly.
+          If you need assistance, our support team is always ready to help. Just reply to this email or visit our Help Center.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+     <mj-include path="components/footer.mjml" />
+  </mj-body>
+</mjml>

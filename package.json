@@ -29,6 +29,7 @@
     "lucide-react": "^0.552.0",
     "mantine-datatable": "^8.2.0",
     "match-sorter": "^8.1.0",
+    "mjml": "^4.17.1",
     "motion": "^12.23.24",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",

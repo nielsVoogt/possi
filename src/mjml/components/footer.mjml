@@ -1,0 +1,12 @@
+ <mj-section padding="30px 0">
+  <mj-column>
+    <mj-text font-weight="500" font-size="14px" align="center" color="#9B9B9B" padding-bottom="10px" line-height="0">
+      Possi
+    </mj-text>
+    <mj-text align="center" color="#9B9B9B" font-size="11px" line-height="14px">
+      Trompstraat 178, 1972AL IJmuiden, The Netherlands
+      <br />
+      <a href="https://github.com/nielsVoogt" style="color: #9B9B9B; text-decoration:none;">Made by Niels Voogt</a>
+    </mj-text>
+  </mj-column>
+</mj-section>

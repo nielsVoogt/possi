@@ -1,0 +1,22 @@
+
+<mj-section padding="50px 0 0 0" css-class="mobile-hide">
+  <mj-column></mj-column>
+</mj-section>
+
+<mj-section padding="60px" background-color="#000000" border-radius="" >
+  <mj-column>
+    <!-- <mj-image 
+      align="center" 
+      padding-bottom="0px"
+      padding-left="0px"
+      padding-right="0px" 
+      padding-top="0px" 
+      padding="10px 25px" 
+      src="https://firebasestorage.googleapis.com/v0/b/possi-16d17.firebasestorage.app/o/marketing%2Flogo-white.png?alt=media&token=8d1998da-17a5-4217-8897-5b661e2fa0cf" 
+      target="_blank"
+      height="50px"
+      width="200px"
+    >
+    </mj-image> -->
+  </mj-column>
+</mj-section>

@@ -1,10 +1,11 @@
-import { Button, Modal, Radio, TextInput } from "@mantine/core";
+import { Button, LoadingOverlay, Modal, Radio, TextInput } from "@mantine/core";
 
 import { ROLES } from "../../../constants/roles";
 import { createInvite } from "../../../api/invite";
 import { useAuth } from "../../../context/useAuth";
 import { useEmployees } from "../../../hooks/useEmployees";
 import { useForm } from "@mantine/form";
+import { useState } from "react";
 
 interface InviteEmployeeModalProps {
   opened: boolean;
@@ -14,6 +15,7 @@ interface InviteEmployeeModalProps {
 const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
   const { companyData } = useAuth();
   const { refetch: refetchEmployees } = useEmployees();
+  const [loading, setLoading] = useState(false);
 
   const form = useForm({
     mode: "uncontrolled",
@@ -38,6 +40,8 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
       const { name, role, email } = values;
       if (!companyData || !companyData.id) return;
 
+      setLoading(true);
+
       const inviteCode = await createInvite({
         name,
         role,
@@ -59,13 +63,17 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
       refetchEmployees();
       close();
     } catch (err) {
+      // @TODO: add notification
       console.log("Something went wrong:", err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <>
       <Modal opened={opened} onClose={close} title="Add employee" size={"sm"}>
+        <LoadingOverlay visible={loading} />
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <p className="mb-4 text-sm text-gray-300">
             Invite a new employee to your company. The employee will receive an
