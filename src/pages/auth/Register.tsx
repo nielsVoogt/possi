@@ -4,7 +4,7 @@ import { isNotEmpty, useForm } from "@mantine/form";
 
 import AuthContainer from "./components/AuthContainer";
 import { ROLES } from "../../constants/roles";
-import RegistrationSuccessMessage from "./components/registrationSuccessMessage";
+import RegistrationSuccessMessage from "./components/RegistrationSuccessMessage";
 import { addEmployee } from "../../api/employees";
 import { auth } from "../../firebase";
 import { createCompany } from "../../api/company";

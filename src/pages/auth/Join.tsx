@@ -1,7 +1,7 @@
 import { Button, Checkbox, LoadingOverlay, TextInput } from "@mantine/core";
 
 import AuthContainer from "./components/AuthContainer";
-import RegistrationSuccessMessage from "./components/registrationSuccessMessage";
+import RegistrationSuccessMessage from "./components/RegistrationSuccessMessage";
 import { fillTemplate } from "../../emails/utils/fillTemplate";
 import { signUpWithInvite } from "../../api/invite";
 import { useForm } from "@mantine/form";
