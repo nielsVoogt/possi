@@ -1,14 +1,15 @@
-import { DataTable, type DataTableColumn } from "mantine-datatable";
-import { fetchOrders } from "../../api/orders";
-import { useAuth } from "../../context/useAuth";
-import { useQuery } from "@tanstack/react-query";
-import type { Order } from "../../types/order";
-import { formatFirestoreDate } from "../../utils/formatFirestoreDate";
 import { useEffect, useState } from "react";
-import { useDisclosure } from "@mantine/hooks";
+
+import type { Order } from "../../types/order";
 import OrderDetailDrawer from "./components/OrderDetailsDrawer";
+import OrderTable from "./views/OrderTable";
 import PageHeader from "../../components/pageHeader/PageHeader";
 import SearchField from "../../components/searchField/SearchField";
+import { fetchOrders } from "../../api/orders";
+import { matchSorter } from "match-sorter";
+import { useAuth } from "../../context/useAuth";
+import { useDisclosure } from "@mantine/hooks";
+import { useQuery } from "@tanstack/react-query";
 
 const Orders = () => {
   const { companyData } = useAuth();
@@ -35,9 +36,10 @@ const Orders = () => {
     enabled: !!companyId,
   });
 
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
+  const filteredOrders =
+    orders && searchTerm
+      ? matchSorter(orders, searchTerm, { keys: ["table.name", "status"] })
+      : orders || [];
 
   return (
     <>
@@ -50,41 +52,24 @@ const Orders = () => {
           searchTerm={searchTerm}
         />
 
-        <DataTable
-          withTableBorder
-          borderRadius="sm"
-          striped
-          highlightOnHover
-          records={orders || []}
-          columns={columns}
-          onRowClick={({ record }) => setSelectedOrder(record as Order)}
+        {isLoading ? (
+          <div>Loading orders...</div>
+        ) : (
+          <OrderTable
+            filteredOrders={filteredOrders}
+            setSelectedOrder={setSelectedOrder}
+            searchTerm={searchTerm}
+          />
+        )}
+
+        <OrderDetailDrawer
+          opened={opened}
+          close={handleClose}
+          order={selectedOrder}
         />
       </div>
-      <OrderDetailDrawer
-        opened={opened}
-        close={handleClose}
-        order={selectedOrder}
-      />
     </>
   );
 };
 
 export default Orders;
-
-const columns: DataTableColumn<Order>[] = [
-  { accessor: "id", hidden: true },
-  { accessor: "table", render: (order: Order) => <>{order.table.name}</> },
-  {
-    accessor: "totalAmount",
-    title: "Total Amount",
-    render: (order: Order) => `$${order.totalAmount.toFixed(2)}`,
-  },
-  { accessor: "status", title: "Status" },
-  {
-    accessor: "createdAt",
-    title: "Created At",
-    render: (order: Order) => (
-      <>{order.createdAt && formatFirestoreDate(order.createdAt)}</>
-    ),
-  },
-];

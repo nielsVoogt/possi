@@ -1,4 +1,5 @@
-import { Search } from "lucide-react";
+import { Search, XIcon } from "lucide-react";
+
 import { TextInput } from "@mantine/core";
 
 interface SearchFieldProps {
@@ -22,6 +23,13 @@ const SearchField = ({
       disabled={disabled || false}
       className="flex-1 max-w-xs min-w-0"
       value={searchTerm}
+      rightSection={
+        <>
+          {searchTerm.length !== 0 && (
+            <XIcon size={15} onClick={() => setSearchTerm("")} />
+          )}
+        </>
+      }
     />
   );
 };

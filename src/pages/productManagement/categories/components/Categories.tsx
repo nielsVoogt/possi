@@ -1,5 +1,6 @@
 import type { Category } from "../../../../types/category";
 import CategoryTile from "./CategoryTile";
+import EmptyMessage from "../../../../components/emptyMessage/EmptyMessage";
 import { LoadingOverlay } from "@mantine/core";
 import { useCategories } from "../../../../hooks/useCategories";
 
@@ -9,7 +10,12 @@ const Categories = () => {
     <div className="p-6">
       {isLoading && <LoadingOverlay />}
 
-      {categories?.length === 0 && <div>No categories found.</div>}
+      {categories?.length === 0 && (
+        <EmptyMessage
+          heading="No categories"
+          subtitle="Add categories to get started"
+        />
+      )}
 
       <ul className="space-y-4">
         {categories?.map((category: Category) => (

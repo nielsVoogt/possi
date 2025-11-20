@@ -22,20 +22,20 @@ const ManageEmployees = () => {
         </Button>
       </PageHeader>
 
-      <div className="p-6">
-        {/* {JSON.stringify(import.meta.env.DEV)} */}
-        <div className="flex items-center justify-between mb-6">
-          <SearchField
-            searchTerm={searchTerm}
-            setSearchTerm={setSearchTerm}
-            placeholder="Search employees..."
-          />
-          <ViewControl
-            localStorageKey={LOCALSTORAGE_KEYS.EMPLOYEES}
-            setPreferredView={setPreferredView}
-          />
-        </div>
+      {/* {JSON.stringify(import.meta.env.DEV)} */}
+      <div className="flex items-center justify-between p-6 border-b border-b-white/20">
+        <SearchField
+          searchTerm={searchTerm}
+          setSearchTerm={setSearchTerm}
+          placeholder="Search employees..."
+        />
+        <ViewControl
+          localStorageKey={LOCALSTORAGE_KEYS.EMPLOYEES}
+          setPreferredView={setPreferredView}
+        />
+      </div>
 
+      <div className="p-6">
         <Employees
           searchTerm={searchTerm}
           localStorageKey={LOCALSTORAGE_KEYS.EMPLOYEES}

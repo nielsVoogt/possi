@@ -1,4 +1,5 @@
 import { AnimatePresence } from "motion/react";
+import EmptyMessage from "../../../components/emptyMessage/EmptyMessage";
 import type { Product } from "../../../types/product";
 import ScrollableContainer from "../components/ScrollableContainer";
 import ServiceProductTile from "./ServiceProductTile";
@@ -8,7 +9,13 @@ const ServiceProducts = ({ loading }: { loading: boolean }) => {
   const { filteredProducts } = useServiceStore();
 
   if (filteredProducts.length === 0) {
-    return <div>Select a category to show products</div>;
+    return (
+      <EmptyMessage
+        heading="No category selected"
+        subtitle="Select a category to show products"
+        className="m-4"
+      />
+    );
   }
 
   return (

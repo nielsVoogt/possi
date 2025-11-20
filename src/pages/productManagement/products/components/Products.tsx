@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 
+import EmptyMessage from "../../../../components/emptyMessage/EmptyMessage";
 import { LoadingOverlay } from "@mantine/core";
 import type { Product } from "../../../../types/product";
 import ProductTile from "./ProductTile";
@@ -24,6 +25,15 @@ const Products = ({ searchTerm }: ProductsProps) => {
 
   if (isLoading) return <LoadingOverlay />;
 
+  if (products?.length === 0) {
+    return (
+      <EmptyMessage
+        heading="No products found"
+        subtitle="Add products to get started"
+      />
+    );
+  }
+
   return (
     <AnimatePresence mode="wait">
       {filteredProducts?.length ? (
@@ -41,7 +51,11 @@ const Products = ({ searchTerm }: ProductsProps) => {
             ))}
         </motion.ul>
       ) : (
-        <div>No products found</div>
+        <EmptyMessage
+          isEmptySearchResult
+          heading="No products found for this search term"
+          subtitle="Try adjusting your search..."
+        />
       )}
     </AnimatePresence>
   );

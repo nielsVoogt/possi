@@ -4,8 +4,6 @@ import clsx from "clsx";
 import useDeleteCategory from "../../hooks/useDeleteCategory";
 import { useProductManagementStore } from "../../store/productManagementStore";
 
-// import { useProductManagement } from "../../context/useProductManagement";
-
 const CategoryTile = ({ category }: { category: Category }) => {
   const { handleDeleteCategory } = useDeleteCategory();
   const { activeCategoryId, setActiveCategoryId, setCategoryToBeEdited } =

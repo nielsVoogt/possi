@@ -28,7 +28,7 @@ const ContextActionButton = ({
       className={clsx(
         "flex items-center gap-2 text-sm transition-colors text-current/60",
         variant === "DELETE" && !hoverClass && "hover:text-red-400",
-        variant === "EDIT" && !hoverClass && "hover:text-current/100",
+        variant === "EDIT" && !hoverClass && "hover:text-current",
         hoverClass
       )}
     >

@@ -1,5 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 
+import EmptyMessage from "../../../components/emptyMessage/EmptyMessage";
 import { LoadingOverlay } from "@mantine/core";
 import type { Table } from "../../../types/table";
 import TablesGrid from "../views/TablesGrid";
@@ -31,6 +32,15 @@ const Tables = ({
       : tables || [];
 
   if (isLoading) return <LoadingOverlay />;
+
+  if (tables && tables.length === 0) {
+    return (
+      <EmptyMessage
+        heading="No tables found"
+        subtitle="Click 'Add table' to create your first table"
+      />
+    );
+  }
 
   if (preferredView === VIEW_PREFERENCES.GRID) {
     return (

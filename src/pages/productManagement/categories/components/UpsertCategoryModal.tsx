@@ -7,13 +7,13 @@ import {
   TextInput,
 } from "@mantine/core";
 import { addCategory, updateCategory } from "../../../../api/category";
+import { isNotEmpty, useForm } from "@mantine/form";
 
 import type { Category } from "../../../../types/category";
 import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../../context/useAuth";
 import { useCategories } from "../../../../hooks/useCategories";
 import { useEffect } from "react";
-import { useForm } from "@mantine/form";
 import { useProductManagementStore } from "../../store/productManagementStore";
 
 interface UpsertCategoryModalProps {
@@ -39,6 +39,8 @@ const UpsertCategoryModal = ({
 
     validate: {
       name: (value) => (value ? null : "Name is required"),
+      vatRate: isNotEmpty("VAT rate is required"),
+      color: isNotEmpty("Color is required"),
     },
   });
 
@@ -113,12 +115,15 @@ const UpsertCategoryModal = ({
               label="VAT"
               description="Select the VAT rate for this category, all products in this category will inherit this rate"
               {...form.getInputProps("vatRate")}
+              allowDeselect={false}
               data={vatRates}
             />
 
             <InputWrapper
               label="Color"
               description="Choose a color for the category"
+              classNames={{ error: "mt-1" }}
+              error={form.errors.color}
             >
               <ColorPicker
                 classNames={{
@@ -144,7 +149,7 @@ const UpsertCategoryModal = ({
             >
               Cancel
             </Button>
-            <Button type="submit" variant="primary">
+            <Button type="submit" variant="primary" disabled={!form.isValid()}>
               {category ? "Update category" : "Create category"}
             </Button>
           </div>

@@ -37,19 +37,19 @@ const ManageTables = () => {
         </Button>
       </PageHeader>
 
-      <div className="p-6">
-        <div className="flex items-center justify-between mb-6">
-          <SearchField
-            searchTerm={searchTerm}
-            setSearchTerm={setSearchTerm}
-            placeholder="Search tables..."
-          />
-          <ViewControl
-            localStorageKey={LOCALSTORAGE_KEYS.TABLES}
-            setPreferredView={setPreferredView}
-          />
-        </div>
+      <div className="flex items-center justify-between p-6 border-b border-b-white/20">
+        <SearchField
+          searchTerm={searchTerm}
+          setSearchTerm={setSearchTerm}
+          placeholder="Search tables..."
+        />
+        <ViewControl
+          localStorageKey={LOCALSTORAGE_KEYS.TABLES}
+          setPreferredView={setPreferredView}
+        />
+      </div>
 
+      <div className="p-6">
         <Tables
           searchTerm={searchTerm}
           localStorageKey={LOCALSTORAGE_KEYS.TABLES}
