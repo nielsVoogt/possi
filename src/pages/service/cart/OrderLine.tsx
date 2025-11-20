@@ -11,7 +11,7 @@ interface OrderLineProps {
 
 const OrderLine = ({ orderLine, onEditOrderLine }: OrderLineProps) => {
   return (
-    <li className="grid grid-cols-[24px_1fr_80px] w-full gap-3 p-3 transition-colors border rounded-sm bg-white/5 border-white/10">
+    <>
       <div className="flex items-center justify-center w-6 h-6 leading-6 text-black bg-white rounded-sm">
         {orderLine.quantity}
       </div>
@@ -21,7 +21,7 @@ const OrderLine = ({ orderLine, onEditOrderLine }: OrderLineProps) => {
         <SquarePen size={14} onClick={() => onEditOrderLine(orderLine)} />
       </div>
       <div className="text-right">{formatPrice(orderLine.product.price)}</div>
-    </li>
+    </>
   );
 };
 

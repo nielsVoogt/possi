@@ -18,24 +18,44 @@ const OrderTable = ({
   const columns: DataTableColumn<Order>[] = [
     {
       accessor: "table",
-      width: "20%",
+      title: "Table name",
+      width: "14%",
       render: (order: Order) => <>{order.table.name}</>,
+    },
+
+    {
+      accessor: "orderLines",
+      title: "Products",
+      width: "14%",
+      render: (order: Order) => <>{order.orderLines.length}</>,
+    },
+    {
+      accessor: "subtotalAmount",
+      title: "Subtotal",
+      width: "14%",
+      render: (order: Order) => `${formatPrice(order.subtotalAmount)}`,
+    },
+    {
+      accessor: "vatAmount",
+      title: "VAT",
+      width: "14%",
+      render: (order: Order) => `${formatPrice(order.vatAmount)}`,
     },
     {
       accessor: "totalAmount",
-      title: "Total Amount",
-      width: "20%",
+      title: "Total",
+      width: "14%",
       render: (order: Order) => `${formatPrice(order.totalAmount)}`,
     },
-    { accessor: "status", title: "Status", width: "20%" },
     {
       accessor: "createdAt",
       title: "Created At",
-      width: "20%",
+      width: "14%",
       render: (order: Order) => (
         <>{order.createdAt && formatFirestoreDate(order.createdAt)}</>
       ),
     },
+    { accessor: "status", title: "Status", width: "14%", textAlign: "right" },
   ];
 
   return (

@@ -7,7 +7,7 @@ import { groupBy } from "lodash-es";
 import { v4 as uuidv4 } from "uuid";
 
 interface CartState {
-  order: Order;
+  order: Omit<Order, "createdAt" | "updatedAt">;
   setOrder: (order: Order) => void;
   addProductToCart: (product: Product, quantity: number) => void;
   removeProductFromCart: (orderLineId: string) => void;

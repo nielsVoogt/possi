@@ -2,7 +2,11 @@ import { Button } from "@mantine/core";
 import type { Order } from "../../../types/order";
 import { formatPrice } from "../../../utils/formatPrice";
 
-const OrderSummary = ({ order }: { order?: Order }) => {
+const OrderSummary = ({
+  order,
+}: {
+  order?: Omit<Order, "createdAt" | "updatedAt">;
+}) => {
   return (
     <section className="p-5 border-t bg-white/5 border-white/10">
       <dl>
@@ -18,7 +22,7 @@ const OrderSummary = ({ order }: { order?: Order }) => {
             {formatPrice(order ? order.vatAmount : 0)}
           </dd>
         </div>
-        <hr className="my-4 border-dashed border-1 border-white/20" />
+        <hr className="my-4 border border-dashed border-white/20" />
 
         <div className="flex items-center text-lg font-medium">
           <dt>Total</dt>
@@ -35,7 +39,7 @@ const OrderSummary = ({ order }: { order?: Order }) => {
           size="md"
           disabled
         >
-          <span className="!text-sm">Save changes</span>
+          <span className="text-sm!">Save changes</span>
         </Button>
 
         <Button
@@ -44,7 +48,7 @@ const OrderSummary = ({ order }: { order?: Order }) => {
           className="w-full"
           disabled={!order}
         >
-          <span className="!text-sm">Proceed to payment</span>
+          <span className="text-sm!">Proceed to payment</span>
         </Button>
       </div>
     </section>

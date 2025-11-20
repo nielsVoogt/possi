@@ -1,3 +1,5 @@
+import { AnimatePresence, motion } from "motion/react";
+
 import EditOrderLine from "./EditOrderLine";
 import EmptyMessage from "../../../components/emptyMessage/EmptyMessage";
 import { OrderLine } from "./OrderLine";
@@ -40,13 +42,23 @@ const ServiceCart = () => {
             />
           ) : (
             <ul className="space-y-3">
-              {order.orderLines?.map((orderLine: OrderLineType, idx) => (
-                <OrderLine
-                  key={idx}
-                  orderLine={orderLine}
-                  onEditOrderLine={setOrderLineToBeEdited}
-                />
-              ))}
+              <AnimatePresence initial={false}>
+                {order.orderLines?.map((orderLine: OrderLineType) => (
+                  <motion.li
+                    className="grid grid-cols-[24px_1fr_80px] w-full gap-3 p-3 transition-colors border rounded-sm bg-white/5 border-white/10"
+                    transition={{ duration: 0.15, ease: "easeOut" }}
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    key={orderLine.id}
+                  >
+                    <OrderLine
+                      orderLine={orderLine}
+                      onEditOrderLine={setOrderLineToBeEdited}
+                    />
+                  </motion.li>
+                ))}
+              </AnimatePresence>
             </ul>
           )}
         </ScrollableContainer>
