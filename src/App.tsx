@@ -17,34 +17,29 @@ import Service from "./pages/service/Service";
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<AuthLayout />}>
-        <Route index element={<Login />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/join/:inviteCode" element={<Join />} />
-        <Route path="/register" element={<Register />} />
-      </Route>
-
-      <Route
-        path="/service"
-        element={
-          <AuthProvider>
-            <Service />
-          </AuthProvider>
-        }
-      />
-
-      <Route element={<AppLayout />}>
-        <Route element={<ProtectedRoute roles={[ROLES.ADMIN]} />}>
-          <Route path="/orders" element={<Orders />} />
-          <Route path="/tables" element={<ManageTables />} />
-          <Route path="/products" element={<ManageProducts />} />
-          <Route path="/employees" element={<ManageEmployees />} />
+    <AuthProvider>
+      <Routes>
+        <Route path="/" element={<AuthLayout />}>
+          <Route index element={<Login />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/join/:inviteCode" element={<Join />} />
+          <Route path="/register" element={<Register />} />
         </Route>
-      </Route>
 
-      <Route path="*" element={<ErrorPage />} />
-    </Routes>
+        <Route path="/service" element={<Service />} />
+
+        <Route element={<AppLayout />}>
+          <Route element={<ProtectedRoute roles={[ROLES.ADMIN]} />}>
+            <Route path="/orders" element={<Orders />} />
+            <Route path="/tables" element={<ManageTables />} />
+            <Route path="/products" element={<ManageProducts />} />
+            <Route path="/employees" element={<ManageEmployees />} />
+          </Route>
+        </Route>
+
+        <Route path="*" element={<ErrorPage />} />
+      </Routes>
+    </AuthProvider>
   );
 }
 

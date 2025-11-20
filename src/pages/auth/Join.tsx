@@ -111,10 +111,10 @@ const Join = () => {
           />
 
           <Checkbox
-            mt="md"
+            {...form.getInputProps("termsOfService", { type: "checkbox" })}
             label="I agree to the Terms of Service"
             color="green"
-            {...form.getInputProps("termsOfService", { type: "checkbox" })}
+            mt="md"
           />
         </div>
 

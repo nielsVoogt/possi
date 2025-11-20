@@ -1,21 +1,33 @@
-import { Button, Checkbox, LoadingOverlay, TextInput } from "@mantine/core";
+import {
+  Button,
+  Checkbox,
+  LoadingOverlay,
+  TextInput,
+  UnstyledButton,
+} from "@mantine/core";
 import { createUserWithEmailAndPassword, signOut } from "firebase/auth";
 import { isNotEmpty, useForm } from "@mantine/form";
 
 import AuthContainer from "./components/AuthContainer";
 import { ROLES } from "../../constants/roles";
 import RegistrationSuccessMessage from "./components/RegistrationSuccessMessage";
+import TermsAndConditionsModal from "./components/TermsAndConditionsModal";
 import { addEmployee } from "../../api/employees";
 import { auth } from "../../firebase";
 import { createCompany } from "../../api/company";
 import { createUser } from "../../api/user";
 import { fillTemplate } from "../../emails/utils/fillTemplate";
+import { useDisclosure } from "@mantine/hooks";
 import { useState } from "react";
 import welcomeAdminEmailTemplate from "../../emails/html/welcome-admin.html?raw";
 
 const Register = () => {
   const [loading, setLoading] = useState(false);
   const [companyCreated, setCompanyCreated] = useState(false);
+  const [
+    termsAndConditionsModalOpened,
+    { open: openTermsAndConditionsModal, close: closeTermsAndConditionsModal },
+  ] = useDisclosure(false);
 
   const form = useForm({
     mode: "uncontrolled",
@@ -124,9 +136,19 @@ const Register = () => {
 
           <Checkbox
             {...form.getInputProps("termsOfService", { type: "checkbox" })}
-            label="I agree to the Terms of Service"
+            label={
+              <div className="text-sm">
+                I agree to the{" "}
+                <UnstyledButton
+                  type="button"
+                  onClick={openTermsAndConditionsModal}
+                  className="text-sm underline"
+                >
+                  Terms of Service
+                </UnstyledButton>
+              </div>
+            }
             color="green"
-            mt="md"
           />
         </div>
 
@@ -140,6 +162,11 @@ const Register = () => {
           Sign Up
         </Button>
       </form>
+
+      <TermsAndConditionsModal
+        opened={termsAndConditionsModalOpened}
+        close={closeTermsAndConditionsModal}
+      />
     </AuthContainer>
   );
 };

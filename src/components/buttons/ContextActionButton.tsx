@@ -1,4 +1,4 @@
-import { SquarePen, Trash2 } from "lucide-react";
+import { Mail, SquarePen, Trash2 } from "lucide-react";
 
 import { UnstyledButton } from "@mantine/core";
 import clsx from "clsx";
@@ -6,7 +6,7 @@ import clsx from "clsx";
 interface ContextActionButtonProps {
   onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   hoverClass?: string;
-  variant: "EDIT" | "DELETE";
+  variant: "EDIT" | "DELETE" | "MAIL";
   label: string;
 }
 
@@ -19,6 +19,7 @@ const ContextActionButton = ({
   const icons = {
     EDIT: <SquarePen {...iconProps} />,
     DELETE: <Trash2 {...iconProps} />,
+    MAIL: <Mail {...iconProps} />,
   };
 
   return (

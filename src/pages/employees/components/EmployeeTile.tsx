@@ -1,6 +1,7 @@
 import { Badge } from "@mantine/core";
 import ContextActionButton from "../../../components/buttons/ContextActionButton";
 import type { Employee } from "../../../types/employee";
+import ResendInviteEmailButton from "./ResendInviteEmailButton";
 
 interface EmployeeTileProps {
   employee: Employee;
@@ -30,12 +31,16 @@ const EmployeeTile = ({ employee, onEditClick }: EmployeeTileProps) => {
       </div>
 
       <div className="flex items-center justify-between">
-        <div>
+        <div className="flex gap-4">
           <ContextActionButton
             variant="EDIT"
             onClick={onEditClick}
             label="Edit"
           />
+
+          {employee.inviteCode && (
+            <ResendInviteEmailButton employee={employee} />
+          )}
         </div>
         <div>{employee.role}</div>
       </div>

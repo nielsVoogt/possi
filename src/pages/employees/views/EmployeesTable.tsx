@@ -1,5 +1,7 @@
 import { DataTable, type DataTableColumn } from "mantine-datatable";
 import type { Employee } from "../../../types/employee";
+import ContextActionButton from "../../../components/buttons/ContextActionButton";
+import ResendInviteEmailButton from "../components/ResendInviteEmailButton";
 
 interface EmployeesTableProps {
   filteredEmployees: Employee[];
@@ -21,6 +23,23 @@ const EmployeesTable = ({
       title: "Status",
       render: (employee) => (
         <span>{employee.inviteCode ? "Invited" : "Active"}</span>
+      ),
+    },
+    {
+      accessor: "",
+      textAlign: "right",
+      render: (employee: Employee) => (
+        <div className="flex items-center justify-end gap-4 whitespace-nowrap">
+          {employee.inviteCode && (
+            <ResendInviteEmailButton employee={employee} />
+          )}
+
+          <ContextActionButton
+            variant="EDIT"
+            onClick={() => onEditClick(employee)}
+            label="Edit"
+          />
+        </div>
       ),
     },
   ];
