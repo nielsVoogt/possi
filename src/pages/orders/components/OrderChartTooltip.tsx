@@ -1,10 +1,9 @@
 import { Paper, Text } from "@mantine/core";
 
-import type { ReactNode } from "react";
 import { formatPrice } from "../../../utils/formatPrice";
 
 interface OrderChartTooltipProps {
-  label: ReactNode;
+  label: React.ReactNode;
   payload: readonly { month: string; value: number }[];
 }
 

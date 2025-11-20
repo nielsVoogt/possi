@@ -15,7 +15,7 @@ export interface Order {
   totalAmount: number;
   vatAmount: number;
   paymentMethod?: PaymentMethod;
-  createdAt: Timestamp;
+  createdAt?: Timestamp;
   updatedAt?: Timestamp;
   note?: string;
 }

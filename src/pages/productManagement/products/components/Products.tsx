@@ -25,18 +25,37 @@ const Products = ({ searchTerm }: ProductsProps) => {
 
   if (isLoading) return <LoadingOverlay />;
 
-  if (products?.length === 0) {
+  if (activeCategory === null) {
     return (
       <EmptyMessage
-        heading="No products found"
-        subtitle="Add products to get started"
+        heading={"No category selected"}
+        subtitle={
+          "Please select a category from the sidebar to view its products"
+        }
+      />
+    );
+  }
+
+  if (filteredProducts?.length === 0) {
+    return (
+      <EmptyMessage
+        heading={
+          searchTerm
+            ? "No products found for this search term"
+            : "No products yet"
+        }
+        subtitle={
+          searchTerm
+            ? "Try adjusting your search..."
+            : "Add products to get started"
+        }
       />
     );
   }
 
   return (
     <AnimatePresence mode="wait">
-      {filteredProducts?.length ? (
+      {filteredProducts?.length && (
         <motion.ul
           key={activeCategory?.id || "no-category"}
           initial={{ x: -20, opacity: 0 }}
@@ -50,12 +69,6 @@ const Products = ({ searchTerm }: ProductsProps) => {
               <ProductTile key={product.id} product={product} />
             ))}
         </motion.ul>
-      ) : (
-        <EmptyMessage
-          isEmptySearchResult
-          heading="No products found for this search term"
-          subtitle="Try adjusting your search..."
-        />
       )}
     </AnimatePresence>
   );

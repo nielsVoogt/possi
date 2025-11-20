@@ -1,10 +1,9 @@
 import { LoadingOverlay, ScrollArea } from "@mantine/core";
 
-import type { ReactNode } from "react";
 import clsx from "clsx";
 
 interface ScrollableContainerProps {
-  children: ReactNode;
+  children: React.ReactNode;
   loading: boolean;
   className?: string;
 }

@@ -33,7 +33,7 @@ const Login = () => {
       // @TODO: how to catch user roles and redirect accordingly?
       // maybe use the authprovider context?
 
-      navigate("/dashboard");
+      navigate("/orders");
     } catch {
       // @TODO: improve error handling
       setError("Username or password is incorrect");
