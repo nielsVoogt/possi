@@ -55,8 +55,6 @@ const UpsertProductModal = ({
     },
   });
 
-  console.log(product?.isOrderable, form.values.isOrderable);
-
   const handleSubmit = async (values: typeof form.values) => {
     try {
       if (

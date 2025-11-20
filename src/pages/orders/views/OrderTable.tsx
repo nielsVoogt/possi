@@ -2,6 +2,7 @@ import { DataTable, type DataTableColumn } from "mantine-datatable";
 import EmptyMessage from "../../../components/emptyMessage/EmptyMessage";
 import type { Order } from "../../../types/order";
 import { formatFirestoreDate } from "../../../utils/formatFirestoreDate";
+import { formatPrice } from "../../../utils/formatPrice";
 
 interface OrderTableProps {
   setSelectedOrder: React.Dispatch<React.SetStateAction<Order | null>>;
@@ -15,17 +16,22 @@ const OrderTable = ({
   searchTerm,
 }: OrderTableProps) => {
   const columns: DataTableColumn<Order>[] = [
-    { accessor: "id", hidden: true },
-    { accessor: "table", render: (order: Order) => <>{order.table.name}</> },
+    {
+      accessor: "table",
+      width: "20%",
+      render: (order: Order) => <>{order.table.name}</>,
+    },
     {
       accessor: "totalAmount",
       title: "Total Amount",
-      render: (order: Order) => `$${order.totalAmount.toFixed(2)}`,
+      width: "20%",
+      render: (order: Order) => `${formatPrice(order.totalAmount)}`,
     },
-    { accessor: "status", title: "Status" },
+    { accessor: "status", title: "Status", width: "20%" },
     {
       accessor: "createdAt",
       title: "Created At",
+      width: "20%",
       render: (order: Order) => (
         <>{order.createdAt && formatFirestoreDate(order.createdAt)}</>
       ),

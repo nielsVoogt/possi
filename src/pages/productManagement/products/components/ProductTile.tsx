@@ -22,7 +22,7 @@ const ProductTile = ({ product }: { product: Product }) => {
       )}
     >
       <div
-        className="absolute left-[7px] bottom-[7px] top-[7px] w-[6px] bg-black rounded-lg"
+        className="absolute left-[7px] bottom-[7px] top-[7px] w-1.5 bg-black rounded-lg"
         style={{ backgroundColor: activeCategory?.color || "#000000" }}
       ></div>
       <div className="flex items-center justify-between mb-4">
@@ -71,7 +71,7 @@ const ProductTile = ({ product }: { product: Product }) => {
               <div className="absolute right-0 text-[11px] text-right text-white/70 -top-4 text-nowrap">
                 Exc. VAT
               </div>
-              {formatPrice(product.price)}
+              {formatPrice(product.price / 100)}
             </>
           ) : (
             <Badge color="red" variant="filled" radius={"sm"}>
