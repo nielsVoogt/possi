@@ -1,5 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 
+import MEAL_COURSES from "../../../constants/mealCourses";
 import type { OrderLine as OrderLineType } from "../../../types/order";
 import { SquarePen } from "lucide-react";
 import { UnstyledButton } from "@mantine/core";
@@ -15,7 +16,7 @@ const OrderLine = ({ orderLine, onEditOrderLine }: OrderLineProps) => {
   const { setCategoryId, setMealCourse } = useServiceStore();
 
   const handleOnOrderLineClick = () => {
-    if (orderLine.mealCourse) {
+    if (orderLine.mealCourse && orderLine.mealCourse !== MEAL_COURSES.DRINKS) {
       setMealCourse(orderLine.mealCourse);
     }
     setCategoryId(orderLine.product.categoryId);

@@ -61,7 +61,7 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
       });
 
       refetchEmployees();
-      close();
+      handleClose();
     } catch (err) {
       // @TODO: add notification
       console.log("Something went wrong:", err);
@@ -73,7 +73,7 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
   return (
     <>
       <Modal opened={opened} onClose={close} title="Add employee" size={"sm"}>
-        <LoadingOverlay visible={loading} />
+        <LoadingOverlay visible={true} />
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <p className="mb-4 text-sm text-gray-300">
             Invite a new employee to your company. The employee will receive an

@@ -1,5 +1,6 @@
 import { Badge } from "@mantine/core";
 import ContextActionButton from "../../../components/buttons/ContextActionButton";
+import DeleteEmployeeButton from "./DeleteEmployeeButton";
 import type { Employee } from "../../../types/employee";
 import ResendInviteEmailButton from "./ResendInviteEmailButton";
 
@@ -37,6 +38,8 @@ const EmployeeTile = ({ employee, onEditClick }: EmployeeTileProps) => {
             onClick={onEditClick}
             label="Edit"
           />
+
+          <DeleteEmployeeButton employee={employee} />
 
           {employee.inviteCode && (
             <ResendInviteEmailButton employee={employee} />

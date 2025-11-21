@@ -5,10 +5,12 @@ import {
   query,
   serverTimestamp,
   setDoc,
+  updateDoc,
 } from "firebase/firestore";
 import { deleteDoc, doc } from "firebase/firestore";
 
 import type { Employee } from "../types/employee";
+import type { Role } from "../types/role";
 import { db } from "../firebase";
 
 async function fetchEmployees({
@@ -17,11 +19,12 @@ async function fetchEmployees({
   companyId: string;
 }): Promise<Employee[]> {
   try {
-    // @TODO: Sort by createdAt descending
     const employeesRef = collection(db, "companies", companyId, "employees");
     const q = query(employeesRef, orderBy("createdAt", "desc"));
     const employeesSnap = await getDocs(q);
-    const employees = employeesSnap.docs.map((doc) => doc.data() as Employee);
+    const employees = employeesSnap.docs.map((doc) => {
+      return { id: doc.id, ...doc.data() } as Employee;
+    });
     return employees;
   } catch (error) {
     console.error("Error fetching company employees:", error);
@@ -29,12 +32,12 @@ async function fetchEmployees({
   }
 }
 
-interface AddEmployeeParams {
+interface EmployeeParams {
   name: string;
   companyId: string;
   email: string;
   userId: string;
-  role: string;
+  role: Role;
   inviteCode?: string;
 }
 
@@ -45,7 +48,7 @@ async function addEmployee({
   role,
   email,
   inviteCode,
-}: AddEmployeeParams) {
+}: EmployeeParams) {
   try {
     const employeeRef = doc(
       collection(db, "companies", companyId, "employees")
@@ -70,11 +73,19 @@ async function addEmployee({
   }
 }
 
-async function removeEmployee(
-  companyId: string,
-  employeeId: string,
-  userId: string
-) {
+async function updateEmployee({
+  name,
+  email,
+  role,
+  companyId,
+  employeeId,
+}: {
+  name: string;
+  email: string;
+  role: Role;
+  companyId: string;
+  employeeId: string;
+}) {
   try {
     const employeeRef = doc(
       db,
@@ -83,18 +94,54 @@ async function removeEmployee(
       "employees",
       employeeId
     );
-    await deleteDoc(employeeRef);
+    await updateDoc(employeeRef, {
+      name,
+      email,
+      role,
+    });
 
-    const userRef = doc(db, "users", userId);
-    await deleteDoc(userRef);
-
-    console.log(
-      `User ${userId} removed from company ${companyId} and user collection`
-    );
+    console.log(`User  was updated in company`);
   } catch (error) {
-    console.error("Error fetching company employees:", error);
+    console.error("Error updating company employee:", error);
     throw error;
   }
 }
 
-export { addEmployee, removeEmployee, fetchEmployees };
+async function deleteEmployee({
+  companyId,
+  email,
+  employeeId,
+  inviteCode,
+}: {
+  companyId: string;
+  email: string;
+  employeeId: string;
+  inviteCode?: string;
+}): Promise<void> {
+  try {
+    const employeeRef = doc(
+      db,
+      "companies",
+      companyId,
+      "employees",
+      employeeId
+    );
+
+    await deleteDoc(employeeRef);
+
+    // Delete invite if invite was not yet accepted
+    if (inviteCode && inviteCode.length > 0) {
+      const inviteRef = doc(db, "invites", inviteCode);
+      await deleteDoc(inviteRef);
+    }
+
+    console.log(
+      `User with ${email} removed from company ${companyId} and user collection`
+    );
+  } catch (error) {
+    console.error("Error deleting employee:", error);
+    throw error;
+  }
+}
+
+export { addEmployee, deleteEmployee, fetchEmployees, updateEmployee };

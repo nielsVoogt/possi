@@ -47,32 +47,40 @@ const ServiceCart = () => {
             />
           ) : (
             <ul className="space-y-3">
-              {Object.entries(orderlinesGroupedByMealCourseType).map(
-                ([mealCourse, orderLines]) => (
-                  <div key={mealCourse}>
-                    <h3>{mealCourse}</h3>
-                    <AnimatePresence initial={false}>
+              <AnimatePresence initial={false}>
+                {Object.entries(orderlinesGroupedByMealCourseType).map(
+                  ([mealCourse, orderLines]) => (
+                    <motion.div
+                      transition={{ duration: 0.15, ease: "easeOut" }}
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      key={mealCourse}
+                    >
+                      <h3 className="p-1 pb-2 font-semibold">{mealCourse}</h3>
                       <ul className="space-y-3">
-                        {orderLines.map((orderLine) => (
-                          <motion.li
-                            className="grid grid-cols-[24px_1fr_80px] w-full gap-3 p-3 transition-colors border rounded-sm bg-white/5 border-white/10"
-                            transition={{ duration: 0.15, ease: "easeOut" }}
-                            initial={{ opacity: 0, y: -8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: 8 }}
-                            key={orderLine.id}
-                          >
-                            <OrderLine
-                              orderLine={orderLine}
-                              onEditOrderLine={setOrderLineToBeEdited}
-                            />
-                          </motion.li>
-                        ))}
+                        <AnimatePresence initial={false}>
+                          {orderLines.map((orderLine) => (
+                            <motion.li
+                              className="grid grid-cols-[24px_1fr_80px] w-full gap-3 p-3 transition-colors border rounded-sm bg-white/5 border-white/10"
+                              transition={{ duration: 0.15, ease: "easeOut" }}
+                              initial={{ opacity: 0, y: -8 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: 8 }}
+                              key={orderLine.id}
+                            >
+                              <OrderLine
+                                orderLine={orderLine}
+                                onEditOrderLine={setOrderLineToBeEdited}
+                              />
+                            </motion.li>
+                          ))}
+                        </AnimatePresence>
                       </ul>
-                    </AnimatePresence>
-                  </div>
-                )
-              )}
+                    </motion.div>
+                  )
+                )}
+              </AnimatePresence>
             </ul>
           )}
         </ScrollableContainer>

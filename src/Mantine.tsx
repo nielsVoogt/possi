@@ -38,7 +38,7 @@ const theme = createTheme({
         radius: "md",
         overlayProps: { backgroundOpacity: 0.8 },
         classNames: {
-          header: "p-6 ",
+          header: "p-6 z-1",
           title: "font-medium text-xl",
           body: "p-6 pt-0",
         },

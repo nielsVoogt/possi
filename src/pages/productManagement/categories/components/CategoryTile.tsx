@@ -1,6 +1,7 @@
 import { Beer } from "lucide-react";
 import type { Category } from "../../../../types/category";
 import ContextActionButton from "../../../../components/buttons/ContextActionButton";
+import { Tooltip } from "@mantine/core";
 import clsx from "clsx";
 import useDeleteCategory from "../../hooks/useDeleteCategory";
 import { useProductManagementStore } from "../../store/productManagementStore";
@@ -41,20 +42,20 @@ const CategoryTile = ({ category }: { category: Category }) => {
       ></div>
 
       <div>
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex justify-between mb-4">
           <div>
-            <h3 className="flex items-center font-medium">
-              {category.name}
-              {category.isDrinksCategory && (
-                <span className="flex items-center">
-                  &nbsp;-&nbsp;
-                  <Beer size={15} className="relative -top-px" />
-                </span>
-              )}
-            </h3>
+            <h3 className="flex items-center font-medium">{category.name}</h3>
             <p className="text-sm">{category.productCount} items</p>
           </div>
-          <div className="shrink-0"></div>
+          <div className="shrink-0">
+            {category.isDrinksCategory && (
+              <span className="flex items-center self-start">
+                <Tooltip label="Default drinks category">
+                  <Beer size={15} className="relative " />
+                </Tooltip>
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="flex items-center justify-between">

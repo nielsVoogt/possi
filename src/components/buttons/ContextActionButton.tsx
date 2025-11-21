@@ -8,6 +8,7 @@ interface ContextActionButtonProps {
   hoverClass?: string;
   variant: "EDIT" | "DELETE" | "MAIL";
   label: string;
+  disabled?: boolean;
 }
 
 const ContextActionButton = ({
@@ -15,6 +16,7 @@ const ContextActionButton = ({
   variant,
   label,
   hoverClass,
+  disabled,
 }: ContextActionButtonProps) => {
   const icons = {
     EDIT: <SquarePen {...iconProps} />,
@@ -25,8 +27,10 @@ const ContextActionButton = ({
   return (
     <UnstyledButton
       onClick={onClick}
+      disabled={disabled}
       className={clsx(
         "flex items-center gap-2 text-sm transition-colors text-current/60",
+        disabled && "opacity-50 cursor-not-allowed pointer-events-none",
         variant === "DELETE" && !hoverClass && "hover:text-red-400",
         (variant === "EDIT" || variant === "MAIL") &&
           !hoverClass &&
