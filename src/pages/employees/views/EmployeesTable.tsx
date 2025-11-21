@@ -2,6 +2,7 @@ import { DataTable, type DataTableColumn } from "mantine-datatable";
 import type { Employee } from "../../../types/employee";
 import ContextActionButton from "../../../components/buttons/ContextActionButton";
 import ResendInviteEmailButton from "../components/ResendInviteEmailButton";
+import DeleteEmployeeButton from "../components/DeleteEmployeeButton";
 
 interface EmployeesTableProps {
   filteredEmployees: Employee[];
@@ -14,12 +15,12 @@ const EmployeesTable = ({
   onEditClick,
 }: EmployeesTableProps) => {
   const columns: DataTableColumn<Employee>[] = [
-    { accessor: "name", title: "Name", width: "25%" },
-    { accessor: "email", title: "Email", width: "25%" },
-    { accessor: "role", title: "Role", width: "25%" },
+    { accessor: "name", title: "Name", width: "20%" },
+    { accessor: "email", title: "Email", width: "20%" },
+    { accessor: "role", title: "Role", width: "20%" },
     {
       accessor: "inviteCode",
-      width: "25%",
+      width: "20%",
       title: "Status",
       render: (employee) => (
         <span>{employee.inviteCode ? "Invited" : "Active"}</span>
@@ -31,7 +32,9 @@ const EmployeesTable = ({
       render: (employee: Employee) => (
         <div className="flex items-center justify-end gap-4 whitespace-nowrap">
           {employee.inviteCode && (
-            <ResendInviteEmailButton employee={employee} />
+            <span className="pr-4 border-r border-r-white/20">
+              <ResendInviteEmailButton employee={employee} />
+            </span>
           )}
 
           <ContextActionButton
@@ -39,6 +42,8 @@ const EmployeesTable = ({
             onClick={() => onEditClick(employee)}
             label="Edit"
           />
+
+          <DeleteEmployeeButton employee={employee} />
         </div>
       ),
     },
@@ -53,7 +58,6 @@ const EmployeesTable = ({
         highlightOnHover
         records={filteredEmployees || []}
         columns={columns}
-        onRowClick={({ record }) => onEditClick(record as Employee)}
       />
     </>
   );
