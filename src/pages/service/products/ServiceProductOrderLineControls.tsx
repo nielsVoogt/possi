@@ -4,15 +4,9 @@ import type { OrderLine } from "../../../types/order";
 import type { Product } from "../../../types/product";
 import { UnstyledButton } from "@mantine/core";
 import { clsx } from "clsx";
-import { createInitialOrder } from "../../../api/orders";
-import { useAuth } from "../../../context/useAuth";
 import { useCartStore } from "../store/cartStore";
-import { useServiceStore } from "../store/serviceStore";
 
 const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
-  const { companyData } = useAuth();
-  const { selectedTable } = useServiceStore();
-
   const {
     order,
     incrementProductQuantity,
@@ -28,21 +22,6 @@ const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
     if (orderLine && orderLine.id) {
       incrementProductQuantity(orderLine.id);
     } else {
-      if (!selectedTable?.id || !companyData?.id || !selectedTable.name) return;
-
-      if (!selectedTable.orderId) {
-        console.log("No active order for table, creating one...");
-
-        // Creating the order
-        await createInitialOrder({
-          table: {
-            id: selectedTable.id,
-            name: selectedTable.name,
-          },
-          companyId: companyData.id,
-        });
-      }
-
       addProductToCart(product, 1);
     }
   };

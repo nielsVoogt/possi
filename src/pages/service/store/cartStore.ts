@@ -1,5 +1,6 @@
 import type { Order, OrderLine } from "../../../types/order";
 
+import type { MealCourse } from "../../../types/mealCourse";
 import type { Product } from "../../../types/product";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
@@ -9,7 +10,11 @@ import { v4 as uuidv4 } from "uuid";
 interface CartState {
   order: Omit<Order, "createdAt" | "updatedAt">;
   setOrder: (order: Order) => void;
-  addProductToCart: (product: Product, quantity: number) => void;
+  addProductToCart: (
+    product: Product,
+    quantity: number,
+    mealCourse?: MealCourse
+  ) => void;
   removeProductFromCart: (orderLineId: string) => void;
   incrementProductQuantity: (orderLineId: string) => void;
   decrementProductQuantity: (orderLineId: string) => void;
@@ -37,7 +42,7 @@ export const useCartStore = create<CartState>()(
 
       setOrder: (order) => set({ order }),
 
-      addProductToCart: (product, quantity) => {
+      addProductToCart: (product, quantity, mealCourse) => {
         const { order, calculateTotals } = get();
 
         if (order.orderLines.find((line) => line.product.id === product.id)) {
@@ -57,6 +62,7 @@ export const useCartStore = create<CartState>()(
             id: uuidv4(),
             product,
             quantity,
+            mealCourse,
             // addedBy: {
             //   userId: user?.id || "",
             //   name: user?.name || "Guest",

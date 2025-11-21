@@ -109,7 +109,8 @@ async function fetchOrdersByYear({
     const q = query(
       collection(db, "companies", companyId, "orders"),
       where("createdAt", ">=", start),
-      where("createdAt", "<", end)
+      where("createdAt", "<", end),
+      where("totalAmount", ">", 0)
     );
 
     const ordersSnap = await getDocs(q);

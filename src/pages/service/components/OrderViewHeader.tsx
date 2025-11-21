@@ -3,17 +3,18 @@ import { deleteOrder, updateOrder } from "../../../api/orders";
 
 import { ChevronLeft } from "lucide-react";
 import MEAL_COURSES from "../../../constants/mealCourses";
+import segmentedControlClasses from "../../../styles/modules/SegmentedControl.module.css";
 import { useAuth } from "../../../context/useAuth";
 import { useCartStore } from "../store/cartStore";
 import { useServiceStore } from "../store/serviceStore";
 import { useState } from "react";
 
 const OrderViewHeader = () => {
-  const { selectedTable, setSelectedTable } = useServiceStore();
+  const { selectedTable, setSelectedTable, mealCourse, setMealCourse } =
+    useServiceStore();
   const { companyData } = useAuth();
   const { order, clearCart } = useCartStore();
 
-  const [segment, setSegment] = useState<string>("Starter");
   const [loading, setLoading] = useState<boolean>(false);
 
   if (!selectedTable) {
@@ -65,10 +66,13 @@ const OrderViewHeader = () => {
         </div>
 
         <SegmentedControl
+          classNames={{
+            ...segmentedControlClasses,
+          }}
           data={[MEAL_COURSES.STARTER, MEAL_COURSES.MAIN, MEAL_COURSES.DESSERT]}
           withItemsBorders={false}
-          onChange={setSegment}
-          value={segment}
+          onChange={(value) => setMealCourse(value as typeof mealCourse)}
+          value={mealCourse}
         />
       </div>
     </>

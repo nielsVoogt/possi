@@ -1,3 +1,5 @@
+import MEAL_COURSES from "../../../constants/mealCourses";
+import type { MealCourse } from "../../../types/mealCourse";
 import type { Product } from "../../../types/product";
 import type { Table } from "../../../types/table";
 import { create } from "zustand";
@@ -13,6 +15,8 @@ interface OrderState {
   setSelectedTable: (table: Table | null) => void;
   tables: Table[];
   setTables: (tables: Table[]) => void;
+  mealCourse: MealCourse;
+  setMealCourse: (mealCourse: MealCourse) => void;
 }
 
 export const useServiceStore = create<OrderState>()(
@@ -30,6 +34,8 @@ export const useServiceStore = create<OrderState>()(
           ),
         });
       },
+      mealCourse: MEAL_COURSES.STARTER,
+      setMealCourse: (mealCourse: MealCourse) => set({ mealCourse }),
       selectedTable: null,
       setSelectedTable: (table: Table | null) => set({ selectedTable: table }),
       tables: [],
