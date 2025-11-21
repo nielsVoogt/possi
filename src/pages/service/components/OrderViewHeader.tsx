@@ -14,7 +14,6 @@ const OrderViewHeader = () => {
   const { order, clearCart } = useCartStore();
 
   const [segment, setSegment] = useState<string>("Starter");
-
   const [loading, setLoading] = useState<boolean>(false);
 
   if (!selectedTable) {

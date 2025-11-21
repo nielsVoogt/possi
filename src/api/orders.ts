@@ -1,12 +1,15 @@
 import {
+  Timestamp,
   collection,
   deleteDoc,
   doc,
   getDoc,
   getDocs,
+  query,
   serverTimestamp,
   setDoc,
   updateDoc,
+  where,
 } from "firebase/firestore";
 
 import type { Order } from "../types/order";
@@ -92,18 +95,30 @@ async function createInitialOrder({
   }
 }
 
-async function fetchOrders({
+async function fetchOrdersByYear({
   companyId,
+  year,
 }: {
   companyId: string;
+  year: string;
 }): Promise<Order[]> {
   try {
-    const orderRef = collection(db, "companies", companyId, "orders");
-    const ordersSnap = await getDocs(orderRef);
+    const start = Timestamp.fromDate(new Date(Number(year), 0, 1));
+    const end = Timestamp.fromDate(new Date(Number(year) + 1, 0, 1));
+
+    const q = query(
+      collection(db, "companies", companyId, "orders"),
+      where("createdAt", ">=", start),
+      where("createdAt", "<", end)
+    );
+
+    const ordersSnap = await getDocs(q);
     const orders = ordersSnap.docs.map((doc) => ({
       id: doc.id,
       ...doc.data(),
     })) as Order[];
+
+    console.log(orders);
     return orders;
   } catch (error) {
     console.error("Error fetching orders:", error);
@@ -136,7 +151,7 @@ async function deleteOrder({
 }
 
 export {
-  fetchOrders,
+  fetchOrdersByYear,
   fetchOrder,
   createInitialOrder,
   updateOrder,

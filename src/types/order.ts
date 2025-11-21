@@ -1,4 +1,5 @@
 import type { Allergen } from "./allergen";
+import type { MealCourse } from "./mealCourse";
 import type { PaymentMethod } from "./paymentMethod";
 import type { Product } from "./product";
 import type { Timestamp } from "firebase/firestore";
@@ -25,10 +26,11 @@ export interface OrderLine {
   product: Product;
   quantity: number;
   omittedAllergens?: Allergen[];
+  mealCourse?: MealCourse;
   // addedBy: {
   //   userId: string;
   //   name: string;
   // };
   note?: string;
-  // readyForServing: boolean;
+  // readyForService: boolean;
 }
