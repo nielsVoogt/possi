@@ -49,11 +49,11 @@ const EditOrderLine = ({ orderLine, onBackClick }: EditOrderLineProps) => {
       <section className="p-5 border-t bg-white/5 border-white/10">
         <div className="flex justify-between gap-5">
           <Button variant="light" size="md" className="shrink-0 min-w-36">
-            <span className="!text-sm">Cancel</span>
+            <span className="text-sm!">Cancel</span>
           </Button>
 
           <Button variant="primary" size="md" className="w-full ">
-            <span className="!text-sm">Save changes</span>
+            <span className="text-sm!">Save changes</span>
           </Button>
         </div>
       </section>

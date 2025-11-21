@@ -1,3 +1,4 @@
+import { Beer } from "lucide-react";
 import type { Category } from "../../../../types/category";
 import ContextActionButton from "../../../../components/buttons/ContextActionButton";
 import clsx from "clsx";
@@ -42,7 +43,15 @@ const CategoryTile = ({ category }: { category: Category }) => {
       <div>
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="font-medium">{category.name}</h3>
+            <h3 className="flex items-center font-medium">
+              {category.name}
+              {category.isDrinksCategory && (
+                <span className="flex items-center">
+                  &nbsp;-&nbsp;
+                  <Beer size={15} className="relative -top-px" />
+                </span>
+              )}
+            </h3>
             <p className="text-sm">{category.productCount} items</p>
           </div>
           <div className="shrink-0"></div>

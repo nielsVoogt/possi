@@ -1,4 +1,5 @@
 import type { Allergen } from "./allergen";
+import type { MealCourse } from "./mealCourse";
 import type { Timestamp } from "firebase/firestore";
 
 export interface Product {
@@ -12,4 +13,5 @@ export interface Product {
   description?: string;
   isOrderable: boolean;
   vatRate?: number;
+  defaultMealCourse?: MealCourse;
 }

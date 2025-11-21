@@ -37,11 +37,13 @@ async function addCategory({
   name,
   color,
   companyId,
+  isDrinksCategory,
 }: {
   vatRate: string;
   name: string;
   color: string;
   companyId: string;
+  isDrinksCategory?: boolean;
 }): Promise<string> {
   try {
     const categoryRef = doc(
@@ -52,6 +54,7 @@ async function addCategory({
       vatRate: Number(vatRate),
       name,
       color,
+      isDrinksCategory,
       createdAt: serverTimestamp(),
       productCount: 0,
     });
@@ -69,12 +72,14 @@ async function updateCategory({
   name,
   color,
   companyId,
+  isDrinksCategory,
 }: {
   vatRate: string;
   categoryId: string;
   name: string;
   color: string;
   companyId: string;
+  isDrinksCategory?: boolean;
 }): Promise<void> {
   try {
     const categoryRef = doc(
@@ -89,6 +94,8 @@ async function updateCategory({
       vatRate: Number(vatRate),
       name,
       color,
+      isDrinksCategory,
+      updatedAt: serverTimestamp(),
     });
 
     console.log(`Category ${name} added to company ${companyId}`);

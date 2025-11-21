@@ -1,5 +1,6 @@
 import {
   Button,
+  Checkbox,
   ColorPicker,
   InputWrapper,
   Modal,
@@ -35,8 +36,8 @@ const UpsertCategoryModal = ({
       name: "",
       color: "",
       vatRate: "21",
+      isDrinksCategory: false,
     },
-
     validate: {
       name: (value) => (value ? null : "Name is required"),
       vatRate: isNotEmpty("VAT rate is required"),
@@ -88,6 +89,7 @@ const UpsertCategoryModal = ({
         name: category.name,
         color: category.color,
         vatRate: String(category.vatRate),
+        isDrinksCategory: category.isDrinksCategory || false,
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -135,6 +137,31 @@ const UpsertCategoryModal = ({
                 withPicker={false}
                 {...form.getInputProps("color")}
                 swatches={swatches}
+              />
+            </InputWrapper>
+
+            <InputWrapper
+              label="Set as drinks category"
+              classNames={{ error: "mt-1" }}
+              error={form.errors.isDrinksCategory}
+            >
+              <Checkbox
+                {...form.getInputProps("isDrinksCategory", {
+                  type: "checkbox",
+                })}
+                label={
+                  <div className="text-xs font-normal! text-white/50">
+                    Automatically set the meal course to "Drinks" when adding
+                    products from this category to an order
+                  </div>
+                }
+                color="green"
+                onChange={(event) =>
+                  form.setFieldValue(
+                    "isDrinksCategory",
+                    event.currentTarget.checked
+                  )
+                }
               />
             </InputWrapper>
           </div>

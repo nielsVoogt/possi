@@ -50,7 +50,7 @@ const ProductTile = ({ product }: { product: Product }) => {
         <div className="shrink-0"></div>
       </div>
 
-      <div className="flex items-center justify-between mt-auto !opacity-100">
+      <div className="flex items-center justify-between mt-auto opacity-100!">
         <div className="flex items-center gap-4">
           <ContextActionButton
             variant="EDIT"

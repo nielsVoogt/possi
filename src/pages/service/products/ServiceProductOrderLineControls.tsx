@@ -1,12 +1,19 @@
 import { MinusIcon, PlusIcon } from "lucide-react";
 
+import MEAL_COURSES from "../../../constants/mealCourses";
 import type { OrderLine } from "../../../types/order";
 import type { Product } from "../../../types/product";
 import { UnstyledButton } from "@mantine/core";
 import { clsx } from "clsx";
 import { useCartStore } from "../store/cartStore";
+import { useCategories } from "../../../hooks/useCategories";
+import { useServiceStore } from "../store/serviceStore";
 
 const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
+  const { mealCourse, categoryId } = useServiceStore();
+  const { getActiveCategoryById } = useCategories();
+  const isDrinksCategory = getActiveCategoryById(categoryId!)?.isDrinksCategory;
+
   const {
     order,
     incrementProductQuantity,
@@ -15,14 +22,23 @@ const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
   } = useCartStore();
 
   const orderLine = order.orderLines.find(
-    (orderline: OrderLine) => orderline.product.id === product.id
+    (orderline: OrderLine) =>
+      orderline.product.id === product.id &&
+      (orderline.mealCourse === mealCourse || isDrinksCategory)
   );
 
   const handleOnPlusClick = async () => {
     if (orderLine && orderLine.id) {
-      incrementProductQuantity(orderLine.id);
+      incrementProductQuantity(
+        orderLine.id,
+        isDrinksCategory ? MEAL_COURSES.DRINKS : mealCourse
+      );
     } else {
-      addProductToCart(product, 1);
+      addProductToCart(
+        product,
+        1,
+        isDrinksCategory ? MEAL_COURSES.DRINKS : mealCourse
+      );
     }
   };
 

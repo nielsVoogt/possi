@@ -7,4 +7,5 @@ export interface Category {
   color: string;
   productCount: number;
   vatRate: number;
+  isDrinksCategory?: boolean;
 }

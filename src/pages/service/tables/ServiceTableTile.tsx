@@ -1,7 +1,6 @@
 import type { Table } from "../../../types/table";
 import { createInitialOrder } from "../../../api/orders";
 import { useAuth } from "../../../context/useAuth";
-import { useEffect } from "react";
 import { useServiceStore } from "../store/serviceStore";
 
 interface ServiceTableTileProps {

@@ -16,8 +16,14 @@ interface CartState {
     mealCourse?: MealCourse
   ) => void;
   removeProductFromCart: (orderLineId: string) => void;
-  incrementProductQuantity: (orderLineId: string) => void;
-  decrementProductQuantity: (orderLineId: string) => void;
+  incrementProductQuantity: (
+    orderLineId: string,
+    mealCourse?: MealCourse
+  ) => void;
+  decrementProductQuantity: (
+    orderLineId: string,
+    mealCourse?: MealCourse
+  ) => void;
   clearCart: () => void;
   calculateTotals: () => void;
 }
@@ -45,8 +51,15 @@ export const useCartStore = create<CartState>()(
       addProductToCart: (product, quantity, mealCourse) => {
         const { order, calculateTotals } = get();
 
-        if (order.orderLines.find((line) => line.product.id === product.id)) {
-          // If the product is already in the cart, update the quantity
+        console.log("Adding product to cart:", product, quantity, mealCourse);
+
+        if (
+          order.orderLines.find(
+            (line) =>
+              line.product.id === product.id && line.mealCourse === mealCourse
+          )
+        ) {
+          // If the product is already in the cart, and mealCourse matches, update the quantity
           set({
             order: {
               ...order,
@@ -95,8 +108,18 @@ export const useCartStore = create<CartState>()(
         calculateTotals();
       },
 
-      incrementProductQuantity: (orderLineId) => {
-        const { order, calculateTotals } = get();
+      incrementProductQuantity: (orderLineId, mealCourse) => {
+        const { order, calculateTotals, addProductToCart } = get();
+
+        const orderLine = order.orderLines.find(
+          (line) => line.id === orderLineId
+        );
+
+        if (orderLine?.mealCourse !== mealCourse) {
+          console.log("different meal course");
+          addProductToCart(orderLine!.product, 1, mealCourse);
+          return;
+        }
 
         set({
           order: {
@@ -111,14 +134,18 @@ export const useCartStore = create<CartState>()(
         calculateTotals();
       },
 
-      decrementProductQuantity: (orderLineId) => {
+      decrementProductQuantity: (orderLineId, mealCourse) => {
         const { order, calculateTotals, removeProductFromCart } = get();
 
         const orderLine = order.orderLines.find(
           (line) => line.id === orderLineId
         );
 
-        if (orderLine && orderLine.quantity === 1) {
+        if (
+          orderLine &&
+          orderLine.quantity === 1 &&
+          orderLine.mealCourse !== mealCourse
+        ) {
           removeProductFromCart(orderLineId);
         } else {
           set({
