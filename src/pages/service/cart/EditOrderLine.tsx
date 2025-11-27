@@ -37,6 +37,7 @@ const EditOrderLine = ({ orderLine, onBackClick }: EditOrderLineProps) => {
         <Textarea
           label="Notes or special instructions"
           placeholder="E.g. extra spicy, etc."
+          size="md"
         />
 
         {orderLine.product.allergens.map((allergen) => (

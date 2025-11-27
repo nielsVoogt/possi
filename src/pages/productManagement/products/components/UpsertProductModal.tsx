@@ -138,7 +138,7 @@ const UpsertProductModal = ({
             label="Description"
           />
 
-          <Input.Wrapper label="Allergenen">
+          <Input.Wrapper label="Allergens">
             <AllergensMultiselect form={form} />
           </Input.Wrapper>
 

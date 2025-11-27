@@ -20,7 +20,7 @@ const ServiceCategoryTile = ({ category }: { category: Category }) => {
       ></div>
 
       <div>
-        <h3 className="text-lg font-medium">{category.name}</h3>
+        <h3 className="text-lg font-medium leading-tight">{category.name}</h3>
       </div>
     </li>
   );

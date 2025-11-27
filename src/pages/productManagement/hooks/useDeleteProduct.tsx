@@ -19,7 +19,7 @@ const useDeleteProduct = () => {
       children: (
         <div className="text-sm">
           Are you sure you want to delete this product? This action is
-          irreversible.
+          irreversible, but won't affect existing orders.
         </div>
       ),
       labels: { confirm: "Delete this product", cancel: "Cancel" },

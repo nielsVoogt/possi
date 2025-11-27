@@ -106,7 +106,7 @@ const OrderSummary = ({ order, setClosingOrder }: OrderSummaryProps) => {
           variant="primary"
           size="md"
           className="w-full"
-          disabled={!order}
+          disabled={!order || order.orderLines.length === 0}
           onClick={handleOnProceedToPaymentClick}
         >
           <span className="text-sm!">Proceed to payment</span>

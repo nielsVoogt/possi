@@ -33,6 +33,7 @@ const UpsertCategoryModal = ({
   const { companyData } = useAuth();
   const { setActiveCategoryId } = useProductManagementStore();
   const { refetch: refetchProductsByCategory } = useProductsByCategory();
+  const { refetch } = useCategories();
 
   const form = useForm({
     initialValues: {
@@ -47,12 +48,6 @@ const UpsertCategoryModal = ({
       color: isNotEmpty("Color is required"),
     },
   });
-
-  const vatRateChanged = category
-    ? category.vatRate !== Number(form.values.vatRate)
-    : false;
-
-  const { refetch } = useCategories();
 
   const refetchAndClose = (message: string) => {
     refetch();
@@ -156,7 +151,6 @@ const UpsertCategoryModal = ({
         title={category ? "Edit category" : "Add category"}
       >
         <form onSubmit={form.onSubmit(handleSubmit)}>
-          {vatRateChanged && <>adsdas</>}
           <div className="space-y-3">
             <TextInput
               {...form.getInputProps("name")}
