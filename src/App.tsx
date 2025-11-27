@@ -2,7 +2,6 @@ import { Route, Routes } from "react-router-dom";
 
 import AppLayout from "./components/layout/AppLayout";
 import AuthLayout from "./components/layout/AuthLayout";
-import { AuthProvider } from "./context/AuthProvider";
 import ErrorPage from "./pages/error/ErrorPage";
 import Join from "./pages/auth/Join";
 import Login from "./pages/auth/Login";
@@ -17,29 +16,27 @@ import Service from "./pages/service/Service";
 
 function App() {
   return (
-    <AuthProvider>
-      <Routes>
-        <Route path="/" element={<AuthLayout />}>
-          <Route index element={<Login />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/join/:inviteCode" element={<Join />} />
-          <Route path="/register" element={<Register />} />
+    <Routes>
+      <Route path="/" element={<AuthLayout />}>
+        <Route index element={<Login />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/join/:inviteCode" element={<Join />} />
+        <Route path="/register" element={<Register />} />
+      </Route>
+
+      <Route path="/service" element={<Service />} />
+
+      <Route element={<AppLayout />}>
+        <Route element={<ProtectedRoute roles={[ROLES.ADMIN]} />}>
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/tables" element={<ManageTables />} />
+          <Route path="/products" element={<ManageProducts />} />
+          <Route path="/employees" element={<ManageEmployees />} />
         </Route>
+      </Route>
 
-        <Route path="/service" element={<Service />} />
-
-        <Route element={<AppLayout />}>
-          <Route element={<ProtectedRoute roles={[ROLES.ADMIN]} />}>
-            <Route path="/orders" element={<Orders />} />
-            <Route path="/tables" element={<ManageTables />} />
-            <Route path="/products" element={<ManageProducts />} />
-            <Route path="/employees" element={<ManageEmployees />} />
-          </Route>
-        </Route>
-
-        <Route path="*" element={<ErrorPage />} />
-      </Routes>
-    </AuthProvider>
+      <Route path="*" element={<ErrorPage />} />
+    </Routes>
   );
 }
 

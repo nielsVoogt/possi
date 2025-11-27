@@ -12,6 +12,7 @@ import {
   where,
 } from "firebase/firestore";
 
+import ORDER_STATUS from "../constants/orderStatus";
 import type { Order } from "../types/order";
 import { db } from "../firebase";
 
@@ -58,6 +59,41 @@ async function updateOrder({
   }
 }
 
+async function closeOrder({
+  companyId,
+  order,
+}: {
+  companyId: string;
+  order: Partial<Order>;
+}): Promise<void> {
+  try {
+    if (!order.id || !order.table) {
+      throw new Error(
+        "Order tableId ID and Order are required to close the order"
+      );
+    }
+
+    const tableId = order.table.id;
+    const orderId = order.id;
+
+    const orderRef = doc(db, "companies", companyId, "orders", orderId);
+    const tableRef = doc(db, "companies", companyId, "tables", tableId);
+
+    await updateDoc(tableRef, {
+      orderId: null,
+    });
+
+    await updateDoc(orderRef, {
+      ...order,
+      orderStatus: ORDER_STATUS.CLOSED,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    console.error("Error closing order:", error);
+    throw new Error("Failed to close order");
+  }
+}
+
 async function createInitialOrder({
   companyId,
   table,
@@ -76,7 +112,7 @@ async function createInitialOrder({
         id: table.id,
         name: table.name,
       },
-      status: "open",
+      status: ORDER_STATUS.OPEN,
       orderLines: [],
       subtotalAmount: 0,
       totalAmount: 0,
@@ -157,4 +193,5 @@ export {
   createInitialOrder,
   updateOrder,
   deleteOrder,
+  closeOrder,
 };

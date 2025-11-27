@@ -1,17 +1,19 @@
 import { fillTemplate } from "../../../emails/utils/fillTemplate";
 import inviteEmployeeEmailTemplate from "../../../emails/html/invite-employee.html?raw";
 
+interface SendInviteEmailParams {
+  to: string;
+  inviteCode: string;
+  userName: string;
+  companyName: string;
+}
+
 const sendInviteEmail = async ({
   to,
   inviteCode,
   userName,
   companyName,
-}: {
-  to: string;
-  inviteCode: string;
-  userName: string;
-  companyName: string;
-}) => {
+}: SendInviteEmailParams) => {
   await fetch(import.meta.env.VITE_API_URL + "send-email", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

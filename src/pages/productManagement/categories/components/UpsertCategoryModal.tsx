@@ -151,8 +151,8 @@ const UpsertCategoryModal = ({
                 })}
                 label={
                   <div className="text-xs font-normal! text-white/50">
-                    Automatically set the meal course to "Drinks" when adding
-                    products from this category to an order
+                    Automatically group these products under "Drinks" when
+                    adding items to an order.
                   </div>
                 }
                 color="green"

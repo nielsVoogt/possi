@@ -76,7 +76,7 @@ const Service = () => {
           <div className="flex flex-col border-r border-white/20">
             <OrderViewHeader />
 
-            <div className="grid grid-cols-[180px_1fr] flex-1">
+            <div className="grid grid-cols-[200px_1fr] flex-1">
               <ServiceCategories loading={loadingCategories} />
               <ServiceProducts loading={loadingProducts} />
             </div>

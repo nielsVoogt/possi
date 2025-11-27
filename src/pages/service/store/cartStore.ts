@@ -1,6 +1,7 @@
 import type { Order, OrderLine } from "../../../types/order";
 
 import type { MealCourse } from "../../../types/mealCourse";
+import ORDER_STATUS from "../../../constants/orderStatus";
 import type { Product } from "../../../types/product";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
@@ -207,12 +208,11 @@ export const useCartStore = create<CartState>()(
               id: "",
               name: "",
             },
-            status: null,
+            status: ORDER_STATUS.OPEN,
             orderLines: [],
             subtotalAmount: 0,
             totalAmount: 0,
             vatAmount: 0,
-            paymentMethod: undefined,
             note: undefined,
           },
         }),

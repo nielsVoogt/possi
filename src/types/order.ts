@@ -1,5 +1,6 @@
 import type { Allergen } from "./allergen";
 import type { MealCourse } from "./mealCourse";
+import type { OrderStatus } from "./orderStatus";
 import type { PaymentMethod } from "./paymentMethod";
 import type { Product } from "./product";
 import type { Timestamp } from "firebase/firestore";
@@ -10,7 +11,7 @@ export interface Order {
     id: string;
     name: string;
   };
-  status: "open" | "closed" | null;
+  status: OrderStatus;
   orderLines: OrderLine[];
   subtotalAmount: number;
   totalAmount: number;
@@ -27,10 +28,6 @@ export interface OrderLine {
   quantity: number;
   omittedAllergens?: Allergen[];
   mealCourse?: MealCourse;
-  // addedBy: {
-  //   userId: string;
-  //   name: string;
-  // };
   note?: string;
   // readyForService: boolean;
 }

@@ -1,4 +1,11 @@
-import { ClipboardPenLine, Hamburger, Power, Tag, Users } from "lucide-react";
+import {
+  ClipboardPenLine,
+  Hamburger,
+  HandPlatter,
+  Power,
+  Tag,
+  Users,
+} from "lucide-react";
 
 import LoggedInAs from "../loggedInAs/LoggedInAs";
 import NavigationLink from "./components/NavigationLink";
@@ -16,11 +23,12 @@ const Navigation = () => {
   const routes = [
     { to: "/orders", label: "Orders", icon: <ClipboardPenLine size={20} /> },
     { to: "/products", label: "Products", icon: <Hamburger size={20} /> },
-    // {
-    //   to: "/service",
-    //   label: "Service",
-    //   icon: <HandPlatter size={20} />,
-    // },
+    {
+      to: "/service",
+      label: "Service",
+      icon: <HandPlatter size={20} />,
+      target: "_blank",
+    },
     { to: "/tables", label: "Tables", icon: <Tag size={20} /> },
     { to: "/employees", label: "Employees", icon: <Users size={20} /> },
   ];
@@ -42,10 +50,11 @@ const Navigation = () => {
         {currentEmployee?.role === ROLES.ADMIN &&
           routes.map((route) => (
             <NavigationLink
-              key={route.to}
-              to={route.to}
+              target={route.target}
               label={route.label}
               icon={route.icon}
+              key={route.to}
+              to={route.to}
             />
           ))}
       </nav>

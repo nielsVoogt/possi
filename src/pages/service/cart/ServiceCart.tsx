@@ -17,6 +17,8 @@ const ServiceCart = () => {
   const { loadingOrder } = useOrder();
   const { order } = useCartStore();
 
+  const [closingOrder, setClosingOrder] = useState<boolean>(false);
+
   const [orderLineToBeEdited, setOrderLineToBeEdited] =
     useState<OrderLineType | null>(null);
 
@@ -39,7 +41,10 @@ const ServiceCart = () => {
   if (selectedTable?.orderId) {
     return (
       <div className="relative flex flex-col h-full">
-        <ScrollableContainer className="flex-1 pb-10" loading={loadingOrder}>
+        <ScrollableContainer
+          className="flex-1 pb-10"
+          loading={loadingOrder || closingOrder}
+        >
           {order.orderLines?.length === 0 ? (
             <EmptyMessage
               heading="Nothing in the order"
@@ -84,7 +89,7 @@ const ServiceCart = () => {
             </ul>
           )}
         </ScrollableContainer>
-        <OrderSummary order={order} />
+        <OrderSummary order={order} setClosingOrder={setClosingOrder} />
       </div>
     );
   }
@@ -101,7 +106,7 @@ const ServiceCart = () => {
           </>
         }
       />
-      <OrderSummary />
+      <OrderSummary setClosingOrder={setClosingOrder} />
     </div>
   );
 };
