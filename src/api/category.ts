@@ -12,6 +12,7 @@ import {
 
 import type { Category } from "../types/category";
 import { db } from "../firebase";
+import { updateCategoryProducts } from "./products";
 
 async function fetchCategories(companyId: string): Promise<Category[]> {
   try {
@@ -73,6 +74,7 @@ async function updateCategory({
   color,
   companyId,
   isDrinksCategory,
+  updateCategoryProductsVatRate,
 }: {
   vatRate: string;
   categoryId: string;
@@ -80,6 +82,7 @@ async function updateCategory({
   color: string;
   companyId: string;
   isDrinksCategory?: boolean;
+  updateCategoryProductsVatRate?: boolean;
 }): Promise<void> {
   try {
     const categoryRef = doc(
@@ -97,6 +100,14 @@ async function updateCategory({
       isDrinksCategory,
       updatedAt: serverTimestamp(),
     });
+
+    if (updateCategoryProductsVatRate) {
+      await updateCategoryProducts({
+        companyId,
+        categoryId,
+        updateData: { vatRate: Number(vatRate) },
+      });
+    }
 
     console.log(`Category ${name} added to company ${companyId}`);
   } catch (error) {

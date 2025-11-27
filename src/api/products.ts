@@ -10,6 +10,7 @@ import {
   setDoc,
   updateDoc,
   where,
+  writeBatch,
 } from "firebase/firestore";
 
 import type { Product } from "../types/product";
@@ -58,7 +59,6 @@ async function fetchProducts(companyId: string): Promise<Product[]> {
     throw error;
   }
 }
-
 interface AddAndUpdateProductParams {
   productId?: string;
   name: string;
@@ -158,10 +158,51 @@ async function deleteProduct({
   }
 }
 
+async function updateCategoryProducts({
+  companyId,
+  categoryId,
+  updateData,
+}: {
+  companyId: string;
+  categoryId: string;
+  updateData: Partial<Product>;
+}): Promise<void> {
+  try {
+    const productsRef = collection(db, "companies", companyId, "products");
+    const q = query(productsRef, where("categoryId", "==", categoryId));
+
+    const productsSnap = await getDocs(q);
+
+    let batch = writeBatch(db);
+    let count = 0;
+
+    for (const doc of productsSnap.docs) {
+      batch.update(doc.ref, updateData);
+      count++;
+
+      if (count === 500) {
+        await batch.commit();
+        batch = writeBatch(db);
+        count = 0;
+      }
+    }
+
+    if (count > 0) {
+      await batch.commit();
+    }
+
+    console.log("Batch update completed.");
+  } catch (error) {
+    console.error("Error updating products' VAT rate:", error);
+    throw error;
+  }
+}
+
 export {
   addProduct,
   updateProduct,
   deleteProduct,
   fetchProducts,
   fetchProductsByCategory,
+  updateCategoryProducts,
 };

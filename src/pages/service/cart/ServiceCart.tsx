@@ -106,7 +106,7 @@ const ServiceCart = () => {
           </>
         }
       />
-      <OrderSummary setClosingOrder={setClosingOrder} />
+      <OrderSummary />
     </div>
   );
 };

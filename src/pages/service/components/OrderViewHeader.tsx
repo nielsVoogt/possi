@@ -42,6 +42,7 @@ const OrderViewHeader = () => {
 
     setSelectedTable(null);
     setLoading(false);
+    setMealCourse(MEAL_COURSES.STARTER);
     clearCart();
   };
 

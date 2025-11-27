@@ -11,11 +11,13 @@ import { addCategory, updateCategory } from "../../../../api/category";
 import { isNotEmpty, useForm } from "@mantine/form";
 
 import type { Category } from "../../../../types/category";
+import { modals } from "@mantine/modals";
 import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../../context/useAuth";
 import { useCategories } from "../../../../hooks/useCategories";
 import { useEffect } from "react";
 import { useProductManagementStore } from "../../store/productManagementStore";
+import useProductsByCategory from "../../hooks/useProductsByCategory";
 
 interface UpsertCategoryModalProps {
   opened: boolean;
@@ -30,6 +32,7 @@ const UpsertCategoryModal = ({
 }: UpsertCategoryModalProps) => {
   const { companyData } = useAuth();
   const { setActiveCategoryId } = useProductManagementStore();
+  const { refetch: refetchProductsByCategory } = useProductsByCategory();
 
   const form = useForm({
     initialValues: {
@@ -45,34 +48,84 @@ const UpsertCategoryModal = ({
     },
   });
 
+  const vatRateChanged = category
+    ? category.vatRate !== Number(form.values.vatRate)
+    : false;
+
   const { refetch } = useCategories();
+
+  const refetchAndClose = (message: string) => {
+    refetch();
+    showNotification({
+      title: "Success",
+      message,
+      color: "green",
+    });
+
+    handleClose();
+  };
 
   const handleSubmit = async (values: typeof form.values) => {
     try {
       if (!companyData || !companyData.id) return;
 
-      if (category && category.id) {
-        await updateCategory({
-          ...values,
-          companyId: companyData.id,
-          categoryId: category.id,
-        });
-      } else {
+      const isExistingCategory = category && category.id;
+      const vatRateChanged =
+        isExistingCategory && category.vatRate !== Number(form.values.vatRate);
+
+      if (!isExistingCategory) {
         const categoryId = await addCategory({
           ...values,
           companyId: companyData.id,
         });
         setActiveCategoryId(categoryId);
+        refetchAndClose(`Category ${values.name} created`);
+        return;
       }
 
-      refetch();
-      showNotification({
-        title: "Success",
-        message: `Category ${values.name} ${category ? "updated" : "created"}`,
-        color: "green",
-      });
+      if (!vatRateChanged) {
+        await updateCategory({
+          ...values,
+          companyId: companyData.id!,
+          categoryId: category.id!,
+        });
+        refetchAndClose(`Category ${values.name} updated`);
+        return;
+      }
 
-      handleClose();
+      // The vat rate has changed, we need to update all products in this category
+      modals.openConfirmModal({
+        title: <div className="text-lg font-semibold">Vat changed</div>,
+        children: (
+          <div className="text-sm">
+            The VAT rate for this category has changed. This will update the VAT
+            rate for all products in this category. Are you sure you want to
+            proceed with changing the VAT rate for all products in this
+            category?
+          </div>
+        ),
+        padding: "lg",
+        labels: {
+          confirm: "Update category and products",
+          cancel: "Cancel",
+        },
+        confirmProps: { variant: "primary" },
+        onConfirm: async () => {
+          await updateCategory({
+            ...values,
+            companyId: companyData.id!,
+            categoryId: category.id!,
+            updateCategoryProductsVatRate: true,
+          });
+          refetchProductsByCategory();
+          refetchAndClose(`Category ${values.name} updated`);
+          return;
+        },
+        onCancel: () => {
+          return;
+        },
+        closeOnCancel: true,
+      });
     } catch (err) {
       console.log("Something went wrong:", err);
     }
@@ -103,6 +156,7 @@ const UpsertCategoryModal = ({
         title={category ? "Edit category" : "Add category"}
       >
         <form onSubmit={form.onSubmit(handleSubmit)}>
+          {vatRateChanged && <>adsdas</>}
           <div className="space-y-3">
             <TextInput
               {...form.getInputProps("name")}

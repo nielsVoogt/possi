@@ -71,7 +71,7 @@ const ProductTile = ({ product }: { product: Product }) => {
               <div className="absolute right-0 text-[11px] text-right text-white/70 -top-4 text-nowrap">
                 Exc. VAT
               </div>
-              {formatPrice(product.price / 100)}
+              {formatPrice(product.price)}
             </>
           ) : (
             <Badge color="red" variant="filled" radius={"sm"}>
