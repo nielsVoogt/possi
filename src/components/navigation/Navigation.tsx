@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 
 import LoggedInAs from "../loggedInAs/LoggedInAs";
+import Logo from "../logo/Logo";
 import NavigationLink from "./components/NavigationLink";
 import { ROLES } from "../../constants/roles";
 import { UnstyledButton } from "@mantine/core";
@@ -23,14 +24,14 @@ const Navigation = () => {
   const routes = [
     { to: "/orders", label: "Orders", icon: <ClipboardPenLine size={20} /> },
     { to: "/products", label: "Products", icon: <Hamburger size={20} /> },
+    { to: "/tables", label: "Tables", icon: <Tag size={20} /> },
+    { to: "/employees", label: "Employees", icon: <Users size={20} /> },
     {
       to: "/service",
       label: "Service",
       icon: <HandPlatter size={20} />,
       target: "_blank",
     },
-    { to: "/tables", label: "Tables", icon: <Tag size={20} /> },
-    { to: "/employees", label: "Employees", icon: <Users size={20} /> },
   ];
 
   const handleLogout = async () => {
@@ -40,10 +41,8 @@ const Navigation = () => {
 
   return (
     <nav className="flex flex-col h-screen bg-black border-r border-white/20">
-      <div className="h-24 p-6 border-b border-white/20">
-        <h1 className="flex gap-2 mx-auto text-5xl font-bold text-white">
-          POSSI
-        </h1>
+      <div className="flex items-center h-24 p-6 border-b border-white/20">
+        <Logo />
       </div>
 
       <nav className="p-6">

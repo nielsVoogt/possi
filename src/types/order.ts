@@ -29,5 +29,9 @@ export interface OrderLine {
   omittedAllergens?: Allergen[];
   mealCourse?: MealCourse;
   note?: string;
-  // readyForService: boolean;
+  addedBy: {
+    id: string;
+    name: string;
+  };
+  readyForServing: boolean;
 }

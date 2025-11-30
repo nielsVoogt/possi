@@ -1,5 +1,6 @@
 import type { Order, OrderLine } from "../../../types/order";
 
+import type { Employee } from "../../../types/employee";
 import type { MealCourse } from "../../../types/mealCourse";
 import ORDER_STATUS from "../../../constants/orderStatus";
 import type { Product } from "../../../types/product";
@@ -8,14 +9,22 @@ import { devtools } from "zustand/middleware";
 import { groupBy } from "lodash-es";
 import { v4 as uuidv4 } from "uuid";
 
+interface AddProductToCartParams {
+  product: Product;
+  quantity: number;
+  mealCourse?: MealCourse;
+  employee?: Employee;
+}
+
 interface CartState {
   order: Omit<Order, "createdAt" | "updatedAt">;
   setOrder: (order: Order) => void;
-  addProductToCart: (
-    product: Product,
-    quantity: number,
-    mealCourse?: MealCourse
-  ) => void;
+  addProductToCart: ({
+    product,
+    quantity,
+    mealCourse,
+    employee,
+  }: AddProductToCartParams) => void;
   removeProductFromCart: (orderLineId: string) => void;
   incrementProductQuantity: (
     orderLineId: string,
@@ -25,34 +34,37 @@ interface CartState {
     orderLineId: string,
     mealCourse?: MealCourse
   ) => void;
+  updateOrderLine: (
+    orderLineId: string,
+    updatedFields: Partial<OrderLine>
+  ) => void;
   clearCart: () => void;
   calculateTotals: () => void;
 }
 
+const initialOrder = {
+  id: "",
+  table: {
+    id: "",
+    name: "",
+  },
+  status: ORDER_STATUS.OPEN,
+  orderLines: [],
+  subtotalAmount: 0,
+  totalAmount: 0,
+  vatAmount: 0,
+  note: undefined,
+};
+
 export const useCartStore = create<CartState>()(
   devtools(
     (set, get) => ({
-      order: {
-        id: "",
-        table: {
-          id: "",
-          name: "",
-        },
-        status: null,
-        orderLines: [],
-        subtotalAmount: 0,
-        totalAmount: 0,
-        vatAmount: 0,
-        paymentMethod: undefined,
-        note: undefined,
-      },
+      order: initialOrder,
 
       setOrder: (order) => set({ order }),
 
-      addProductToCart: (product, quantity, mealCourse) => {
+      addProductToCart: ({ product, quantity, mealCourse, employee }) => {
         const { order, calculateTotals } = get();
-
-        console.log("Adding product to cart:", product, quantity, mealCourse);
 
         if (
           order.orderLines.find(
@@ -77,11 +89,11 @@ export const useCartStore = create<CartState>()(
             product,
             quantity,
             mealCourse,
-            // addedBy: {
-            //   userId: user?.id || "",
-            //   name: user?.name || "Guest",
-            // },
-            // readyForServing: false,
+            addedBy: {
+              id: employee?.id ?? "",
+              name: employee?.name ?? "",
+            },
+            readyForServing: false,
           };
 
           set({
@@ -118,7 +130,11 @@ export const useCartStore = create<CartState>()(
 
         if (orderLine?.mealCourse !== mealCourse) {
           console.log("different meal course");
-          addProductToCart(orderLine!.product, 1, mealCourse);
+          addProductToCart({
+            product: orderLine!.product,
+            quantity: 1,
+            mealCourse,
+          });
           return;
         }
 
@@ -163,6 +179,26 @@ export const useCartStore = create<CartState>()(
         }
       },
 
+      updateOrderLine: (orderLineId, updatedFields) => {
+        const { order } = get();
+
+        console.log("Updating order line:", orderLineId, updatedFields);
+
+        set({
+          order: {
+            ...order,
+            orderLines: order.orderLines.map((line) =>
+              line.id === orderLineId ? { ...line, ...updatedFields } : line
+            ),
+          },
+        });
+
+        console.log(
+          "this one:",
+          get().order.orderLines.filter((line) => line.id === orderLineId)
+        );
+      },
+
       calculateTotals: () => {
         const { order } = get();
         const groupedByVatRate = groupBy(
@@ -200,22 +236,7 @@ export const useCartStore = create<CartState>()(
         });
       },
 
-      clearCart: () =>
-        set({
-          order: {
-            id: "",
-            table: {
-              id: "",
-              name: "",
-            },
-            status: ORDER_STATUS.OPEN,
-            orderLines: [],
-            subtotalAmount: 0,
-            totalAmount: 0,
-            vatAmount: 0,
-            note: undefined,
-          },
-        }),
+      clearCart: () => set({ order: initialOrder }),
     }),
     { name: "CartStore" }
   )

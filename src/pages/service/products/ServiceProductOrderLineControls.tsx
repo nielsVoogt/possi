@@ -5,11 +5,13 @@ import type { OrderLine } from "../../../types/order";
 import type { Product } from "../../../types/product";
 import { UnstyledButton } from "@mantine/core";
 import { clsx } from "clsx";
+import { useAuth } from "../../../context/useAuth";
 import { useCartStore } from "../store/cartStore";
 import { useCategories } from "../../../hooks/useCategories";
 import { useServiceStore } from "../store/serviceStore";
 
 const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
+  const { currentEmployee } = useAuth();
   const { mealCourse, categoryId } = useServiceStore();
   const { getActiveCategoryById } = useCategories();
   const isDrinksCategory = getActiveCategoryById(categoryId!)?.isDrinksCategory;
@@ -34,11 +36,12 @@ const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
         isDrinksCategory ? MEAL_COURSES.DRINKS : mealCourse
       );
     } else {
-      addProductToCart(
+      addProductToCart({
         product,
-        1,
-        isDrinksCategory ? MEAL_COURSES.DRINKS : mealCourse
-      );
+        quantity: 1,
+        mealCourse: isDrinksCategory ? MEAL_COURSES.DRINKS : mealCourse,
+        employee: currentEmployee!, // Employee will always be defined here
+      });
     }
   };
 

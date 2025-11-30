@@ -1,3 +1,4 @@
+import { Badge } from "@mantine/core";
 import type { Table } from "../../../types/table";
 import { createInitialOrder } from "../../../api/orders";
 import { useAuth } from "../../../context/useAuth";
@@ -37,7 +38,13 @@ const ServiceTableTile = ({ table }: ServiceTableTileProps) => {
           <p className="text-sm text-white/70">{table.capacity}</p>
         </div>
       </div>
-      <div>{table.orderId && "🟢 Active order"}</div>
+      <div>
+        {table.orderId && (
+          <Badge variant="outline" color="green">
+            Open order
+          </Badge>
+        )}
+      </div>
     </li>
   );
 };
