@@ -69,7 +69,7 @@ const UpsertProductModal = ({
 
       const payload = {
         name,
-        price,
+        price: Math.round(Number(price)).toString(),
         allergens,
         description,
         isOrderable,
@@ -129,19 +129,15 @@ const UpsertProductModal = ({
             placeholder="E.G. Cappuccino"
             label="Name"
           />
-
           <PriceInput form={form} vatRate={activeCategory?.vatRate} />
-
           <Textarea
             placeholder="E.G. A classic Italian coffee drink"
             {...form.getInputProps("description")}
             label="Description"
           />
-
           <Input.Wrapper label="Allergens">
             <AllergensMultiselect form={form} />
           </Input.Wrapper>
-
           <Switch
             {...form.getInputProps("isOrderable", { type: "checkbox" })}
             label="Available for order"

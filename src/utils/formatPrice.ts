@@ -1,11 +1,6 @@
-// @TODO Amount should be in cents to avoid floating point issues
-
-export const formatPrice = (
-  amount: number,
-  currency: string = "EUR"
-): string => {
+export const formatPrice = (price: number): string => {
   return new Intl.NumberFormat("nl-NL", {
     style: "currency",
-    currency,
-  }).format(amount);
+    currency: "EUR",
+  }).format(price / 100);
 };
