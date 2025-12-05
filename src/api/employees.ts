@@ -10,7 +10,6 @@ import {
 import { deleteDoc, doc } from "firebase/firestore";
 
 import type { Employee } from "../types/employee";
-import type { Role } from "../types/role";
 import { db } from "../firebase";
 
 async function fetchEmployees({
@@ -32,24 +31,16 @@ async function fetchEmployees({
   }
 }
 
-interface EmployeeParams {
-  name: string;
-  companyId: string;
-  email: string;
-  userId: string;
-  role: Role;
-  inviteCode?: string;
-}
-
-async function addEmployee({
-  name,
+async function createEmployee({
   companyId,
-  userId,
-  role,
-  email,
-  inviteCode,
-}: EmployeeParams) {
+  employee,
+}: {
+  employee: Partial<Employee>;
+  companyId: string;
+}): Promise<string> {
   try {
+    const { name, userId, role, email, inviteCode } = employee;
+
     const employeeRef = doc(
       collection(db, "companies", companyId, "employees")
     );
@@ -66,6 +57,7 @@ async function addEmployee({
     console.log(
       `Employee ${userId} added to company ${companyId} with role ${role}`
     );
+
     return employeeRef.id;
   } catch (error) {
     console.error("Error fetching company employees:", error);
@@ -74,19 +66,19 @@ async function addEmployee({
 }
 
 async function updateEmployee({
-  name,
-  email,
-  role,
   companyId,
-  employeeId,
+  employee,
 }: {
-  name: string;
-  email: string;
-  role: Role;
+  employee: Partial<Employee>;
   companyId: string;
-  employeeId: string;
 }) {
   try {
+    const { id: employeeId, name, email, role } = employee;
+
+    if (!employeeId) {
+      throw new Error("Employee ID is required for update");
+    }
+
     const employeeRef = doc(
       db,
       "companies",
@@ -94,6 +86,7 @@ async function updateEmployee({
       "employees",
       employeeId
     );
+
     await updateDoc(employeeRef, {
       name,
       email,
@@ -109,16 +102,18 @@ async function updateEmployee({
 
 async function deleteEmployee({
   companyId,
-  email,
-  employeeId,
-  inviteCode,
+  employee,
 }: {
   companyId: string;
-  email: string;
-  employeeId: string;
-  inviteCode?: string;
+  employee: Employee;
 }): Promise<void> {
   try {
+    const { email, id: employeeId, inviteCode } = employee;
+
+    if (!employeeId) {
+      throw new Error("Employee ID is required for deletion");
+    }
+
     const employeeRef = doc(
       db,
       "companies",
@@ -144,4 +139,4 @@ async function deleteEmployee({
   }
 }
 
-export { addEmployee, deleteEmployee, fetchEmployees, updateEmployee };
+export { createEmployee, deleteEmployee, fetchEmployees, updateEmployee };

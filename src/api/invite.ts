@@ -10,7 +10,7 @@ import {
 
 import type { Company } from "../types/company";
 import type { Role } from "../types/role";
-import { addEmployee } from "./employees";
+import { createEmployee } from "./employees";
 import { createUser } from "./user";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 
@@ -33,13 +33,15 @@ async function createInvite({
     const inviteCode = Math.random().toString(36).substring(2, 8).toUpperCase(); // e.g. "A1B2C3" // <---- @TODO: THIS NEEDS IMPROVEMENT
     const inviteRef = doc(db, "invites", inviteCode);
 
-    const employeeId = await addEmployee({
-      name,
-      email,
+    const employeeId = await createEmployee({
+      employee: {
+        name,
+        email,
+        role,
+        inviteCode,
+        userId: "", // no userId yet
+      },
       companyId: company.id,
-      role,
-      inviteCode,
-      userId: "", // no userId yet
     });
 
     await setDoc(inviteRef, {

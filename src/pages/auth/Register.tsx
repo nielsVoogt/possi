@@ -12,9 +12,9 @@ import AuthContainer from "./components/AuthContainer";
 import { ROLES } from "../../constants/roles";
 import RegistrationSuccessMessage from "./components/RegistrationSuccessMessage";
 import TermsAndConditionsModal from "./components/TermsAndConditionsModal";
-import { addEmployee } from "../../api/employees";
 import { auth } from "../../firebase";
 import { createCompany } from "../../api/company";
+import { createEmployee } from "../../api/employees";
 import { createUser } from "../../api/user";
 import { fillTemplate } from "../../emails/utils/fillTemplate";
 import { useDisclosure } from "@mantine/hooks";
@@ -63,7 +63,10 @@ const Register = () => {
       const companyId = await createCompany(companyName, userId);
 
       await createUser({ companyId, userId });
-      await addEmployee({ name, email, companyId, userId, role: ROLES.ADMIN });
+      await createEmployee({
+        employee: { name, email, userId, role: ROLES.ADMIN },
+        companyId,
+      });
 
       // Sign out the user after registration
       await signOut(auth);

@@ -46,11 +46,13 @@ const UpsertEmployeeModal = ({
       setLoading(true);
 
       await updateEmployee({
-        name,
-        role: role as Role,
-        email,
+        employee: {
+          id: employee.id,
+          name,
+          email,
+          role: role as Role,
+        },
         companyId: companyData.id,
-        employeeId: employee.id,
       });
 
       refetchEmployees();
