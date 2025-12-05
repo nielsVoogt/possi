@@ -33,7 +33,6 @@ const OrderTable = ({
       width: "14%",
       render: (order: Order) => <>{order.table.name}</>,
     },
-
     {
       accessor: "orderLines",
       title: "Products",
@@ -66,7 +65,14 @@ const OrderTable = ({
         <>{order.createdAt && formatFirestoreDate(order.createdAt)}</>
       ),
     },
-    { accessor: "status", title: "Status", width: "14%", textAlign: "right" },
+    {
+      accessor: "status",
+      title: "Status",
+      width: "14%",
+      textAlign: "right",
+      titleClassName: "pr-5",
+      cellsClassName: "pr-5",
+    },
   ];
 
   return (
@@ -83,18 +89,18 @@ const OrderTable = ({
         />
       ) : (
         <DataTable
-          height={height ? `${height}px` : 0}
-          withTableBorder
-          borderRadius="sm"
-          striped
-          highlightOnHover
-          records={pageData}
-          columns={columns}
           onRowClick={({ record }) => setSelectedOrder(record as Order)}
           totalRecords={filteredOrders.length}
+          height={height ? `${height}px` : 0}
           recordsPerPage={pageSize}
-          page={page}
           onPageChange={setPage}
+          borderRadius="sm"
+          records={pageData}
+          columns={columns}
+          highlightOnHover
+          withTableBorder
+          page={page}
+          striped
         />
       )}
     </>

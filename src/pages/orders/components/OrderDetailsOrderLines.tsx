@@ -18,7 +18,7 @@ const OrderDetailsOrderLines = ({
       {Object.entries(groupBy(orderLines, (line) => line.mealCourse)).map(
         ([mealCourse, orderLines]) => (
           <div key={mealCourse} className="mb-5">
-            <h3 className="pb-2 font-semibold ">{mealCourse}</h3>
+            <h3 className="pb-2 font-medium">{mealCourse}</h3>
             <ul className="space-y-2">
               {orderLines.map((orderLine) => (
                 <li
@@ -35,7 +35,7 @@ const OrderDetailsOrderLines = ({
 
                         {orderLine.addedBy && (
                           <div className="text-xs text-white/70">
-                            added by {orderLine.addedBy.name}
+                            Added by {orderLine.addedBy.name}
                           </div>
                         )}
                       </div>
