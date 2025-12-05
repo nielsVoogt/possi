@@ -1,5 +1,30 @@
-const ErrorPage = () => {
-  return <div>Error: Page Not Found</div>;
+import { Button } from "@mantine/core";
+import { Link } from "react-router-dom";
+import Logo from "../../components/logo/Logo";
+import { SearchX } from "lucide-react";
+
+interface ErrorLayoutProps {
+  title: string;
+  message: string;
+}
+
+const ErrorPage = ({ title, message }: ErrorLayoutProps) => {
+  return (
+    <div className="flex flex-col min-h-screen p-4 pt-32 bg-black">
+      <div className="flex flex-col items-center">
+        <SearchX size={40} className="mb-5" strokeWidth={2} />
+        <Logo className="mx-auto" />
+
+        <div className="text-center my-15">
+          <h1 className="mb-2 text-xl font-bold">{title}</h1>
+          <p>{message}</p>
+        </div>
+        <Button variant="primary" size="md">
+          <Link to="/">Go back</Link>
+        </Button>
+      </div>
+    </div>
+  );
 };
 
 export default ErrorPage;

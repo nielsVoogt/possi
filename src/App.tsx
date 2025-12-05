@@ -2,12 +2,13 @@ import { Route, Routes } from "react-router-dom";
 
 import AppLayout from "./components/layout/AppLayout";
 import AuthLayout from "./components/layout/AuthLayout";
-import ErrorPage from "./pages/error/ErrorPage";
+import Forbidden from "./pages/error/Forbidden";
 import Join from "./pages/auth/Join";
 import Login from "./pages/auth/Login";
 import ManageEmployees from "./pages/employees/ManageEmployees";
 import ManageProducts from "./pages/productManagement/ManageProducts";
 import ManageTables from "./pages/tables/ManageTables";
+import NotFound from "./pages/error/NotFound";
 import Orders from "./pages/orders/Orders";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { ROLES } from "./constants/roles";
@@ -17,6 +18,8 @@ import Service from "./pages/service/Service";
 function App() {
   return (
     <Routes>
+      {/* AUTH */}
+
       <Route path="/" element={<AuthLayout />}>
         <Route index element={<Login />} />
         <Route path="/login" element={<Login />} />
@@ -24,7 +27,7 @@ function App() {
         <Route path="/register" element={<Register />} />
       </Route>
 
-      <Route path="/service" element={<Service />} />
+      {/* ADMIN ROUTES */}
 
       <Route element={<AppLayout />}>
         <Route element={<ProtectedRoute roles={[ROLES.ADMIN]} />}>
@@ -35,7 +38,14 @@ function App() {
         </Route>
       </Route>
 
-      <Route path="*" element={<ErrorPage />} />
+      {/* EMPLOYEE ROUTES */}
+
+      <Route path="/service" element={<Service />} />
+
+      {/* ERROR PAGES */}
+
+      <Route path="/forbidden" element={<Forbidden />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }
