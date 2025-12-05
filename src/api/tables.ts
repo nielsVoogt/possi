@@ -11,13 +11,6 @@ import {
 import type { Table } from "../types/table";
 import { db } from "../firebase";
 
-interface AddAndUpdateTableParams {
-  tableId?: string;
-  companyId: string;
-  name: string;
-  capacity: number;
-}
-
 async function fetchTables({
   companyId,
 }: {
@@ -41,16 +34,19 @@ async function fetchTables({
   }
 }
 
-async function addTable({
-  name,
-  capacity,
+async function createTable({
+  table,
   companyId,
-}: AddAndUpdateTableParams): Promise<string> {
+}: {
+  companyId: string;
+  table: Partial<Table>;
+}): Promise<string> {
   try {
     const tableRef = doc(collection(db, "companies", companyId, "tables"));
+
     await setDoc(tableRef, {
-      name,
-      capacity,
+      name: table.name,
+      capacity: table.capacity,
       createdAt: serverTimestamp(),
     });
 
@@ -62,15 +58,19 @@ async function addTable({
 }
 
 async function updateTable({
-  tableId,
-  name,
-  capacity,
   companyId,
-}: AddAndUpdateTableParams): Promise<void> {
+  table,
+}: {
+  companyId: string;
+  table: Partial<Table>;
+}): Promise<void> {
   try {
-    if (!tableId) throw new Error("Table ID is required for update");
+    const { id, name, capacity } = table;
 
-    const tableRef = doc(db, "companies", companyId, "tables", tableId);
+    if (!id) throw new Error("Table ID is required for update");
+
+    const tableRef = doc(db, "companies", companyId, "tables", id);
+
     await updateDoc(tableRef, {
       name,
       capacity,
@@ -101,4 +101,4 @@ async function deleteTable({
   }
 }
 
-export { addTable, updateTable, deleteTable, fetchTables };
+export { createTable, updateTable, deleteTable, fetchTables };

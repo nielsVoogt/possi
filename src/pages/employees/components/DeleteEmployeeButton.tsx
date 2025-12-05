@@ -30,8 +30,7 @@ const DeleteEmployeeButton = ({ employee }: { employee: Employee }) => {
 
         await deleteEmployee({
           companyId: companyData?.id,
-          email: employee.email,
-          employeeId: employee.id,
+          employee: { id: employee.id, email: employee.email },
         });
 
         refetchEmployees();

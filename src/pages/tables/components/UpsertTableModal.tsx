@@ -1,5 +1,5 @@
 import { Button, Modal, NumberInput, TextInput } from "@mantine/core";
-import { addTable, updateTable } from "../../../api/tables";
+import { createTable, updateTable } from "../../../api/tables";
 
 import type { Table } from "../../../types/table";
 import { showNotification } from "@mantine/notifications";
@@ -40,19 +40,23 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
       const { name, capacity } = values;
       if (!companyData || !companyData.id) return;
 
-      const payload = {
-        name,
-        capacity: Number(capacity),
-        companyId: companyData.id,
-      };
-
       if (table && table.id) {
         await updateTable({
-          ...payload,
-          tableId: table.id,
+          companyId: companyData.id,
+          table: {
+            name,
+            capacity: Number(capacity),
+            id: table.id,
+          },
         });
       } else {
-        await addTable(payload);
+        await createTable({
+          companyId: companyData.id,
+          table: {
+            name,
+            capacity: Number(capacity),
+          },
+        });
       }
 
       showNotification({

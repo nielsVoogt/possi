@@ -105,7 +105,7 @@ async function deleteEmployee({
   employee,
 }: {
   companyId: string;
-  employee: Employee;
+  employee: Partial<Employee>;
 }): Promise<void> {
   try {
     const { email, id: employeeId, inviteCode } = employee;
