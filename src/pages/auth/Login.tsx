@@ -1,16 +1,20 @@
 import { Button, LoadingOverlay, TextInput } from "@mantine/core";
+import { replace, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 import AuthContainer from "./components/AuthContainer";
+import { ROLES } from "../../constants/roles";
 import { auth } from "../../firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
+import { useAuth } from "../../context/useAuth";
 import { useForm } from "@mantine/form";
-import { useNavigate } from "react-router-dom";
-import { useState } from "react";
 
 const Login = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
+
+  const { currentEmployee } = useAuth();
 
   const form = useForm({
     mode: "uncontrolled",
@@ -29,22 +33,28 @@ const Login = () => {
       setLoading(true);
       const { email, password } = values;
       await signInWithEmailAndPassword(auth, email, password);
-
-      // @TODO: how to catch user roles and redirect accordingly?
-      // maybe use the authprovider context?
-
-      navigate("/orders");
     } catch {
-      // @TODO: improve error handling
       setError("Username or password is incorrect");
     } finally {
       setLoading(false);
     }
   };
 
+  useEffect(() => {
+    if (currentEmployee) {
+      if (currentEmployee.role === ROLES.SERVICE) {
+        navigate("/service", { replace: true });
+      }
+
+      if (currentEmployee.role === ROLES.ADMIN) {
+        navigate("/orders", { replace: true });
+      }
+    }
+  }, [currentEmployee, navigate]);
+
   return (
     <AuthContainer>
-      <form onSubmit={form.onSubmit(handleSubmit)}>
+      <form onSubmit={form.onSubmit(handleSubmit)} className="relative">
         <LoadingOverlay visible={loading} />
 
         <h1 className="text-2xl font-semibold">Login</h1>

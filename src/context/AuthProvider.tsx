@@ -51,22 +51,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     return <LoadingOverlay visible />;
   }
 
-  // Handle unauthenticated state
-  if (!user) {
-    return (
-      <AuthContext.Provider
-        value={{
-          user: null,
-          loading: false,
-          currentEmployee: null,
-          companyData: null,
-        }}
-      >
-        {children}
-      </AuthContext.Provider>
-    );
-  }
-
   // Handle errors
   if (userQuery.error || companyQuery.error) {
     console.error(userQuery.error ?? companyQuery.error);
