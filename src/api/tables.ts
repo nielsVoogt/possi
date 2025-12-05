@@ -3,6 +3,8 @@ import {
   deleteDoc,
   doc,
   getDocs,
+  orderBy,
+  query,
   serverTimestamp,
   setDoc,
   updateDoc,
@@ -18,7 +20,9 @@ async function fetchTables({
 }): Promise<Table[]> {
   try {
     const tableRef = collection(db, "companies", companyId, "tables");
-    const tableSnap = await getDocs(tableRef);
+    const q = query(tableRef, orderBy("createdAt", "desc"));
+
+    const tableSnap = await getDocs(q);
 
     const tables = tableSnap.docs.map(
       (doc) =>

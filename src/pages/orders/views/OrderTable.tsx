@@ -20,10 +20,7 @@ const OrderTable = ({
   height,
   pageSize,
 }: OrderTableProps) => {
-  // const { ref, height } = useElementSize();
-
   const [page, setPage] = useState(1);
-  // const DEFAULT_PAGE_SIZE = height / 40 > 0 ? Math.floor(height / 40) : 10;
   const start = (page - 1) * pageSize;
   const end = start + pageSize;
 

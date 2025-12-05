@@ -5,6 +5,7 @@ import {
   doc,
   getDoc,
   getDocs,
+  orderBy,
   query,
   serverTimestamp,
   setDoc,
@@ -146,7 +147,8 @@ async function fetchOrdersByYear({
       collection(db, "companies", companyId, "orders"),
       where("createdAt", ">=", start),
       where("createdAt", "<", end),
-      where("totalAmount", ">", 0)
+      where("totalAmount", ">", 0),
+      orderBy("createdAt", "asc")
     );
 
     const ordersSnap = await getDocs(q);
