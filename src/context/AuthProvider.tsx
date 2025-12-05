@@ -47,10 +47,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const isLoading =
     authLoading || userQuery.isLoading || companyQuery.isLoading;
 
-  if (isLoading) {
-    return <LoadingOverlay visible />;
-  }
-
   // Handle errors
   if (userQuery.error || companyQuery.error) {
     console.error(userQuery.error ?? companyQuery.error);
@@ -66,6 +62,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         companyData: companyQuery.data as Company,
       }}
     >
+      <LoadingOverlay visible={isLoading} />
       {children}
     </AuthContext.Provider>
   );

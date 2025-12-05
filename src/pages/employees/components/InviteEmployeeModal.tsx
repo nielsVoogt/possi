@@ -114,9 +114,12 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
                 <Radio
                   value={ROLES.KITCHEN}
                   color="green"
+                  disabled={true}
                   label={
                     <>
-                      <div className="text-sm!">Kitchen personnel</div>
+                      <div className="text-sm!">
+                        Kitchen personnel - In development
+                      </div>
                       <div className="text-xs font-normal! text-white/50">
                         Access to orderline management only
                       </div>

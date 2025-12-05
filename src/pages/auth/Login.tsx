@@ -1,5 +1,4 @@
 import { Button, LoadingOverlay, TextInput } from "@mantine/core";
-import { replace, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import AuthContainer from "./components/AuthContainer";
@@ -8,6 +7,7 @@ import { auth } from "../../firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { useAuth } from "../../context/useAuth";
 import { useForm } from "@mantine/form";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const [loading, setLoading] = useState(false);
@@ -35,9 +35,11 @@ const Login = () => {
       await signInWithEmailAndPassword(auth, email, password);
     } catch {
       setError("Username or password is incorrect");
-    } finally {
       setLoading(false);
     }
+
+    // We don't need to set loading to false here because the useEffect
+    // will redirect the user on successful login
   };
 
   useEffect(() => {
