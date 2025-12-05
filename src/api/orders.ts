@@ -148,7 +148,7 @@ async function fetchOrdersByYear({
       where("createdAt", ">=", start),
       where("createdAt", "<", end),
       where("totalAmount", ">", 0),
-      orderBy("createdAt", "asc")
+      orderBy("createdAt", "desc")
     );
 
     const ordersSnap = await getDocs(q);
@@ -157,7 +157,6 @@ async function fetchOrdersByYear({
       ...doc.data(),
     })) as Order[];
 
-    console.log(orders);
     return orders;
   } catch (error) {
     console.error("Error fetching orders:", error);

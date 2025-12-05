@@ -14,7 +14,7 @@ const OrderDetailsOrderLines = ({
   }
 
   return (
-    <ul className="space-y-4">
+    <ul className="mt-4 space-y-4">
       {Object.entries(groupBy(orderLines, (line) => line.mealCourse)).map(
         ([mealCourse, orderLines]) => (
           <div key={mealCourse} className="mb-5">
