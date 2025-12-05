@@ -7,7 +7,7 @@ import {
   Select,
   TextInput,
 } from "@mantine/core";
-import { addCategory, updateCategory } from "../../../../api/category";
+import { createCategory, updateCategory } from "../../../../api/category";
 import { isNotEmpty, useForm } from "@mantine/form";
 
 import type { Category } from "../../../../types/category";
@@ -69,8 +69,11 @@ const UpsertCategoryModal = ({
         isExistingCategory && category.vatRate !== Number(form.values.vatRate);
 
       if (!isExistingCategory) {
-        const categoryId = await addCategory({
-          ...values,
+        const categoryId = await createCategory({
+          category: {
+            ...values,
+            vatRate: Number(values.vatRate),
+          },
           companyId: companyData.id,
         });
         setActiveCategoryId(categoryId);
@@ -80,9 +83,12 @@ const UpsertCategoryModal = ({
 
       if (!vatRateChanged) {
         await updateCategory({
-          ...values,
+          category: {
+            id: category.id!,
+            ...values,
+            vatRate: Number(values.vatRate),
+          },
           companyId: companyData.id!,
-          categoryId: category.id!,
         });
         refetchAndClose(`Category ${values.name} updated`);
         return;
@@ -107,9 +113,12 @@ const UpsertCategoryModal = ({
         confirmProps: { variant: "primary" },
         onConfirm: async () => {
           await updateCategory({
-            ...values,
+            category: {
+              id: category.id!,
+              ...values,
+              vatRate: Number(values.vatRate),
+            },
             companyId: companyData.id!,
-            categoryId: category.id!,
             updateCategoryProductsVatRate: true,
           });
           refetchProductsByCategory();

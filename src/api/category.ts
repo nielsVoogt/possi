@@ -33,18 +33,12 @@ async function fetchCategories(companyId: string): Promise<Category[]> {
   }
 }
 
-async function addCategory({
-  vatRate,
-  name,
-  color,
+async function createCategory({
+  category,
   companyId,
-  isDrinksCategory,
 }: {
-  vatRate: string;
-  name: string;
-  color: string;
+  category: Partial<Category>;
   companyId: string;
-  isDrinksCategory?: boolean;
 }): Promise<string> {
   try {
     const categoryRef = doc(
@@ -52,10 +46,7 @@ async function addCategory({
     );
 
     await setDoc(categoryRef, {
-      vatRate: Number(vatRate),
-      name,
-      color,
-      isDrinksCategory,
+      ...category,
       createdAt: serverTimestamp(),
       productCount: 0,
     });
@@ -68,23 +59,21 @@ async function addCategory({
 }
 
 async function updateCategory({
-  vatRate,
-  categoryId,
-  name,
-  color,
   companyId,
-  isDrinksCategory,
+  category,
   updateCategoryProductsVatRate,
 }: {
-  vatRate: string;
-  categoryId: string;
-  name: string;
-  color: string;
+  category: Partial<Category>;
   companyId: string;
-  isDrinksCategory?: boolean;
   updateCategoryProductsVatRate?: boolean;
 }): Promise<void> {
   try {
+    const { id: categoryId } = category;
+
+    if (!categoryId) {
+      throw new Error("Category ID is required for update");
+    }
+
     const categoryRef = doc(
       db,
       "companies",
@@ -94,10 +83,7 @@ async function updateCategory({
     );
 
     await updateDoc(categoryRef, {
-      vatRate: Number(vatRate),
-      name,
-      color,
-      isDrinksCategory,
+      ...category,
       updatedAt: serverTimestamp(),
     });
 
@@ -105,11 +91,11 @@ async function updateCategory({
       await updateCategoryProducts({
         companyId,
         categoryId,
-        updateData: { vatRate: Number(vatRate) },
+        updateData: { vatRate: category.vatRate },
       });
     }
 
-    console.log(`Category ${name} added to company ${companyId}`);
+    console.log(`Category ${category.name} updated`);
   } catch (error) {
     console.error("Error updating category:", error);
     throw error;
@@ -139,4 +125,4 @@ async function deleteCategory({
   }
 }
 
-export { addCategory, updateCategory, fetchCategories, deleteCategory };
+export { createCategory, updateCategory, fetchCategories, deleteCategory };
