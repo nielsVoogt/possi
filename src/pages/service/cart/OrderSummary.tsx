@@ -4,7 +4,6 @@ import { Button } from "@mantine/core";
 import type { Order } from "../../../types/order";
 import OrderTotals from "../../../components/orderTotals/OrderTotals";
 import { closeOrder } from "../../../api/orders";
-import { formatPrice } from "../../../utils/formatPrice";
 import { modals } from "@mantine/modals";
 import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../context/useAuth";
