@@ -3,11 +3,11 @@ import {
   Input,
   InputWrapper,
   LoadingOverlay,
-  MantineProvider,
   Modal,
   createTheme,
 } from "@mantine/core";
 
+import { MantineProvider as Mantine } from "@mantine/core";
 import { ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
 import buttonClasses from "./styles/modules/Button.module.css";
@@ -48,15 +48,15 @@ const theme = createTheme({
   },
 });
 
-const Mantine = ({ children }: { children: React.ReactNode }) => {
+const MantineProvider = ({ children }: { children: React.ReactNode }) => {
   return (
-    <MantineProvider theme={theme} defaultColorScheme="dark">
+    <Mantine theme={theme} defaultColorScheme="dark">
       <ModalsProvider>
         <Notifications />
         {children}
       </ModalsProvider>
-    </MantineProvider>
+    </Mantine>
   );
 };
 
-export default Mantine;
+export default MantineProvider;

@@ -75,4 +75,4 @@ const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
   );
 };
 
-export { ServiceProductOrderLineControls };
+export default ServiceProductOrderLineControls;

@@ -65,4 +65,4 @@ const OrderLine = ({ orderLine, onEditOrderLine }: OrderLineProps) => {
   );
 };
 
-export { OrderLine };
+export default OrderLine;

@@ -2,9 +2,9 @@ import { ALLERGENS } from "../../../constants/allergens";
 import type { Allergen } from "../../../types/allergen";
 import { Badge } from "@mantine/core";
 import type { Product } from "../../../types/product";
-import { ServiceProductOrderLineControls } from "./ServiceProductOrderLineControls";
 import { useCategories } from "../../../hooks/useCategories";
 import { useServiceStore } from "../store/serviceStore";
+import ServiceProductOrderLineControls from "./ServiceProductOrderLineControls";
 
 const ProductTile = ({ product }: { product: Product }) => {
   const { getActiveCategoryById } = useCategories();

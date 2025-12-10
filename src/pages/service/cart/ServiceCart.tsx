@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from "motion/react";
 
 import EditOrderLine from "./EditOrderLine";
 import EmptyMessage from "../../../components/emptyMessage/EmptyMessage";
-import { OrderLine } from "./OrderLine";
 import type { OrderLine as OrderLineType } from "../../../types/order";
 import OrderSummary from "./OrderSummary";
 import ScrollableContainer from "../components/ScrollableContainer";
@@ -11,6 +10,7 @@ import { useCartStore } from "../store/cartStore";
 import useOrder from "../hooks/useOrder";
 import { useServiceStore } from "../store/serviceStore";
 import { useState } from "react";
+import OrderLine from "./OrderLine";
 
 const ServiceCart = () => {
   const { selectedTable } = useServiceStore();

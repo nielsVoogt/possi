@@ -17,6 +17,7 @@ import { createCompany } from "../../api/company";
 import { createEmployee } from "../../api/employees";
 import { createUser } from "../../api/user";
 import { fillTemplate } from "../../emails/utils/fillTemplate";
+import { showNotification } from "@mantine/notifications";
 import { useDisclosure } from "@mantine/hooks";
 import { useState } from "react";
 import welcomeAdminEmailTemplate from "../../emails/html/welcome-admin.html?raw";
@@ -32,11 +33,11 @@ const Register = () => {
   const form = useForm({
     mode: "uncontrolled",
     initialValues: {
-      email: "",
-      password: "",
-      companyName: "",
-      name: "",
       termsOfService: false,
+      companyName: "",
+      password: "",
+      email: "",
+      name: "",
     },
 
     validate: {
@@ -88,8 +89,12 @@ const Register = () => {
 
       setCompanyCreated(true);
     } catch (err) {
-      // @TODO: improve error handling
-      console.error(err);
+      console.error("Error registering company", err);
+      showNotification({
+        title: "Registration failed",
+        message:
+          "An error occurred during registration. Please try again later or contact us.",
+      });
     } finally {
       setLoading(false);
     }
