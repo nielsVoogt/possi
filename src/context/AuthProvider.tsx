@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AuthContext } from "./AuthContext";
 import type { Company } from "../types/company";
 import type { Employee } from "../types/employee";
+import ErrorPage from "../pages/error/ErrorPage";
 import { LoadingOverlay } from "@mantine/core";
 import { auth } from "../firebase";
 import { fetchCompanyData } from "../api/company";
@@ -54,7 +55,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   // Handle errors
   if (userQuery.error || companyQuery.error) {
     console.error(userQuery.error ?? companyQuery.error);
-    return <p>Error loading account data.</p>;
+    return (
+      <ErrorPage
+        title="Something went wrong"
+        message="There was a error loading account data."
+      />
+    );
   }
 
   return (
