@@ -1,5 +1,4 @@
-import { Paper, Text } from "@mantine/core";
-
+import { Paper } from "@mantine/core";
 import { formatPrice } from "../../../utils/formatPrice";
 
 interface OrderChartTooltipProps {
@@ -12,11 +11,9 @@ function OrderChartTooltip({ label, payload }: OrderChartTooltipProps) {
 
   return (
     <Paper px="md" py="sm" withBorder shadow="md" radius="md">
-      <Text fw={500} mb={5}>
-        {label}
-      </Text>
-      {payload.map((item) => (
-        <div key={item.month} className="text-sm">
+      <p className="font-semibold">{label}</p>
+      {payload.map((item, index) => (
+        <div key={item.month + index} className="text-sm">
           Revenue: {formatPrice(item.value)}
         </div>
       ))}

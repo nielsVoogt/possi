@@ -1,10 +1,10 @@
 import * as Sentry from "@sentry/react";
 
 const SentryProvider = ({ children }: { children: React.ReactNode }) => {
-  if (process.env.NODE_ENV === "production") {
+  if (import.meta.env.PROD) {
     Sentry.init({
-      dsn: process.env.REACT_APP_SENTRY_DSN,
-      environment: process.env.NODE_ENV,
+      dsn: import.meta.env.VITE_SENTRY_DSN,
+      environment: import.meta.env.MODE,
       sendDefaultPii: true,
       integrations: [Sentry.consoleLoggingIntegration({ levels: ["error"] })],
     });
