@@ -22,6 +22,9 @@ Sentry.init({
   integrations: [Sentry.consoleLoggingIntegration({ levels: ["error"] })],
 });
 
+console.log("Sentry DSN", import.meta.env.VITE_SENTRY_DSN);
+console.log("Sentry", Sentry);
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Mantine>
