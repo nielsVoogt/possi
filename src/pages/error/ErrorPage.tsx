@@ -4,8 +4,8 @@ import Logo from "../../components/logo/Logo";
 import { SearchX } from "lucide-react";
 
 interface ErrorLayoutProps {
-  title: string;
-  message: string;
+  title?: string;
+  message?: string;
 }
 
 const ErrorPage = ({ title, message }: ErrorLayoutProps) => {
@@ -16,8 +16,12 @@ const ErrorPage = ({ title, message }: ErrorLayoutProps) => {
         <Logo className="mx-auto" />
 
         <div className="text-center my-15">
-          <h1 className="mb-2 text-xl font-bold">{title}</h1>
-          <p>{message}</p>
+          <h1 className="mb-2 text-xl font-bold">
+            {title ?? "An error occurred"}
+          </h1>
+          <p>
+            {message ?? "Our team has been notified and is working on a fix."}
+          </p>
         </div>
         <Button variant="primary" size="md">
           <Link to="/">Go back</Link>
