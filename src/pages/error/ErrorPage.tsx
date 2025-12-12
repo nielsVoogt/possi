@@ -1,4 +1,3 @@
-import { AuthProvider } from "../../context/AuthProvider";
 import { Button } from "@mantine/core";
 import Logo from "../../components/logo/Logo";
 import { SearchX } from "lucide-react";
