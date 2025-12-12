@@ -7,7 +7,7 @@ import { useCategories } from "../../../../hooks/useCategories";
 const Categories = () => {
   const { categories, isLoading } = useCategories();
   return (
-    <div className="p-6">
+    <div className="p-5">
       {isLoading && <LoadingOverlay />}
 
       {categories?.length === 0 && (

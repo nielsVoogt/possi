@@ -14,6 +14,13 @@ const sendInviteEmail = async ({
   userName,
   companyName,
 }: SendInviteEmailParams) => {
+  if (import.meta.env.MODE === "development") {
+    console.log(
+      `DEV MODE: Sending invite email to ${to} with invite code ${inviteCode}`
+    );
+    return;
+  }
+
   await fetch(import.meta.env.VITE_API_URL + "send-email", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

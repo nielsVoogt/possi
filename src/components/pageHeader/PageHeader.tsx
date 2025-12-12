@@ -6,7 +6,7 @@ interface PageHeaderProps {
 
 const PageHeader = ({ children, title, subtitle }: PageHeaderProps) => {
   return (
-    <header className="flex items-center justify-between h-24 p-6 border-b border-white/20">
+    <header className="flex items-center justify-between h-24 p-5 border-b border-white/20">
       <div>
         <h1 className="text-2xl font-semibold">{title}</h1>
         {subtitle && <h2 className="text-base">{subtitle}</h2>}

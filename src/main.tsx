@@ -5,7 +5,6 @@ import * as Sentry from "@sentry/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import App from "./App.tsx";
-import { AuthProvider } from "./context/AuthProvider.tsx";
 import { BrowserRouter } from "react-router-dom";
 import ErrorPage from "./pages/error/ErrorPage.tsx";
 import Mantine from "./Mantine.tsx";
@@ -28,9 +27,7 @@ createRoot(document.getElementById("root")!).render(
       <Sentry.ErrorBoundary fallback={<ErrorPage />}>
         <BrowserRouter>
           <QueryClientProvider client={queryClient}>
-            <AuthProvider>
-              <App />
-            </AuthProvider>
+            <App />
             <ReactQueryDevtools initialIsOpen={false} />
           </QueryClientProvider>
         </BrowserRouter>

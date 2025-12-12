@@ -41,7 +41,7 @@ const Orders = () => {
       <PageHeader title="Orders" subtitle="View and manage your orders" />
 
       <div className="flex flex-col h-[calc(100vh-96px)]">
-        <div className="flex items-center justify-between p-6 border-b border-b-white/20">
+        <div className="flex items-center justify-between p-5 border-b border-b-white/20">
           <SearchField
             placeholder="Search orders..."
             setSearchTerm={setSearchTerm}

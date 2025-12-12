@@ -1,4 +1,5 @@
 import { auth, db } from "../firebase";
+import { createUserWithEmailAndPassword, signOut } from "firebase/auth";
 import {
   deleteDoc,
   doc,
@@ -12,7 +13,6 @@ import type { Company } from "../types/company";
 import type { Role } from "../types/role";
 import { createEmployee } from "./employees";
 import { createUser } from "./user";
-import { createUserWithEmailAndPassword } from "firebase/auth";
 
 async function createInvite({
   company,
@@ -45,12 +45,7 @@ async function createInvite({
     });
 
     await setDoc(inviteRef, {
-      name,
-      email,
-      company: {
-        id: company.id,
-        name: company.companyName,
-      },
+      companyId: company.id,
       employeeId,
       createdAt: serverTimestamp(),
     });
@@ -81,12 +76,7 @@ async function signUpWithInvite({
       throw new Error("Invalid or expired invite code");
     }
 
-    // Not sure if this is necessary since the inviteCode is unique
-    if (inviteSnap.data().email !== email) {
-      throw new Error("Invite email does not match");
-    }
-
-    const { employeeId, company, name } = inviteSnap.data();
+    const { employeeId, companyId } = inviteSnap.data();
 
     const userCred = await createUserWithEmailAndPassword(
       auth,
@@ -94,8 +84,9 @@ async function signUpWithInvite({
       password
     );
 
+    // USER IS NOW AUTHENTICATED
+
     const userId = userCred.user.uid;
-    const companyId = company.id;
 
     await createUser({ companyId, userId });
 
@@ -112,9 +103,18 @@ async function signUpWithInvite({
       inviteCode: "",
     });
 
-    await deleteDoc(inviteRef);
+    const employeeSnap = await getDoc(employeeRef);
 
-    return { userName: name, companyName: company.name };
+    const companyRef = doc(db, "companies", companyId);
+    const companySnap = await getDoc(companyRef);
+
+    await deleteDoc(inviteRef);
+    await signOut(auth);
+
+    return {
+      userName: employeeSnap.data()?.name,
+      companyName: companySnap.data()?.name,
+    };
   } catch (error) {
     console.error("Error signUpWithInvite:", error);
     throw error;

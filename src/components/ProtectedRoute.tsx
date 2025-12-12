@@ -10,13 +10,17 @@ interface ProtectedRouteProps {
 }
 
 const ProtectedRoute = ({ roles, children }: ProtectedRouteProps) => {
-  const { user, currentEmployee } = useAuth();
+  const { user, currentEmployee, loading } = useAuth();
 
-  if (!user) {
+  if (!user && !loading) {
     return <Navigate to="/login" replace />;
   }
 
-  if (roles && !roles.some((role) => currentEmployee?.role?.includes(role))) {
+  if (
+    roles &&
+    !roles.some((role) => currentEmployee?.role?.includes(role)) &&
+    !loading
+  ) {
     console.log("Access denied: insufficient permissions");
     return <Navigate to="/forbidden" replace />;
   }

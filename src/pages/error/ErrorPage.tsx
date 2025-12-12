@@ -1,7 +1,8 @@
+import { AuthProvider } from "../../context/AuthProvider";
 import { Button } from "@mantine/core";
-import { Link } from "react-router-dom";
 import Logo from "../../components/logo/Logo";
 import { SearchX } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 interface ErrorLayoutProps {
   title?: string;
@@ -9,6 +10,8 @@ interface ErrorLayoutProps {
 }
 
 const ErrorPage = ({ title, message }: ErrorLayoutProps) => {
+  const navigate = useNavigate();
+
   return (
     <div className="flex flex-col min-h-screen p-4 pt-32 bg-black">
       <div className="flex flex-col items-center">
@@ -23,8 +26,8 @@ const ErrorPage = ({ title, message }: ErrorLayoutProps) => {
             {message ?? "Our team has been notified and is working on a fix."}
           </p>
         </div>
-        <Button variant="primary" size="md">
-          <Link to="/">Go back</Link>
+        <Button variant="primary" size="md" onClick={() => navigate(-1)}>
+          Go back
         </Button>
       </div>
     </div>

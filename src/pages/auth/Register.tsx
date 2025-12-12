@@ -72,20 +72,22 @@ const Register = () => {
       // Sign out the user after registration
       await signOut(auth);
 
-      await fetch(import.meta.env.VITE_API_URL + "send-email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: "Possi <support@nielsvoogt.nl>",
-          to: email,
-          subject: "Welcome to Possi!",
-          html: fillTemplate(welcomeAdminEmailTemplate, {
-            userName: name,
-            companyName,
-            timestamp: new Date().toLocaleString("nl-NL"),
+      if (import.meta.env.MODE !== "development") {
+        await fetch(import.meta.env.VITE_API_URL + "send-email", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            from: "Possi <support@nielsvoogt.nl>",
+            to: email,
+            subject: "Welcome to Possi!",
+            html: fillTemplate(welcomeAdminEmailTemplate, {
+              userName: name,
+              companyName,
+              timestamp: new Date().toLocaleString("nl-NL"),
+            }),
           }),
-        }),
-      });
+        });
+      }
 
       setCompanyCreated(true);
     } catch (err) {

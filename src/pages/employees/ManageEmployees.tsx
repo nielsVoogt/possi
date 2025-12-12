@@ -22,8 +22,7 @@ const ManageEmployees = () => {
         </Button>
       </PageHeader>
 
-      {/* {JSON.stringify(import.meta.env.DEV)} */}
-      <div className="flex items-center justify-between p-6 border-b border-b-white/20">
+      <div className="flex items-center justify-between p-5 border-b border-b-white/20">
         <SearchField
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
@@ -35,7 +34,7 @@ const ManageEmployees = () => {
         />
       </div>
 
-      <div className="p-6">
+      <div className="p-5">
         <Employees
           searchTerm={searchTerm}
           localStorageKey={LOCALSTORAGE_KEYS.EMPLOYEES}

@@ -30,6 +30,7 @@ const ResendInviteEmailButton = ({ employee }: { employee: Employee }) => {
           if (!employee.inviteCode) {
             throw new Error("Employee does not have an invite code");
           }
+
           await sendInviteEmail({
             to: employee.email,
             inviteCode: employee.inviteCode,

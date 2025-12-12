@@ -39,7 +39,7 @@ const ProductManagement = () => {
 
   return (
     <div className="flex flex-col">
-      <div className="flex items-center justify-between p-6 border-b border-b-white/30">
+      <div className="flex items-center justify-between p-5 border-b border-b-white/30">
         {!activeCategory ? (
           <div className="absolute leading-none">
             <h1 className="text-lg font-medium">Products</h1>
@@ -80,7 +80,7 @@ const ProductManagement = () => {
           type="always"
           h="100%"
         >
-          <div className="p-6 ">
+          <div className="p-5">
             <Products searchTerm={searchTerm} />
           </div>
         </ScrollArea>

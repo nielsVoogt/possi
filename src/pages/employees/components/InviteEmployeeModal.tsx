@@ -72,7 +72,12 @@ const InviteEmployeeModal = ({ opened, close }: InviteEmployeeModalProps) => {
 
   return (
     <>
-      <Modal opened={opened} onClose={close} title="Add employee" size={"sm"}>
+      <Modal
+        opened={opened}
+        onClose={handleClose}
+        title="Add employee"
+        size={"sm"}
+      >
         <LoadingOverlay visible={loading} />
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <p className="mb-4 text-sm text-gray-300">

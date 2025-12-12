@@ -37,7 +37,7 @@ const ManageTables = () => {
         </Button>
       </PageHeader>
 
-      <div className="flex items-center justify-between p-6 border-b border-b-white/20">
+      <div className="flex items-center justify-between p-5 border-b border-b-white/20">
         <SearchField
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
@@ -49,7 +49,7 @@ const ManageTables = () => {
         />
       </div>
 
-      <div className="p-6">
+      <div className="p-5">
         <Tables
           searchTerm={searchTerm}
           localStorageKey={LOCALSTORAGE_KEYS.TABLES}

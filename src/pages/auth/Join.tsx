@@ -47,20 +47,22 @@ const Join = () => {
         inviteCode,
       });
 
-      await fetch(import.meta.env.VITE_API_URL + "send-email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: "Possi <support@nielsvoogt.nl>",
-          to: email,
-          subject: `You've joined ${companyName} on Possi`,
-          html: fillTemplate(welcomeEmployeeEmailTemplate, {
-            userName,
-            companyName,
-            timestamp: new Date().toLocaleString("nl-NL"),
+      if (import.meta.env.MODE !== "development") {
+        await fetch(import.meta.env.VITE_API_URL + "send-email", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            from: "Possi <support@nielsvoogt.nl>",
+            to: email,
+            subject: `You've joined ${companyName} on Possi`,
+            html: fillTemplate(welcomeEmployeeEmailTemplate, {
+              userName,
+              companyName,
+              timestamp: new Date().toLocaleString("nl-NL"),
+            }),
           }),
-        }),
-      });
+        });
+      }
 
       setJoined(true);
     } catch (err) {

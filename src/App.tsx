@@ -1,7 +1,8 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 import AppLayout from "./components/layout/AppLayout";
 import AuthLayout from "./components/layout/AuthLayout";
+import { AuthProvider } from "./context/AuthProvider";
 import Forbidden from "./pages/error/Forbidden";
 import Join from "./pages/auth/Join";
 import Login from "./pages/auth/Login";
@@ -20,9 +21,16 @@ function App() {
     <Routes>
       {/* AUTH */}
 
-      <Route path="/" element={<AuthLayout />}>
-        <Route index element={<Login />} />
-        <Route path="/login" element={<Login />} />
+      <Route element={<AuthLayout />}>
+        <Route index element={<Navigate to="/login" replace />} />
+        <Route
+          path="/login"
+          element={
+            <AuthProvider>
+              <Login />
+            </AuthProvider>
+          }
+        />
         <Route path="/join/:inviteCode" element={<Join />} />
         <Route path="/register" element={<Register />} />
       </Route>
@@ -40,7 +48,14 @@ function App() {
 
       {/* EMPLOYEE ROUTES */}
 
-      <Route path="/service" element={<Service />} />
+      <Route
+        path="/service"
+        element={
+          <AuthProvider>
+            <Service />
+          </AuthProvider>
+        }
+      />
 
       {/* ERROR PAGES */}
 

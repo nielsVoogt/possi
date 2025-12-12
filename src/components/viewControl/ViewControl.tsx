@@ -33,7 +33,9 @@ const ViewControl = ({
     <SegmentedControl
       value={viewPreference}
       h={36}
-      classNames={{ label: "h-full flex items-center justify-center" }}
+      classNames={{
+        label: "h-full flex items-center justify-center",
+      }}
       onChange={(value: string) =>
         handleChange(value as unknown as ViewPreference)
       }

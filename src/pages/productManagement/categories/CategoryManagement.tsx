@@ -29,7 +29,7 @@ const CategoryManagement = () => {
   return (
     <>
       <div className="flex flex-col border-r border-r-white/30">
-        <div className="flex items-center justify-between p-6 border-b border-b-white/30">
+        <div className="flex items-center justify-between p-5 border-b border-b-white/30">
           <h1 className="text-lg font-medium">Categories</h1>
           <Button
             variant="primary"
