@@ -14,6 +14,7 @@ import Orders from "./pages/orders/Orders";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { ROLES } from "./constants/roles";
 import Register from "./pages/auth/Register";
+import Seed from "./pages/seed/Seed";
 import Service from "./pages/service/Service";
 
 function App() {
@@ -43,6 +44,9 @@ function App() {
           <Route path="/tables" element={<ManageTables />} />
           <Route path="/products" element={<ManageProducts />} />
           <Route path="/employees" element={<ManageEmployees />} />
+
+          {/* I JUST USED THIS VIEW TO SEED DATA FOR THE DEMO */}
+          <Route path="/seed" element={<Seed />} />
         </Route>
       </Route>
 

@@ -19,3 +19,5 @@ emulator-data
 .env.*
 
 firebase-export-*
+
+demo-credentials.md
