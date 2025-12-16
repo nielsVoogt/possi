@@ -1,4 +1,4 @@
-const burgers = [
+export const burgers = [
   {
     name: "Classic Cheeseburger",
     description: "Beef patty, cheddar cheese, lettuce, tomato",
@@ -71,7 +71,7 @@ const burgers = [
   },
 ];
 
-const pizzas = [
+export const pizzas = [
   {
     name: "Margherita",
     description: "Tomato sauce, fresh mozzarella, basil",
@@ -158,7 +158,7 @@ const pizzas = [
   },
 ];
 
-const pasta = [
+export const pasta = [
   {
     name: "Spaghetti Bolognese",
     description: "Rich tomato beef ragu",
@@ -224,7 +224,7 @@ const pasta = [
   },
 ];
 
-const seafood = [
+export const seafood = [
   {
     name: "Grilled Salmon",
     description: "Herb butter glaze",
@@ -297,7 +297,7 @@ const seafood = [
   },
 ];
 
-const wrapsAndBowls = [
+export const wrapsAndBowls = [
   {
     name: "Chicken Caesar Wrap",
     description: "Grilled chicken, parmesan, Caesar dressing",
@@ -356,7 +356,7 @@ const wrapsAndBowls = [
   },
 ];
 
-const mains = [
+export const classics = [
   {
     name: "Grilled Chicken Breast",
     description: "Herb-marinated chicken with seasonal vegetables",
@@ -429,7 +429,7 @@ const mains = [
   },
 ];
 
-const cocktails = [
+export const cocktails = [
   {
     name: "Mojito",
     description: "White rum, lime, mint, soda",
@@ -481,7 +481,7 @@ const cocktails = [
   },
 ];
 
-const beers = [
+export const beers = [
   {
     name: "Lager",
     description: "Crisp and refreshing, 5%",
@@ -526,7 +526,7 @@ const beers = [
   },
 ];
 
-const coffeesAndTeas = [
+export const coffeesAndTeas = [
   {
     name: "Espresso",
     description: "Single shot of espresso",
@@ -599,7 +599,7 @@ const coffeesAndTeas = [
   },
 ];
 
-const softDrinks = [
+export const softDrinks = [
   {
     name: "Cola",
     description: "Classic cola, chilled",
@@ -649,17 +649,4 @@ const softDrinks = [
     price: "269", // ~€3.25
     isOrderable: true,
   },
-];
-
-export const seedCategories = [
-  beers,
-  burgers,
-  cocktails,
-  coffeesAndTeas,
-  mains,
-  pasta,
-  pizzas,
-  seafood,
-  softDrinks,
-  wrapsAndBowls,
 ];

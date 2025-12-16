@@ -1,7 +1,18 @@
 import { Button, Input, LoadingOverlay, Select } from "@mantine/core";
+import {
+  beers,
+  burgers,
+  classics,
+  cocktails,
+  coffeesAndTeas,
+  pasta,
+  pizzas,
+  seafood,
+  softDrinks,
+  wrapsAndBowls,
+} from "./data/seed";
 
 import { addProduct } from "../../api/products";
-import { seedCategories } from "./data/seed";
 import { useAuth } from "../../context/useAuth";
 import { useState } from "react";
 
@@ -47,13 +58,7 @@ const Seed = () => {
   return (
     <div className="flex gap-2">
       <LoadingOverlay visible={loading} />
-      <Select
-        data={seedCategories.map((category, i) => ({
-          label: `${seedCategories[i]}`,
-          value: JSON.stringify(category),
-        }))}
-        onChange={handleCategorySelect}
-      />
+      <Select data={data} onChange={handleCategorySelect} />
 
       <Input
         type="text"
@@ -73,5 +78,18 @@ const Seed = () => {
     </div>
   );
 };
+
+const data = [
+  { label: "Beers", value: JSON.stringify(beers) },
+  { label: "Burgers", value: JSON.stringify(burgers) },
+  { label: "Cocktails", value: JSON.stringify(cocktails) },
+  { label: "Coffees and Teas", value: JSON.stringify(coffeesAndTeas) },
+  { label: "Classics", value: JSON.stringify(classics) },
+  { label: "Pasta", value: JSON.stringify(pasta) },
+  { label: "Pizzas", value: JSON.stringify(pizzas) },
+  { label: "Seafood", value: JSON.stringify(seafood) },
+  { label: "Soft Drinks", value: JSON.stringify(softDrinks) },
+  { label: "Wraps and Bowls", value: JSON.stringify(wrapsAndBowls) },
+];
 
 export default Seed;
