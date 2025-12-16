@@ -11,10 +11,6 @@ const useProductsByCategory = () => {
     queryKey: ["products", activeCategoryId],
     queryFn: () => fetchProductsByCategory(companyData!.id!, activeCategoryId!),
     enabled: !!companyData?.id && !!activeCategoryId,
-    staleTime: Infinity, // data never considered stale
-    gcTime: Infinity, // keep in cache indefinitely (until page reload)
-    refetchOnMount: false,
-    refetchOnWindowFocus: false,
   });
 };
 

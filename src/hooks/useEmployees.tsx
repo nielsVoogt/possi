@@ -10,9 +10,5 @@ export function useEmployees() {
     queryKey: ["employees", companyId],
     queryFn: () => fetchEmployees({ companyId: companyId! }),
     enabled: !!companyId,
-    staleTime: Infinity, // data never considered stale
-    gcTime: Infinity, // keep in cache indefinitely (until page reload)
-    refetchOnMount: false,
-    refetchOnWindowFocus: false,
   });
 }

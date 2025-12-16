@@ -14,10 +14,6 @@ export function useCategories() {
     queryKey: ["categories", companyId],
     queryFn: () => fetchCategories(companyId!),
     enabled: !!companyId,
-    staleTime: Infinity, // data never considered stale
-    gcTime: Infinity, // keep in cache indefinitely (until page reload)
-    refetchOnMount: false,
-    refetchOnWindowFocus: false,
   });
 
   function getActiveCategoryById(categoryId: string) {
