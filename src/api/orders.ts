@@ -9,7 +9,6 @@ import {
   serverTimestamp,
   setDoc,
   updateDoc,
-  where,
 } from "firebase/firestore";
 
 import ORDER_STATUS from "../constants/orderStatus";
@@ -77,9 +76,9 @@ async function closeOrder({
     const orderId = order.id;
 
     const orderRef = doc(db, "companies", companyId, "orders", orderId);
-    const orderRef = doc(db, "companies", companyId, "tables", tableId);
+    const tableRef = doc(db, "companies", companyId, "tables", tableId);
 
-    await updateDoc(orderRef, {
+    await updateDoc(tableRef, {
       orderId: null,
     });
 
@@ -164,11 +163,11 @@ async function deleteOrder({
 }): Promise<void> {
   try {
     const orderRef = doc(db, "companies", companyId, "orders", orderId);
-    const orderRef = doc(db, "companies", companyId, "tables", tableId);
+    const tableRef = doc(db, "companies", companyId, "tables", tableId);
 
     await deleteDoc(orderRef);
 
-    await updateDoc(orderRef, {
+    await updateDoc(tableRef, {
       orderId: null,
     });
   } catch (error) {
