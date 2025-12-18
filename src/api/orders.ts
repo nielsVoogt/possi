@@ -1,5 +1,4 @@
 import {
-  Timestamp,
   collection,
   deleteDoc,
   doc,
@@ -86,7 +85,7 @@ async function closeOrder({
 
     await updateDoc(orderRef, {
       ...order,
-      orderStatus: ORDER_STATUS.CLOSED,
+      status: ORDER_STATUS.CLOSED,
       updatedAt: serverTimestamp(),
     });
   } catch (error) {
@@ -132,21 +131,14 @@ async function createInitialOrder({
   }
 }
 
-async function fetchOrdersByYear({
+async function fetchOrders({
   companyId,
-  year,
 }: {
   companyId: string;
-  year: string;
 }): Promise<Order[]> {
   try {
-    const start = Timestamp.fromDate(new Date(Number(year), 0, 1));
-    const end = Timestamp.fromDate(new Date(Number(year) + 1, 0, 1));
-
     const q = query(
       collection(db, "companies", companyId, "orders"),
-      where("createdAt", ">=", start),
-      where("createdAt", "<", end),
       where("totalAmount", ">", 0),
       orderBy("createdAt", "desc")
     );
@@ -189,7 +181,7 @@ async function deleteOrder({
 }
 
 export {
-  fetchOrdersByYear,
+  fetchOrders,
   fetchOrder,
   createInitialOrder,
   updateOrder,

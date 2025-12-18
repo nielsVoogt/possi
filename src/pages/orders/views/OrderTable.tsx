@@ -58,11 +58,11 @@ const OrderTable = ({
       render: (order: Order) => `${formatPrice(order.totalAmount)}`,
     },
     {
-      accessor: "createdAt",
-      title: "Created At",
+      accessor: "updatedAt",
+      title: "Updated At",
       width: "14%",
       render: (order: Order) => (
-        <>{order.createdAt && formatFirestoreDate(order.createdAt)}</>
+        <>{order.updatedAt && formatFirestoreDate(order.updatedAt)}</>
       ),
     },
     {

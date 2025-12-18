@@ -13,8 +13,12 @@ import useOrders from "./hooks/useOrders";
 
 const Orders = () => {
   const [searchTerm, setSearchTerm] = useState<string>("");
-  const { orders, isLoading, selectedYear, setSelectedYear } = useOrders();
+  const { orders, isLoading } = useOrders();
+
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [selectedYear, setSelectedYear] = useState<string>(
+    new Date().getFullYear().toString()
+  );
 
   const [opened, { open, close }] = useDisclosure(false);
 
@@ -29,12 +33,20 @@ const Orders = () => {
     close();
   };
 
+  const ordersByYear = orders?.filter((order) => {
+    if (!order.updatedAt) return false;
+    const updatedAtYear = new Date(
+      (order.updatedAt.seconds || 0) * 1000
+    ).getFullYear();
+    return updatedAtYear.toString() === selectedYear;
+  });
+
   const filteredOrders =
     orders && searchTerm
-      ? matchSorter(orders, searchTerm, {
+      ? matchSorter(ordersByYear ?? [], searchTerm, {
           keys: ["table.name", "status"],
         })
-      : orders || [];
+      : ordersByYear || [];
 
   return (
     <>
@@ -61,9 +73,7 @@ const Orders = () => {
             <LoadingOverlay visible={isLoading} />
           ) : (
             <div className="grid grid-rows-[200px_1fr] gap-5 p-5 flex-1 h-full">
-              {orders && orders.length > 0 && (
-                <OrderChart orders={orders} selectedYear={selectedYear} />
-              )}
+              <OrderChart orders={orders ?? []} selectedYear={selectedYear} />
 
               <OrderTableWrapper
                 filteredOrders={filteredOrders}

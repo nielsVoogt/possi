@@ -19,19 +19,19 @@ const OrderChart = ({ orders }: OrderChartProps) => {
           initialDimension={{ height: 150, width: 0 }} // <--- This is sooo weird but necessary to prevent widht/height errors from recharts
         >
           <LineChart
-            className="border-0!"
-            h={150}
+            series={[{ name: "totalAmount", color: "violet.6" }]}
             lineChartProps={{ responsive: true, height: 150 }}
+            className="border-0!"
+            curveType="linear"
             data={chartData}
             dataKey="month"
             tickLine="y"
-            series={[{ name: "totalAmount", color: "violet.6" }]}
-            curveType="linear"
+            h={150}
             tooltipProps={{
               content: ({ label, payload }) => (
                 <OrderChartTooltip
-                  label={label}
                   payload={payload}
+                  label={label}
                   key={label}
                 />
               ),
