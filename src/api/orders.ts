@@ -77,9 +77,9 @@ async function closeOrder({
     const orderId = order.id;
 
     const orderRef = doc(db, "companies", companyId, "orders", orderId);
-    const tableRef = doc(db, "companies", companyId, "tables", tableId);
+    const orderRef = doc(db, "companies", companyId, "tables", tableId);
 
-    await updateDoc(tableRef, {
+    await updateDoc(orderRef, {
       orderId: null,
     });
 
@@ -137,11 +137,8 @@ async function fetchOrders({
   companyId: string;
 }): Promise<Order[]> {
   try {
-    const q = query(
-      collection(db, "companies", companyId, "orders"),
-      where("totalAmount", ">", 0),
-      orderBy("createdAt", "desc")
-    );
+    const orderRef = collection(db, "companies", companyId, "tables");
+    const q = query(orderRef, orderBy("createdAt", "desc"));
 
     const ordersSnap = await getDocs(q);
     const orders = ordersSnap.docs.map((doc) => ({
@@ -167,11 +164,11 @@ async function deleteOrder({
 }): Promise<void> {
   try {
     const orderRef = doc(db, "companies", companyId, "orders", orderId);
-    const tableRef = doc(db, "companies", companyId, "tables", tableId);
+    const orderRef = doc(db, "companies", companyId, "tables", tableId);
 
     await deleteDoc(orderRef);
 
-    await updateDoc(tableRef, {
+    await updateDoc(orderRef, {
       orderId: null,
     });
   } catch (error) {
