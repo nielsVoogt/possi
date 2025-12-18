@@ -45,8 +45,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     companyQuery.data?.employees?.find((emp) => emp.userId === user?.uid) ??
     null;
 
-  const isLoading =
-    authLoading || userQuery.isLoading || companyQuery.isLoading;
+  const fetchingData = userQuery.isLoading || companyQuery.isLoading;
 
   // Handle errors
   if (userQuery.error || companyQuery.error) {
@@ -59,16 +58,20 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     );
   }
 
+  if (authLoading) {
+    return <LoadingOverlay visible={true} />;
+  }
+
   return (
     <AuthContext.Provider
       value={{
         user: user ?? null,
-        loading: isLoading,
+        loading: authLoading || fetchingData,
         currentEmployee: currentEmployee ?? null,
         companyData: (companyQuery.data as Company) ?? null,
       }}
     >
-      <LoadingOverlay visible={isLoading} />
+      <LoadingOverlay visible={authLoading || fetchingData} />
       {children}
     </AuthContext.Provider>
   );
