@@ -37,30 +37,32 @@ const ManageTables = () => {
         </Button>
       </PageHeader>
 
-      <div className="flex items-center justify-between p-5 border-b border-b-white/20">
-        <SearchField
-          searchTerm={searchTerm}
-          setSearchTerm={setSearchTerm}
-          placeholder="Search tables..."
-        />
-        <ViewControl
-          localStorageKey={LOCALSTORAGE_KEYS.TABLES}
-          setPreferredView={setPreferredView}
-        />
-      </div>
+      <div className="flex flex-col h-[calc(100vh-96px)]">
+        <div className="flex items-center justify-between p-5 border-b border-b-white/20">
+          <SearchField
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+            placeholder="Search tables..."
+          />
+          <ViewControl
+            localStorageKey={LOCALSTORAGE_KEYS.TABLES}
+            setPreferredView={setPreferredView}
+          />
+        </div>
 
-      <div className="p-5">
-        <Tables
-          searchTerm={searchTerm}
-          localStorageKey={LOCALSTORAGE_KEYS.TABLES}
-          setSelectedTable={setSelectedTable}
-        />
+        <div className="relative flex-1">
+          <Tables
+            searchTerm={searchTerm}
+            localStorageKey={LOCALSTORAGE_KEYS.TABLES}
+            setSelectedTable={setSelectedTable}
+          />
 
-        <UpsertTableModal
-          opened={opened}
-          close={closeUpsertTableModal}
-          table={selectedTable}
-        />
+          <UpsertTableModal
+            opened={opened}
+            close={closeUpsertTableModal}
+            table={selectedTable}
+          />
+        </div>
       </div>
     </>
   );

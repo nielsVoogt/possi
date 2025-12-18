@@ -650,3 +650,62 @@ export const softDrinks = [
     isOrderable: true,
   },
 ];
+
+export const tables = [
+  // Window tables
+  { name: "Table 1", capacity: "2", location: "Window" },
+  { name: "Table 2", capacity: "2", location: "Window" },
+  { name: "Table 3", capacity: "4", location: "Window" },
+  { name: "Table 4", capacity: "4", location: "Window" },
+
+  // Main floor – small
+  { name: "Table 5", capacity: "2", location: "Main Floor" },
+  { name: "Table 6", capacity: "2", location: "Main Floor" },
+  { name: "Table 7", capacity: "2", location: "Main Floor" },
+  { name: "Table 8", capacity: "2", location: "Main Floor" },
+
+  // Main floor – medium
+  { name: "Table 9", capacity: "4", location: "Main Floor" },
+  { name: "Table 10", capacity: "4", location: "Main Floor" },
+  { name: "Table 11", capacity: "4", location: "Main Floor" },
+  { name: "Table 12", capacity: "4", location: "Main Floor" },
+
+  // Main floor – large
+  { name: "Table 13", capacity: "6", location: "Main Floor" },
+  { name: "Table 14", capacity: "6", location: "Main Floor" },
+  { name: "Table 15", capacity: "8", location: "Main Floor" },
+
+  // Bar seating
+  { name: "Bar 1", capacity: "1", location: "Bar" },
+  { name: "Bar 2", capacity: "1", location: "Bar" },
+  { name: "Bar 3", capacity: "1", location: "Bar" },
+  { name: "Bar 4", capacity: "1", location: "Bar" },
+  { name: "Bar 5", capacity: "2", location: "Bar" },
+  { name: "Bar 6", capacity: "2", location: "Bar" },
+
+  // Terrace
+  { name: "Terrace 1", capacity: "2", location: "Terrace" },
+  { name: "Terrace 2", capacity: "2", location: "Terrace" },
+  { name: "Terrace 3", capacity: "4", location: "Terrace" },
+  { name: "Terrace 4", capacity: "4", location: "Terrace" },
+  { name: "Terrace 5", capacity: "6", location: "Terrace" },
+
+  // Private / group area
+  {
+    name: "Private 1",
+    capacity: "8",
+    location: "Private Area",
+    isActive: true,
+  },
+  {
+    name: "Private 2",
+    capacity: "10",
+    location: "Private Area",
+    isActive: true,
+  },
+
+  // High-top / standing tables
+  { name: "High Top 1", capacity: "2", location: "High Top" },
+  { name: "High Top 2", capacity: "2", location: "High Top" },
+  { name: "High Top 3", capacity: "4", location: "High Top" },
+];

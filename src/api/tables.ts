@@ -20,7 +20,7 @@ async function fetchTables({
 }): Promise<Table[]> {
   try {
     const tableRef = collection(db, "companies", companyId, "tables");
-    const q = query(tableRef, orderBy("createdAt", "desc"));
+    const q = query(tableRef, orderBy("createdAt", "asc"));
 
     const tableSnap = await getDocs(q);
 
@@ -51,6 +51,7 @@ async function createTable({
     await setDoc(tableRef, {
       name: table.name,
       capacity: table.capacity,
+      location: table.location,
       createdAt: serverTimestamp(),
     });
 
@@ -69,7 +70,7 @@ async function updateTable({
   table: Partial<Table>;
 }): Promise<void> {
   try {
-    const { id, name, capacity } = table;
+    const { id, name, capacity, location } = table;
 
     if (!id) throw new Error("Table ID is required for update");
 
@@ -78,6 +79,7 @@ async function updateTable({
     await updateDoc(tableRef, {
       name,
       capacity,
+      location,
       updatedAt: serverTimestamp(),
     });
 

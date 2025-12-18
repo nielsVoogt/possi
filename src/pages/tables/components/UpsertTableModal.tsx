@@ -22,6 +22,7 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
     mode: "uncontrolled",
     initialValues: {
       name: "",
+      location: "",
       capacity: "",
     },
     validate: {
@@ -37,7 +38,7 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
 
   const handleSubmit = async (values: typeof form.values) => {
     try {
-      const { name, capacity } = values;
+      const { name, capacity, location } = values;
       if (!companyData || !companyData.id) return;
 
       if (table && table.id) {
@@ -45,6 +46,7 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
           companyId: companyData.id,
           table: {
             name,
+            location,
             capacity: Number(capacity),
             id: table.id,
           },
@@ -54,6 +56,7 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
           companyId: companyData.id,
           table: {
             name,
+            location,
             capacity: Number(capacity),
           },
         });
@@ -76,6 +79,7 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
     if (table) {
       form.setValues({
         name: table.name,
+        location: table.location,
         capacity: table.capacity.toString(),
       });
     }
@@ -101,10 +105,16 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
             label="Name"
           />
 
+          <TextInput
+            {...form.getInputProps("location")}
+            placeholder="E.G. Bar, Patio"
+            label="Location"
+          />
+
           <NumberInput
             {...form.getInputProps("capacity")}
+            className="max-w-21"
             label="Capacity"
-            hideControls
             placeholder="0"
             min={1}
           />

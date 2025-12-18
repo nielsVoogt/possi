@@ -9,31 +9,33 @@ import {
   pizzas,
   seafood,
   softDrinks,
+  tables,
   wrapsAndBowls,
 } from "./data/seed";
 
 import { addProduct } from "../../api/products";
+import { createTable } from "../../api/tables";
 import { useAuth } from "../../context/useAuth";
 import { useState } from "react";
 
 const Seed = () => {
   const { companyData } = useAuth();
-  const [seedData, setSeedData] = useState<string | null>(null);
+  const [productSeedData, setProductSeedData] = useState<string | null>(null);
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const [vatRate, setVatRate] = useState<string | null>(null);
 
   const [loading, setLoading] = useState(false);
 
   const handleCategorySelect = (value: string | null) => {
-    if (value) setSeedData(value);
+    if (value) setProductSeedData(value);
   };
 
-  const handleSeedData = async () => {
-    if (!seedData || !categoryId || !companyData) return;
+  const handleSeedProductData = async () => {
+    if (!productSeedData || !categoryId || !companyData) return;
 
     try {
       setLoading(true);
-      for (const item of JSON.parse(seedData)) {
+      for (const item of JSON.parse(productSeedData)) {
         await addProduct({
           categoryId,
           name: item.name,
@@ -55,27 +57,59 @@ const Seed = () => {
     }
   };
 
+  const handleSeedTableData = async () => {
+    if (!companyData) return;
+    try {
+      setLoading(true);
+      for (const table of tables) {
+        await createTable({
+          companyId: companyData.id!,
+          table: {
+            name: table.name,
+            capacity: Number(table.capacity),
+            location: table.location,
+          },
+        });
+
+        console.log(`Added table: ${table.name}`);
+      }
+    } catch (error) {
+      console.error("Error seeding table data:", error);
+    } finally {
+      setLoading(false);
+      console.log("Table seeding process completed.");
+    }
+  };
+
   return (
-    <div className="flex gap-2">
-      <LoadingOverlay visible={loading} />
-      <Select data={data} onChange={handleCategorySelect} />
+    <>
+      <div className="flex gap-2 p-5">
+        <LoadingOverlay visible={loading} />
+        <Select data={data} onChange={handleCategorySelect} />
 
-      <Input
-        type="text"
-        placeholder="Category ID"
-        onChange={(e) => setCategoryId(e.target.value)}
-      />
+        <Input
+          type="text"
+          placeholder="Category ID"
+          onChange={(e) => setCategoryId(e.target.value)}
+        />
 
-      <Input
-        type="text"
-        placeholder="vatRate"
-        onChange={(e) => setVatRate(e.target.value)}
-      />
+        <Input
+          type="text"
+          placeholder="vatRate"
+          onChange={(e) => setVatRate(e.target.value)}
+        />
 
-      <Button variant="primary" onClick={handleSeedData}>
-        Seed Data
-      </Button>
-    </div>
+        <Button variant="primary" onClick={handleSeedProductData}>
+          Seed Data
+        </Button>
+      </div>
+
+      <div>
+        <Button variant="primary" onClick={handleSeedTableData}>
+          Seed tables
+        </Button>
+      </div>
+    </>
   );
 };
 

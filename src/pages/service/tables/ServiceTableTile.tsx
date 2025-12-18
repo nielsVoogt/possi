@@ -35,7 +35,9 @@ const ServiceTableTile = ({ table }: ServiceTableTileProps) => {
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="text-xl font-medium">{table.name}</h3>
-          <p className="text-sm text-white/70">{table.capacity}</p>
+          <p className="text-sm text-white/70">
+            {table.location} - Seats {table.capacity}
+          </p>
         </div>
       </div>
       <div>

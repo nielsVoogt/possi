@@ -15,7 +15,9 @@ const TableTile = ({ table, onEditClick }: TableTileProps) => {
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="font-medium ">{table.name}</h3>
-          <p className="text-sm text-white/70">Seats {table.capacity}</p>
+          <p className="text-sm text-white/70">
+            {table.location} - Seats {table.capacity}
+          </p>
         </div>
       </div>
 

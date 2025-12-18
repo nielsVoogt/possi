@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
+import { LoadingOverlay, ScrollArea } from "@mantine/core";
 
 import EmptyMessage from "../../../components/emptyMessage/EmptyMessage";
-import { LoadingOverlay } from "@mantine/core";
 import type { Table } from "../../../types/table";
 import TablesGrid from "../views/TablesGrid";
 import TablesTable from "../views/TablesTable";
@@ -44,10 +44,18 @@ const Tables = ({
 
   if (preferredView === VIEW_PREFERENCES.GRID) {
     return (
-      <TablesGrid
-        filteredTables={filteredTables}
-        setSelectedTable={setSelectedTable}
-      />
+      <ScrollArea
+        className="absolute top-0 bottom-0 left-0 right-0"
+        type="always"
+        h="100%"
+      >
+        <div className="p-5">
+          <TablesGrid
+            filteredTables={filteredTables}
+            setSelectedTable={setSelectedTable}
+          />
+        </div>
+      </ScrollArea>
     );
   }
 
