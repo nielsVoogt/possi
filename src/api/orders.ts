@@ -136,7 +136,7 @@ async function fetchOrders({
   companyId: string;
 }): Promise<Order[]> {
   try {
-    const orderRef = collection(db, "companies", companyId, "tables");
+    const orderRef = collection(db, "companies", companyId, "orders");
     const q = query(orderRef, orderBy("createdAt", "desc"));
 
     const ordersSnap = await getDocs(q);
