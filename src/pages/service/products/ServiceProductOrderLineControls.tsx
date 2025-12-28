@@ -45,6 +45,8 @@ const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
     }
   };
 
+  // @TODO: add user feedback and hover effects, feels bland and unresponsive currently
+
   return (
     <div className="grid grid-cols-[repeat(3,32px)] items-center gap-1.5">
       <UnstyledButton

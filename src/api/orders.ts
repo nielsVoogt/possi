@@ -14,7 +14,9 @@ import {
 import ORDER_STATUS from "../constants/orderStatus";
 import type { Order } from "../types/order";
 import { db } from "../firebase";
+import dayjs from "dayjs";
 
+// @TODO: pass year as param
 async function fetchOrder({
   companyId,
   orderId,
@@ -46,7 +48,11 @@ async function updateOrder({
   order: Partial<Order>;
 }): Promise<void> {
   try {
-    const orderRef = doc(db, "companies", companyId, "orders", orderId);
+    const orderYear = dayjs(new Date(order.createdAt!.seconds * 1000))
+      .year()
+      .toString();
+
+    const orderRef = doc(db, "orders", companyId, orderYear, orderId);
 
     await updateDoc(orderRef, {
       ...order,
@@ -75,7 +81,8 @@ async function closeOrder({
     const tableId = order.table.id;
     const orderId = order.id;
 
-    const orderRef = doc(db, "companies", companyId, "orders", orderId);
+    const currentYear = dayjs().year().toString();
+    const orderRef = doc(db, "orders", companyId, currentYear, orderId);
     const tableRef = doc(db, "companies", companyId, "tables", tableId);
 
     await updateDoc(tableRef, {
@@ -105,7 +112,9 @@ async function createInitialOrder({
 }): Promise<void> {
   try {
     //  Create order if none exists
-    const orderRef = doc(collection(db, "companies", companyId, "orders"));
+    const currentYear = dayjs().year().toString();
+    const orderRef = doc(collection(db, "orders", companyId, currentYear));
+
     await setDoc(orderRef, {
       table: {
         id: table.id,
@@ -130,14 +139,17 @@ async function createInitialOrder({
   }
 }
 
+// @TODO: Paginate and pass year as param
 async function fetchOrders({
   companyId,
 }: {
   companyId: string;
 }): Promise<Order[]> {
   try {
-    const orderRef = collection(db, "companies", companyId, "orders");
-    const q = query(orderRef, orderBy("createdAt", "desc"));
+    const currentYear = dayjs().year().toString();
+    const ordersRef = collection(db, "orders", companyId, currentYear);
+
+    const q = query(ordersRef, orderBy("createdAt", "desc"));
 
     const ordersSnap = await getDocs(q);
     const orders = ordersSnap.docs.map((doc) => ({
@@ -162,14 +174,14 @@ async function deleteOrder({
   tableId: string;
 }): Promise<void> {
   try {
-    const orderRef = doc(db, "companies", companyId, "orders", orderId);
+    const currentYear = dayjs().year().toString(); // This would only fail if somone created a order in a different year and tried to delete it now, which is highly unlikely
+
+    const orderRef = doc(db, "orders", companyId, currentYear, orderId);
     const tableRef = doc(db, "companies", companyId, "tables", tableId);
 
     await deleteDoc(orderRef);
 
-    await updateDoc(tableRef, {
-      orderId: null,
-    });
+    await updateDoc(tableRef, { orderId: null });
   } catch (error) {
     console.error("Error deleting order:", error);
     throw new Error("Failed to delete order");

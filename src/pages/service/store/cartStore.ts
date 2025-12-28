@@ -4,9 +4,9 @@ import type { Employee } from "../../../types/employee";
 import type { MealCourse } from "../../../types/mealCourse";
 import ORDER_STATUS from "../../../constants/orderStatus";
 import type { Product } from "../../../types/product";
+import { calculateTotals as calculateOrderTotals } from "../../../utils/calculateTotals";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
-import { groupBy } from "lodash-es";
 import { v4 as uuidv4 } from "uuid";
 
 interface AddProductToCartParams {
@@ -90,7 +90,7 @@ export const useCartStore = create<CartState>()(
             quantity,
             mealCourse,
             addedBy: {
-              id: employee?.id ?? "",
+              id: employee?.id ?? "", // why is this empty?
               name: employee?.name ?? "",
             },
             readyForServing: false,
@@ -201,30 +201,8 @@ export const useCartStore = create<CartState>()(
 
       calculateTotals: () => {
         const { order } = get();
-        const groupedByVatRate = groupBy(
-          order.orderLines,
-          (line: OrderLine) => line.product.vatRate
-        );
-
-        let subtotalAmount = 0;
-        let vatAmount = 0;
-
-        for (const [vatRate, items] of Object.entries(groupedByVatRate)) {
-          const vat = Number(vatRate);
-
-          for (const item of items) {
-            const price = Number(item.product.price);
-            const quantity = item.quantity;
-
-            const lineTotalExcl = price * quantity;
-            const lineVat = lineTotalExcl * (vat / 100);
-
-            subtotalAmount += lineTotalExcl;
-            vatAmount += lineVat;
-          }
-        }
-
-        const totalAmount = subtotalAmount + vatAmount;
+        const { subtotalAmount, totalAmount, vatAmount } =
+          calculateOrderTotals(order);
 
         set({
           order: {

@@ -1,22 +1,26 @@
 import { Button, Input, LoadingOverlay, Select } from "@mantine/core";
+
+import { tables } from "./data/tables";
+
+import { addProduct } from "../../api/products";
+import { createTable } from "../../api/tables";
+
+import { useAuth } from "../../context/useAuth";
+import { useState } from "react";
 import {
   beers,
   burgers,
   classics,
   cocktails,
   coffeesAndTeas,
+  desserts,
   pasta,
   pizzas,
   seafood,
   softDrinks,
-  tables,
   wrapsAndBowls,
-} from "./data/seed";
-
-import { addProduct } from "../../api/products";
-import { createTable } from "../../api/tables";
-import { useAuth } from "../../context/useAuth";
-import { useState } from "react";
+} from "./data/products";
+import SeedOrders from "./components/SeedOrders";
 
 const Seed = () => {
   const { companyData } = useAuth();
@@ -104,10 +108,14 @@ const Seed = () => {
         </Button>
       </div>
 
-      <div>
+      <div className="p-5">
         <Button variant="primary" onClick={handleSeedTableData}>
           Seed tables
         </Button>
+      </div>
+
+      <div className="p-5">
+        <SeedOrders />
       </div>
     </>
   );
@@ -124,6 +132,7 @@ const data = [
   { label: "Seafood", value: JSON.stringify(seafood) },
   { label: "Soft Drinks", value: JSON.stringify(softDrinks) },
   { label: "Wraps and Bowls", value: JSON.stringify(wrapsAndBowls) },
+  { label: "Desserts", value: JSON.stringify(desserts) },
 ];
 
 export default Seed;

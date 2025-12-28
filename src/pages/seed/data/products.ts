@@ -651,61 +651,68 @@ export const softDrinks = [
   },
 ];
 
-export const tables = [
-  // Window tables
-  { name: "Table 1", capacity: "2", location: "Window" },
-  { name: "Table 2", capacity: "2", location: "Window" },
-  { name: "Table 3", capacity: "4", location: "Window" },
-  { name: "Table 4", capacity: "4", location: "Window" },
-
-  // Main floor – small
-  { name: "Table 5", capacity: "2", location: "Main Floor" },
-  { name: "Table 6", capacity: "2", location: "Main Floor" },
-  { name: "Table 7", capacity: "2", location: "Main Floor" },
-  { name: "Table 8", capacity: "2", location: "Main Floor" },
-
-  // Main floor – medium
-  { name: "Table 9", capacity: "4", location: "Main Floor" },
-  { name: "Table 10", capacity: "4", location: "Main Floor" },
-  { name: "Table 11", capacity: "4", location: "Main Floor" },
-  { name: "Table 12", capacity: "4", location: "Main Floor" },
-
-  // Main floor – large
-  { name: "Table 13", capacity: "6", location: "Main Floor" },
-  { name: "Table 14", capacity: "6", location: "Main Floor" },
-  { name: "Table 15", capacity: "8", location: "Main Floor" },
-
-  // Bar seating
-  { name: "Bar 1", capacity: "1", location: "Bar" },
-  { name: "Bar 2", capacity: "1", location: "Bar" },
-  { name: "Bar 3", capacity: "1", location: "Bar" },
-  { name: "Bar 4", capacity: "1", location: "Bar" },
-  { name: "Bar 5", capacity: "2", location: "Bar" },
-  { name: "Bar 6", capacity: "2", location: "Bar" },
-
-  // Terrace
-  { name: "Terrace 1", capacity: "2", location: "Terrace" },
-  { name: "Terrace 2", capacity: "2", location: "Terrace" },
-  { name: "Terrace 3", capacity: "4", location: "Terrace" },
-  { name: "Terrace 4", capacity: "4", location: "Terrace" },
-  { name: "Terrace 5", capacity: "6", location: "Terrace" },
-
-  // Private / group area
+export const desserts = [
   {
-    name: "Private 1",
-    capacity: "8",
-    location: "Private Area",
-    isActive: true,
+    name: "Classic Cheesecake",
+    description: "Creamy baked cheesecake with biscuit base",
+    allergens: [],
+    price: "496", // ~€5.99
+    isOrderable: true,
   },
   {
-    name: "Private 2",
-    capacity: "10",
-    location: "Private Area",
-    isActive: true,
+    name: "Chocolate Brownie",
+    description: "Warm chocolate brownie",
+    allergens: [],
+    price: "455", // ~€5.50
+    isOrderable: true,
   },
-
-  // High-top / standing tables
-  { name: "High Top 1", capacity: "2", location: "High Top" },
-  { name: "High Top 2", capacity: "2", location: "High Top" },
-  { name: "High Top 3", capacity: "4", location: "High Top" },
+  {
+    name: "Tiramisu",
+    description: "Italian coffee-flavored dessert",
+    allergens: [],
+    price: "537", // ~€6.50
+    isOrderable: true,
+  },
+  {
+    name: "Apple Pie",
+    description: "Traditional apple pie with cinnamon",
+    allergens: [],
+    price: "455", // ~€5.50
+    isOrderable: true,
+  },
+  {
+    name: "Crème Brûlée",
+    description: "Vanilla custard with caramelized sugar top",
+    allergens: [],
+    price: "579", // ~€6.99
+    isOrderable: true,
+  },
+  {
+    name: "Chocolate Lava Cake",
+    description: "Molten chocolate center cake",
+    allergens: [],
+    price: "579", // ~€6.99
+    isOrderable: true,
+  },
+  {
+    name: "Panna Cotta",
+    description: "Silky vanilla cream dessert",
+    allergens: [],
+    price: "496", // ~€5.99
+    isOrderable: true,
+  },
+  {
+    name: "Ice Cream Trio",
+    description: "Three scoops of assorted flavors",
+    allergens: [],
+    price: "413", // ~€4.99
+    isOrderable: true,
+  },
+  {
+    name: "Affogato",
+    description: "Vanilla ice cream with hot espresso",
+    allergens: [],
+    price: "372", // ~€4.50
+    isOrderable: true,
+  },
 ];

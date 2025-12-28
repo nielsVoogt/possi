@@ -1,4 +1,4 @@
-import { collection, onSnapshot } from "firebase/firestore";
+import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import { useEffect, useState } from "react";
 
 import OrderViewHeader from "./components/OrderViewHeader";
@@ -34,7 +34,10 @@ const Service = () => {
       return;
     }
 
-    const tablesRef = collection(db, "companies", companyData.id, "tables");
+    const tablesRef = query(
+      collection(db, "companies", companyData.id, "tables"),
+      orderBy("createdAt", "asc")
+    );
 
     setLoadingTables(true);
 

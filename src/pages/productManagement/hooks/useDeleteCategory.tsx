@@ -23,6 +23,8 @@ const useDeleteCategory = () => {
               You cannot delete a category that still contains products. Please
               remove all products from this category before deleting it.
             </div>
+
+            {/* @TODO: Give option to delete all products in this category */}
             <Button
               variant="primary"
               onClick={() => modals.closeAll()}
