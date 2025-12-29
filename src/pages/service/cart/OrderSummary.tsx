@@ -1,6 +1,6 @@
-import type { Dispatch, SetStateAction } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 
-import { Button } from "@mantine/core";
+import { Button, LoadingOverlay } from "@mantine/core";
 import type { Order } from "../../../types/order";
 import OrderTotals from "../../../components/orderTotals/OrderTotals";
 import { closeOrder } from "../../../api/orders";
@@ -15,11 +15,11 @@ interface OrderSummaryProps {
   setClosingOrder?: Dispatch<SetStateAction<boolean>>;
 }
 
-const OrderSummary = ({ order, setClosingOrder }: OrderSummaryProps) => {
+const OrderSummary = ({ order }: OrderSummaryProps) => {
   const { companyData } = useAuth();
   const { setSelectedTable } = useServiceStore();
   const clearCart = useCartStore((state) => state.clearCart);
-
+  const [closingOrder, setClosingOrder] = useState<boolean>(false);
   const handleOnCloseOrder = async () => {
     if (!setClosingOrder || !order || !companyData?.id) {
       return;
@@ -60,6 +60,8 @@ const OrderSummary = ({ order, setClosingOrder }: OrderSummaryProps) => {
       size: "sm",
       children: (
         <>
+          {closingOrder && <LoadingOverlay visible={true} />}
+
           <div className="text-sm">
             This is where the payment processing would take place. Because I
             consider this to be outside of the scope for a portfolio project,

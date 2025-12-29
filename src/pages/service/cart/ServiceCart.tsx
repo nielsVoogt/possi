@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from "motion/react";
 
 import EditOrderLine from "./EditOrderLine";
 import EmptyMessage from "../../../components/emptyMessage/EmptyMessage";
-import { LoadingOverlay } from "@mantine/core";
 import OrderLine from "./OrderLine";
 import type { OrderLine as OrderLineType } from "../../../types/order";
 import OrderSummary from "./OrderSummary";
@@ -40,7 +39,7 @@ const ServiceCart = () => {
   return (
     <div className="relative flex flex-col h-full">
       <ScrollableContainer className="flex-1 pb-10">
-        <LoadingOverlay visible={loadingOrder || closingOrder} />
+        {/* <LoadingOverlay visible={loadingOrder || closingOrder} /> */}
         {order.orderLines?.length === 0 ? (
           <EmptyMessage
             heading="Nothing in the order"
