@@ -13,8 +13,8 @@ import {
 
 import ORDER_STATUS from "../constants/orderStatus";
 import type { Order } from "../types/order";
-import { db } from "../firebase";
 import dayjs from "dayjs";
+import { db } from "../firebase";
 
 // @TODO: pass year as param
 async function fetchOrder({
@@ -25,7 +25,9 @@ async function fetchOrder({
   orderId: string;
 }): Promise<Order> {
   try {
-    const orderRef = doc(db, "companies", companyId, "orders", orderId);
+    // const orderRef = doc(db, "companies", companyId, "orders", orderId);
+    const orderRef = doc(db, "orders", companyId, "2025", orderId);
+
     const orderSnap = await getDoc(orderRef);
     if (orderSnap.exists()) {
       return { id: orderSnap.id, ...orderSnap.data() } as Order;
@@ -48,7 +50,7 @@ async function updateOrder({
   order: Partial<Order>;
 }): Promise<void> {
   try {
-    const orderYear = dayjs(new Date(order.createdAt!.seconds * 1000))
+    const orderYear = dayjs(order.createdAt!.seconds * 1000)
       .year()
       .toString();
 
@@ -81,8 +83,10 @@ async function closeOrder({
     const tableId = order.table.id;
     const orderId = order.id;
 
-    const currentYear = dayjs().year().toString();
-    const orderRef = doc(db, "orders", companyId, currentYear, orderId);
+    const orderYear = dayjs(order.createdAt!.seconds * 1000)
+      .year()
+      .toString();
+    const orderRef = doc(db, "orders", companyId, orderYear, orderId);
     const tableRef = doc(db, "companies", companyId, "tables", tableId);
 
     await updateDoc(tableRef, {

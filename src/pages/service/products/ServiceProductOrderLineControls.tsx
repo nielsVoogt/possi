@@ -30,13 +30,15 @@ const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
   );
 
   const handleOnPlusClick = async () => {
+    console.log("moving on to increment/add");
+
     if (orderLine && orderLine.id) {
       incrementProductQuantity(
         orderLine.id,
         isDrinksCategory ? MEAL_COURSES.DRINKS : mealCourse
       );
     } else {
-      addProductToCart({
+      await addProductToCart({
         product,
         quantity: 1,
         mealCourse: isDrinksCategory ? MEAL_COURSES.DRINKS : mealCourse,

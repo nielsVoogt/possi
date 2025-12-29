@@ -17,7 +17,7 @@ const ServiceTableTile = ({ table }: ServiceTableTileProps) => {
 
     // Table has no active order, create one
     if (!table.orderId && companyData?.id && table.id) {
-      await createInitialOrder({
+      createInitialOrder({
         table: {
           id: table.id,
           name: table.name,

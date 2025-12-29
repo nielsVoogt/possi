@@ -4,7 +4,7 @@ import clsx from "clsx";
 
 interface ScrollableContainerProps {
   children: React.ReactNode;
-  loading: boolean;
+  loading?: boolean;
   className?: string;
 }
 

@@ -7,6 +7,7 @@ import { closeOrder } from "../../../api/orders";
 import { modals } from "@mantine/modals";
 import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../context/useAuth";
+import { useCartStore } from "../store/cartStore";
 import { useServiceStore } from "../store/serviceStore";
 
 interface OrderSummaryProps {
@@ -17,6 +18,7 @@ interface OrderSummaryProps {
 const OrderSummary = ({ order, setClosingOrder }: OrderSummaryProps) => {
   const { companyData } = useAuth();
   const { setSelectedTable } = useServiceStore();
+  const clearCart = useCartStore((state) => state.clearCart);
 
   const handleOnCloseOrder = async () => {
     if (!setClosingOrder || !order || !companyData?.id) {
@@ -31,6 +33,8 @@ const OrderSummary = ({ order, setClosingOrder }: OrderSummaryProps) => {
         order,
       });
 
+      setSelectedTable(null);
+
       modals.closeAll();
 
       showNotification({
@@ -38,8 +42,7 @@ const OrderSummary = ({ order, setClosingOrder }: OrderSummaryProps) => {
         message: "Order has been successfully closed.",
         color: "green",
       });
-
-      setSelectedTable(null);
+      clearCart();
     } catch {
       showNotification({
         title: "Error",
