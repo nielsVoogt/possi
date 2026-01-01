@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 
 import EditOrderLine from "./EditOrderLine";
 import EmptyMessage from "../../../components/emptyMessage/EmptyMessage";
+import { LoadingOverlay } from "@mantine/core";
 import OrderLine from "./OrderLine";
 import type { OrderLine as OrderLineType } from "../../../types/order";
 import OrderSummary from "./OrderSummary";
