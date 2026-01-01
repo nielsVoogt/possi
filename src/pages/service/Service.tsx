@@ -1,6 +1,3 @@
-import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
-import { useEffect, useState } from "react";
-
 import OrderViewHeader from "./components/OrderViewHeader";
 import ServiceCart from "./cart/ServiceCart";
 import ServiceCategories from "./categories/ServiceCategories";

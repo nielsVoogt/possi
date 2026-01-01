@@ -39,7 +39,7 @@ const ServiceCart = () => {
   return (
     <div className="relative flex flex-col h-full">
       <ScrollableContainer className="flex-1 pb-10">
-        {/* <LoadingOverlay visible={loadingOrder || closingOrder} /> */}
+        <LoadingOverlay visible={loadingOrder || closingOrder} />
         {order.orderLines?.length === 0 ? (
           <EmptyMessage
             heading="Nothing in the order"
