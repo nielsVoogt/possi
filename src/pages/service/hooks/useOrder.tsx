@@ -16,7 +16,8 @@ const useOrder = () => {
 
   const { isLoading: loadingOrder, data } = useQuery({
     queryKey: ["order", orderId],
-    queryFn: () => fetchOrder({ companyId: companyId!, orderId: orderId! }),
+    queryFn: () =>
+      fetchOrder({ companyId: companyId!, orderId: orderId!, year: "2026" }),
     enabled: !!orderId,
     staleTime: 0,
     gcTime: 0,

@@ -35,10 +35,12 @@ const Tables = ({
 
   if (tables && tables.length === 0) {
     return (
-      <EmptyMessage
-        heading="No tables found"
-        subtitle="Click 'Add table' to create your first table"
-      />
+      <div className="p-5">
+        <EmptyMessage
+          heading="No tables found"
+          subtitle="Click 'Add table' to create your first table"
+        />
+      </div>
     );
   }
 

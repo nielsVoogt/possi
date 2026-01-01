@@ -16,18 +16,17 @@ import type { Order } from "../types/order";
 import dayjs from "dayjs";
 import { db } from "../firebase";
 
-// @TODO: pass year as param
 async function fetchOrder({
   companyId,
   orderId,
+  year,
 }: {
   companyId: string;
   orderId: string;
+  year: string;
 }): Promise<Order> {
   try {
-    // const orderRef = doc(db, "companies", companyId, "orders", orderId);
-    const orderRef = doc(db, "orders", companyId, "2025", orderId);
-
+    const orderRef = doc(db, "orders", companyId, year, orderId);
     const orderSnap = await getDoc(orderRef);
     if (orderSnap.exists()) {
       return { id: orderSnap.id, ...orderSnap.data() } as Order;
@@ -50,11 +49,9 @@ async function updateOrder({
   order: Partial<Order>;
 }): Promise<void> {
   try {
-    const orderYear = dayjs(order.createdAt!.seconds * 1000)
-      .year()
-      .toString();
-
-    const orderRef = doc(db, "orders", companyId, orderYear, orderId);
+    console.log("order to be updated:", order);
+    const currentYear = dayjs().year().toString();
+    const orderRef = doc(db, "orders", companyId, currentYear, orderId);
 
     await updateDoc(orderRef, {
       ...order,
@@ -113,13 +110,13 @@ async function createInitialOrder({
     id: string;
     name: string;
   };
-}): Promise<void> {
+}): Promise<Omit<Order, "createdAt" | "updatedAt">> {
   try {
     //  Create order if none exists
     const currentYear = dayjs().year().toString();
     const orderRef = doc(collection(db, "orders", companyId, currentYear));
 
-    await setDoc(orderRef, {
+    const initialOrder = {
       table: {
         id: table.id,
         name: table.name,
@@ -129,14 +126,19 @@ async function createInitialOrder({
       subtotalAmount: 0,
       totalAmount: 0,
       vatAmount: 0,
-      createdAt: serverTimestamp(),
-    });
+    };
+
+    await setDoc(orderRef, { ...initialOrder, createdAt: serverTimestamp() });
 
     // Link order to table
     await updateDoc(doc(db, "companies", companyId, "tables", table.id!), {
       orderId: orderRef.id,
       updatedAt: serverTimestamp(),
     });
+
+    console.log("Initial order created with ID:", orderRef.id);
+
+    return initialOrder;
   } catch (error) {
     console.error("Error creating initial order", error);
     throw new Error("Failed to create initial order");
@@ -146,12 +148,13 @@ async function createInitialOrder({
 // @TODO: Paginate and pass year as param
 async function fetchOrders({
   companyId,
+  year,
 }: {
   companyId: string;
+  year: string;
 }): Promise<Order[]> {
   try {
-    const currentYear = dayjs().year().toString();
-    const ordersRef = collection(db, "orders", companyId, currentYear);
+    const ordersRef = collection(db, "orders", companyId, year);
 
     const q = query(ordersRef, orderBy("createdAt", "desc"));
 

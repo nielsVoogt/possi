@@ -13,12 +13,10 @@ import useOrders from "./hooks/useOrders";
 
 const Orders = () => {
   const [searchTerm, setSearchTerm] = useState<string>("");
-  const { orders, isLoading } = useOrders();
+  const { orders, isLoading, selectedYear, setSelectedYear } = useOrders();
 
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
-  const [selectedYear, setSelectedYear] = useState<string>(
-    new Date().getFullYear().toString()
-  );
+  // const [selectedYear, setSelectedYear] = useState<string>("2025");
 
   const [opened, { open, close }] = useDisclosure(false);
 
@@ -64,7 +62,7 @@ const Orders = () => {
             value={selectedYear}
             checkIconPosition="right"
             onChange={(year) => year && setSelectedYear(year)}
-            data={["2024", "2025", "2026"]}
+            data={["2025", "2026"]}
           />
         </div>
 

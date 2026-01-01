@@ -14,7 +14,7 @@ const OrderChart = ({ orders }: OrderChartProps) => {
 
   return (
     <div className="flex-1 p-5 pl-0 pt-8 mb-6 border rounded-[5px] bg-white/10 border-white/10 h-[200px]">
-      {orders?.length && (
+      {orders?.length ? (
         <ResponsiveContainer
           initialDimension={{ height: 150, width: 0 }} // <--- This is sooo weird but necessary to prevent widht/height errors from recharts
         >
@@ -38,6 +38,10 @@ const OrderChart = ({ orders }: OrderChartProps) => {
             }}
           />
         </ResponsiveContainer>
+      ) : (
+        <div className="flex items-center justify-center h-full text-white/50">
+          No order data available for the selected year.
+        </div>
       )}
     </div>
   );

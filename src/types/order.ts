@@ -19,7 +19,7 @@ export interface Order {
   paymentMethod?: PaymentMethod;
   createdAt: Timestamp;
   updatedAt?: Timestamp;
-  note?: string;
+  note?: null | string;
 }
 
 export interface OrderLine {
