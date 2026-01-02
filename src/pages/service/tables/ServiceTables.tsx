@@ -2,7 +2,7 @@ import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import { useEffect, useState } from "react";
 
 import ScrollableContainer from "../components/ScrollableContainer";
-import ServiceTableTile from "./ServiceTableTile";
+import ServiceTableTile from "../tables/ServiceTableTile";
 import type { Table } from "../../../types/table";
 import { db } from "../../../firebase";
 import { useAuth } from "../../../context/useAuth";

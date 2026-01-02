@@ -10,11 +10,9 @@ const useOrder = () => {
   const companyId = companyData?.id;
 
   const setOrder = useCartStore((state) => state.setOrder);
-
   const selectedTable = useServiceStore((state) => state.selectedTable);
-  const orderId = selectedTable?.orderId;
 
-  console.log(selectedTable, "selectedTable in useOrder");
+  const orderId = selectedTable?.orderId;
 
   const { isLoading: loadingOrder, data } = useQuery({
     queryKey: ["order", orderId],

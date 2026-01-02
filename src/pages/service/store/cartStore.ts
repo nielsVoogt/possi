@@ -192,11 +192,6 @@ export const useCartStore = create<CartState>()(
             ),
           },
         });
-
-        console.log(
-          "this one:",
-          get().order.orderLines.filter((line) => line.id === orderLineId)
-        );
       },
 
       calculateTotals: () => {

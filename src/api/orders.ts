@@ -49,9 +49,11 @@ async function updateOrder({
   order: Partial<Order>;
 }): Promise<void> {
   try {
-    console.log("order to be updated:", order);
-    const currentYear = dayjs().year().toString();
-    const orderRef = doc(db, "orders", companyId, currentYear, orderId);
+    const orderYear = dayjs(order.createdAt!.seconds * 1000)
+      .year()
+      .toString();
+
+    const orderRef = doc(db, "orders", companyId, orderYear, orderId);
 
     await updateDoc(orderRef, {
       ...order,
@@ -136,8 +138,6 @@ async function createInitialOrder({
       updatedAt: serverTimestamp(),
     });
 
-    console.log("Initial order created with ID:", orderRef.id);
-
     return orderRef.id;
   } catch (error) {
     console.error("Error creating initial order", error);
@@ -181,9 +181,10 @@ async function deleteOrder({
   tableId: string;
 }): Promise<void> {
   try {
-    const currentYear = dayjs().year().toString(); // This would only fail if somone created a order in a different year and tried to delete it now, which is highly unlikely
-
-    const orderRef = doc(db, "orders", companyId, currentYear, orderId);
+    const orderYear = dayjs(order.createdAt!.seconds * 1000)
+      .year()
+      .toString();
+    const orderRef = doc(db, "orders", companyId, orderYear, orderId);
     const tableRef = doc(db, "companies", companyId, "tables", tableId);
 
     await deleteDoc(orderRef);
