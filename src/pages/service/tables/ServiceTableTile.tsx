@@ -13,18 +13,21 @@ const ServiceTableTile = ({ table }: ServiceTableTileProps) => {
   const { companyData } = useAuth();
 
   const handleTableSelect = async (table: Table) => {
-    setSelectedTable(table);
-
     // Table has no active order, create one
     if (!table.orderId && companyData?.id && table.id) {
-      createInitialOrder({
+      const orderId = await createInitialOrder({
         table: {
           id: table.id,
           name: table.name,
         },
         companyId: companyData.id,
       });
+
+      setSelectedTable({ ...table, orderId });
+      return;
     }
+
+    setSelectedTable(table);
   };
 
   return (

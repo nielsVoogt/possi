@@ -14,6 +14,8 @@ const useOrder = () => {
   const selectedTable = useServiceStore((state) => state.selectedTable);
   const orderId = selectedTable?.orderId;
 
+  console.log(selectedTable, "selectedTable in useOrder");
+
   const { isLoading: loadingOrder, data } = useQuery({
     queryKey: ["order", orderId],
     queryFn: () =>

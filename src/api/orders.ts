@@ -110,7 +110,7 @@ async function createInitialOrder({
     id: string;
     name: string;
   };
-}): Promise<Omit<Order, "createdAt" | "updatedAt">> {
+}): Promise<string> {
   try {
     //  Create order if none exists
     const currentYear = dayjs().year().toString();
@@ -138,7 +138,7 @@ async function createInitialOrder({
 
     console.log("Initial order created with ID:", orderRef.id);
 
-    return initialOrder;
+    return orderRef.id;
   } catch (error) {
     console.error("Error creating initial order", error);
     throw new Error("Failed to create initial order");

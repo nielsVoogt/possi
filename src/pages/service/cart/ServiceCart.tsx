@@ -6,6 +6,8 @@ import { LoadingOverlay } from "@mantine/core";
 import OrderLine from "./OrderLine";
 import type { OrderLine as OrderLineType } from "../../../types/order";
 import OrderSummary from "./OrderSummary";
+import OrderTotals from "../../../components/orderTotals/OrderTotals";
+import ProceedToPayment from "./ProceedToPayment";
 import ScrollableContainer from "../components/ScrollableContainer";
 import { groupBy } from "lodash-es";
 import { useCartStore } from "../store/cartStore";
@@ -85,7 +87,13 @@ const ServiceCart = () => {
           </ul>
         )}
       </ScrollableContainer>
-      <OrderSummary order={order} setClosingOrder={setClosingOrder} />
+
+      <section className="p-5 border-t bg-white/5 border-white/10">
+        <OrderTotals order={order || null} />
+        <div className="flex justify-between gap-5 mt-5">
+          <ProceedToPayment order={order} />
+        </div>
+      </section>
     </div>
   );
 };
