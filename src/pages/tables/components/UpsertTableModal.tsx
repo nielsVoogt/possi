@@ -1,6 +1,13 @@
-import { Button, Modal, NumberInput, TextInput } from "@mantine/core";
+import {
+  Button,
+  InputWrapper,
+  Modal,
+  NumberInput,
+  TextInput,
+} from "@mantine/core";
 import { createTable, updateTable } from "../../../api/tables";
 
+import LocationInput from "./LocationInput";
 import type { Table } from "../../../types/table";
 import { showNotification } from "@mantine/notifications";
 import { useAuth } from "../../../context/useAuth";
@@ -18,7 +25,7 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
   const { companyData } = useAuth();
   const { refetch: refetchTables } = useTables();
 
-  const form = useForm({
+  const form = useForm<UpsertTableFormValues>({
     mode: "uncontrolled",
     initialValues: {
       name: "",
@@ -105,11 +112,15 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
             label="Name"
           />
 
-          <TextInput
+          {/* <TextInput
             {...form.getInputProps("location")}
             placeholder="E.G. Bar, Patio"
             label="Location"
-          />
+          /> */}
+
+          <InputWrapper label="Location" error={form.errors.location}>
+            <LocationInput form={form} />
+          </InputWrapper>
 
           <NumberInput
             {...form.getInputProps("capacity")}
@@ -140,3 +151,9 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
 };
 
 export default UpsertTableModal;
+
+export interface UpsertTableFormValues {
+  name: string;
+  location: string;
+  capacity: string;
+}
