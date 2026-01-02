@@ -34,8 +34,8 @@ const OrderViewHeader = () => {
       if (order.orderLines.length === 0 && selectedTable.id) {
         await deleteOrder({
           companyId: companyData.id,
-          orderId: selectedTable.orderId,
-          tableId: selectedTable.id,
+          order: order,
+          // tableId: selectedTable.id,
         });
       }
     }

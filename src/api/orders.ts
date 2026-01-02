@@ -173,17 +173,22 @@ async function fetchOrders({
 
 async function deleteOrder({
   companyId,
-  orderId,
-  tableId,
+  order,
 }: {
   companyId: string;
-  orderId: string;
-  tableId: string;
+  order: Partial<Order>;
 }): Promise<void> {
   try {
+    if (!order.id) throw new Error("Order ID is required to delete order");
+    if (!order.table)
+      throw new Error("Order table is required to delete order");
+
+    const tableId = order.table.id;
+    const orderId = order.id;
     const orderYear = dayjs(order.createdAt!.seconds * 1000)
       .year()
       .toString();
+
     const orderRef = doc(db, "orders", companyId, orderYear, orderId);
     const tableRef = doc(db, "companies", companyId, "tables", tableId);
 
