@@ -1,5 +1,4 @@
-import { Button, LoadingOverlay } from "@mantine/core";
-
+import { Button } from "@mantine/core";
 import type { Order } from "../../../types/order";
 import { closeOrder } from "../../../api/orders";
 import { modals } from "@mantine/modals";

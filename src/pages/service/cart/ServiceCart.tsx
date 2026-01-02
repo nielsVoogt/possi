@@ -5,7 +5,6 @@ import EmptyMessage from "../../../components/emptyMessage/EmptyMessage";
 import { LoadingOverlay } from "@mantine/core";
 import OrderLine from "./OrderLine";
 import type { OrderLine as OrderLineType } from "../../../types/order";
-import OrderSummary from "./OrderSummary";
 import OrderTotals from "../../../components/orderTotals/OrderTotals";
 import ProceedToPayment from "./ProceedToPayment";
 import ScrollableContainer from "../components/ScrollableContainer";
@@ -17,8 +16,6 @@ import { useState } from "react";
 const ServiceCart = () => {
   const { loadingOrder } = useOrder();
   const { order } = useCartStore();
-
-  const [closingOrder, setClosingOrder] = useState<boolean>(false);
 
   const [orderLineToBeEdited, setOrderLineToBeEdited] =
     useState<OrderLineType | null>(null);
@@ -42,7 +39,7 @@ const ServiceCart = () => {
   return (
     <div className="relative flex flex-col h-full">
       <ScrollableContainer className="flex-1 pb-10">
-        <LoadingOverlay visible={loadingOrder || closingOrder} />
+        <LoadingOverlay visible={loadingOrder} />
         {order.orderLines?.length === 0 ? (
           <EmptyMessage
             heading="Nothing in the order"
