@@ -4,12 +4,14 @@ import { Button } from "@mantine/core";
 import { LOCALSTORAGE_KEYS } from "../../constants/localStorageKeys";
 import PageHeader from "../../components/pageHeader/PageHeader";
 import SearchField from "../../components/searchField/SearchField";
+import TabFilter from "../../components/tabFilter/TabFilter";
 import type { Table } from "../../types/table";
 import Tables from "./components/Tables";
 import UpsertTableModal from "./components/UpsertTableModal";
 import ViewControl from "../../components/viewControl/ViewControl";
 import type { ViewPreference } from "../../types/viewPreference";
 import { useDisclosure } from "@mantine/hooks";
+import { useTables } from "../../hooks/useTables";
 
 const ManageTables = () => {
   const [selectedTable, setSelectedTable] = useState<Table | null>(null);
@@ -17,6 +19,8 @@ const ManageTables = () => {
     useDisclosure(false);
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [, setPreferredView] = useState<ViewPreference | undefined>(undefined);
+  const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
+  const { tableLocations } = useTables();
 
   useEffect(() => {
     if (selectedTable) {
@@ -50,11 +54,18 @@ const ManageTables = () => {
           />
         </div>
 
+        <TabFilter
+          setSelected={setSelectedLocation}
+          selected={selectedLocation}
+          tabs={tableLocations}
+        />
+
         <div className="relative flex-1">
           <Tables
             searchTerm={searchTerm}
             localStorageKey={LOCALSTORAGE_KEYS.TABLES}
             setSelectedTable={setSelectedTable}
+            selectedLocation={selectedLocation}
           />
 
           <UpsertTableModal

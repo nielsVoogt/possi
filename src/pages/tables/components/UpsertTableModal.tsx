@@ -112,12 +112,6 @@ const UpsertTableModal = ({ opened, close, table }: UpsertTableModalProps) => {
             label="Name"
           />
 
-          {/* <TextInput
-            {...form.getInputProps("location")}
-            placeholder="E.G. Bar, Patio"
-            label="Location"
-          /> */}
-
           <InputWrapper label="Location" error={form.errors.location}>
             <LocationInput form={form} />
           </InputWrapper>

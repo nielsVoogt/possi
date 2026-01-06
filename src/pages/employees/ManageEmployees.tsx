@@ -4,6 +4,7 @@ import InviteEmployeeModal from "./components/InviteEmployeeModal";
 import { LOCALSTORAGE_KEYS } from "../../constants/localStorageKeys";
 import PageHeader from "../../components/pageHeader/PageHeader";
 import SearchField from "../../components/searchField/SearchField";
+import TabFilter from "../../components/tabFilter/TabFilter";
 import ViewControl from "../../components/viewControl/ViewControl";
 import type { ViewPreference } from "../../types/viewPreference";
 import { useDisclosure } from "@mantine/hooks";
@@ -13,6 +14,7 @@ const ManageEmployees = () => {
   const [opened, { open, close }] = useDisclosure(false);
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [, setPreferredView] = useState<ViewPreference | undefined>(undefined);
+  const [selectedRole, setSelectedRole] = useState<string | null>(null);
 
   return (
     <>
@@ -22,25 +24,34 @@ const ManageEmployees = () => {
         </Button>
       </PageHeader>
 
-      <div className="flex items-center justify-between p-5 border-b border-b-white/20">
-        <SearchField
-          searchTerm={searchTerm}
-          setSearchTerm={setSearchTerm}
-          placeholder="Search employees..."
-        />
-        <ViewControl
-          localStorageKey={LOCALSTORAGE_KEYS.EMPLOYEES}
-          setPreferredView={setPreferredView}
-        />
-      </div>
+      <div className="flex flex-col h-[calc(100vh-96px)]">
+        <div className="flex items-center justify-between p-5 border-b border-b-white/20">
+          <SearchField
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+            placeholder="Search employees..."
+          />
+          <ViewControl
+            localStorageKey={LOCALSTORAGE_KEYS.EMPLOYEES}
+            setPreferredView={setPreferredView}
+          />
+        </div>
 
-      <div className="p-5">
-        <Employees
-          searchTerm={searchTerm}
-          localStorageKey={LOCALSTORAGE_KEYS.EMPLOYEES}
+        <TabFilter
+          setSelected={setSelectedRole}
+          selected={selectedRole}
+          tabs={["Admin", "Service", "Kitchen"]}
         />
 
-        <InviteEmployeeModal opened={opened} close={close} />
+        <div className="relative flex-1">
+          <Employees
+            searchTerm={searchTerm}
+            localStorageKey={LOCALSTORAGE_KEYS.EMPLOYEES}
+            selectedRole={selectedRole}
+          />
+
+          <InviteEmployeeModal opened={opened} close={close} />
+        </div>
       </div>
     </>
   );

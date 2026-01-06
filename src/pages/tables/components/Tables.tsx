@@ -14,22 +14,28 @@ interface TablesProps {
   searchTerm: string;
   setSelectedTable: Dispatch<SetStateAction<Table | null>>;
   localStorageKey: string;
+  selectedLocation: string | null;
 }
 
 const Tables = ({
   searchTerm,
   setSelectedTable,
   localStorageKey,
+  selectedLocation,
 }: TablesProps) => {
-  const { data: tables, isLoading } = useTables();
+  const { tables, isLoading } = useTables();
 
   const preferredView =
     readLocalStorageValue({ key: localStorageKey }) ?? VIEW_PREFERENCES.GRID;
 
+  const tablesByLocation = selectedLocation
+    ? tables?.filter((table) => table.location === selectedLocation)
+    : tables;
+
   const filteredTables =
     tables && searchTerm
-      ? matchSorter(tables, searchTerm, { keys: ["name"] })
-      : tables || [];
+      ? matchSorter(tablesByLocation ?? [], searchTerm, { keys: ["name"] })
+      : tablesByLocation || [];
 
   if (isLoading) return <LoadingOverlay />;
 
@@ -47,7 +53,7 @@ const Tables = ({
   if (preferredView === VIEW_PREFERENCES.GRID) {
     return (
       <ScrollArea
-        className="absolute top-0 bottom-0 left-0 right-0"
+        className="absolute top-0 bottom-0 left-0 right-0 overflow-x-hidden"
         type="always"
         h="100%"
       >

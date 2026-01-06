@@ -9,20 +9,15 @@ import {
 
 import type { UpsertTableFormValues } from "./UpsertTableModal";
 import type { UseFormReturnType } from "@mantine/form";
-import uniq from "lodash-es/uniq";
 import { useState } from "react";
 import { useTables } from "../../../hooks/useTables";
 
-const LocationInput = ({
-  form,
-}: {
+interface LocationInputProps {
   form: UseFormReturnType<UpsertTableFormValues>;
-}) => {
-  const { data: tables } = useTables();
+}
 
-  const existingTableLocations = uniq(
-    tables?.map((table) => table.location)
-  ) as string[];
+const LocationInput = ({ form }: LocationInputProps) => {
+  const { tableLocations } = useTables();
 
   const combobox = useCombobox({
     onDropdownClose: () => combobox.resetSelectedOption(),
@@ -31,8 +26,9 @@ const LocationInput = ({
 
   const [search, setSearch] = useState<string>("");
   const [data, setData] = useState<string[]>(
-    existingTableLocations.length ? existingTableLocations : []
+    tableLocations.length ? tableLocations : []
   );
+
   const [value, setValue] = useState<string[]>(
     form.values.location !== "" ? [form.values.location] : []
   );

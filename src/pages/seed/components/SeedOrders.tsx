@@ -1,15 +1,19 @@
 import { Button, Progress } from "@mantine/core";
 import { collection, doc, setDoc } from "firebase/firestore";
-import { generateSeedOrder } from "./generateSeedOrderData";
-import type { Order } from "../../../types/order";
-import { random } from "lodash-es";
-import { useAuth } from "../../../context/useAuth";
-import { db } from "../../../firebase";
-import { useState } from "react";
-import { getDays } from "./orderSeedUtils";
-import { showNotification } from "@mantine/notifications";
+import { generateSeedOrder, getDays } from "../utils/orderSeedUtils";
 
-const SeedOrders = () => {
+import type { Order } from "../../../types/order";
+import { db } from "../../../firebase";
+import { random } from "lodash-es";
+import { showNotification } from "@mantine/notifications";
+import { useAuth } from "../../../context/useAuth";
+import { useState } from "react";
+
+const SeedOrders = ({
+  setLoading,
+}: {
+  setLoading: React.Dispatch<React.SetStateAction<boolean>>;
+}) => {
   const { companyData } = useAuth();
   const companyId = companyData?.id;
 
@@ -28,33 +32,40 @@ const SeedOrders = () => {
     const days = getDays();
 
     days.forEach(async (date) => {
-      const orders: Order[] = [];
+      try {
+        setLoading(true);
+        const orders: Order[] = [];
 
-      [...Array(random(1, 3))].forEach(() => {
-        orders.push(generateSeedOrder(date));
-      });
+        [...Array(random(1, 3))].forEach(() => {
+          orders.push(generateSeedOrder(date));
+        });
 
-      for (const order of orders) {
-        await upsertOrder(order);
-        setPercentageCompleted(
-          (prev) => prev + 100 / (days.length * orders.length)
-        );
+        for (const order of orders) {
+          await upsertOrder(order);
+          setPercentageCompleted(
+            (prev) => prev + 100 / (days.length * orders.length)
+          );
+        }
+
+        showNotification({
+          title: "Seeding Complete",
+          message: "Seed orders have been added successfully.",
+        });
+      } finally {
+        setLoading(false);
       }
-
-      showNotification({
-        title: "Seeding Complete",
-        message: "Seed orders have been added successfully.",
-      });
     });
   };
 
   return (
-    <div className="flex items-center gap-2">
-      <Button variant="primary" onClick={handleOnSeedOrdersClick}>
-        Seed Orders
-      </Button>
-      <div className="flex-1">
-        <Progress value={percentageCompleted} />
+    <div className="p-5">
+      <div className="flex items-center gap-2">
+        <Button variant="primary" onClick={handleOnSeedOrdersClick}>
+          Seed Orders
+        </Button>
+        <div className="flex-1">
+          <Progress value={percentageCompleted} />
+        </div>
       </div>
     </div>
   );

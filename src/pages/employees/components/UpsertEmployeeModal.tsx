@@ -74,8 +74,6 @@ const UpsertEmployeeModal = ({
 
   useEffect(() => {
     if (employee) {
-      console.log(ROLES[employee?.role]);
-
       form.setValues({
         name: employee.name,
         email: employee.email,

@@ -73,7 +73,7 @@ const AllergensMultiselect = ({ form }: AllergensMultiselectProps) => {
             {values.length > 0 ? (
               values
             ) : (
-              <Input.Placeholder>Pick one or more values</Input.Placeholder>
+              <Input.Placeholder>Pick one or more allergens</Input.Placeholder>
             )}
 
             <Combobox.EventsTarget>

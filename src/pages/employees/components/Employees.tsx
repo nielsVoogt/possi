@@ -1,9 +1,9 @@
+import { LoadingOverlay, ScrollArea } from "@mantine/core";
 import { readLocalStorageValue, useDisclosure } from "@mantine/hooks";
 
 import type { Employee } from "../../../types/employee";
 import EmployeesGrid from "../views/EmployeesGrid";
 import EmployeesTable from "../views/EmployeesTable";
-import { LoadingOverlay } from "@mantine/core";
 import UpsertEmployeeModal from "./UpsertEmployeeModal";
 import { VIEW_PREFERENCES } from "../../../constants/viewPreferences";
 import { matchSorter } from "match-sorter";
@@ -13,9 +13,14 @@ import { useState } from "react";
 interface EmployeesProps {
   searchTerm: string;
   localStorageKey: string;
+  selectedRole: string | null;
 }
 
-const Employees = ({ searchTerm, localStorageKey }: EmployeesProps) => {
+const Employees = ({
+  searchTerm,
+  localStorageKey,
+  selectedRole,
+}: EmployeesProps) => {
   const { data: employees, isLoading } = useEmployees();
   const [opened, { open, close }] = useDisclosure(false);
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(
@@ -25,10 +30,16 @@ const Employees = ({ searchTerm, localStorageKey }: EmployeesProps) => {
   const preferredView =
     readLocalStorageValue({ key: localStorageKey }) ?? VIEW_PREFERENCES.GRID;
 
+  const employeesByRole = selectedRole
+    ? employees?.filter(
+        (employee) => employee.role === selectedRole.toUpperCase()
+      )
+    : employees;
+
   const filteredEmployees =
-    employees && searchTerm
-      ? matchSorter(employees, searchTerm, { keys: ["name"] })
-      : employees || [];
+    employeesByRole && searchTerm
+      ? matchSorter(employeesByRole ?? [], searchTerm, { keys: ["name"] })
+      : employeesByRole || [];
 
   const handleEditClick = (employee: Employee) => {
     setSelectedEmployee(employee);
@@ -38,12 +49,20 @@ const Employees = ({ searchTerm, localStorageKey }: EmployeesProps) => {
   if (isLoading) return <LoadingOverlay />;
 
   return (
-    <div>
+    <>
       {preferredView === VIEW_PREFERENCES.GRID && (
-        <EmployeesGrid
-          filteredEmployees={filteredEmployees}
-          onEditClick={handleEditClick}
-        />
+        <ScrollArea
+          className="absolute top-0 bottom-0 left-0 right-0 overflow-x-hidden"
+          type="always"
+          h="100%"
+        >
+          <div className="p-5">
+            <EmployeesGrid
+              filteredEmployees={filteredEmployees}
+              onEditClick={handleEditClick}
+            />
+          </div>
+        </ScrollArea>
       )}
 
       {preferredView === VIEW_PREFERENCES.TABLE && (
@@ -58,7 +77,7 @@ const Employees = ({ searchTerm, localStorageKey }: EmployeesProps) => {
         close={close}
         employee={selectedEmployee}
       />
-    </div>
+    </>
   );
 };
 
