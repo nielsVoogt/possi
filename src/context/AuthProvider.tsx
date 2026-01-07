@@ -58,11 +58,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     );
   }
 
-  // if (authLoading) {
-  //   console.log("authLoading LoadingOverlay");
-  //   return <LoadingOverlay visible={true} />;
-  // }
-
   return (
     <AuthContext.Provider
       value={{

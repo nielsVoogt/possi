@@ -14,21 +14,24 @@ const EmployeeTile = ({ employee, onEditClick }: EmployeeTileProps) => {
     <li className="w-full p-4 leading-snug transition-colors border rounded-sm bg-white/5 border-white/10">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="font-medium ">{employee.name}</h3>
+          <h3 className="font-medium ">
+            {employee.name}
+
+            {employee.inviteCode && (
+              <Badge
+                size="xs"
+                radius={"sm"}
+                color="green"
+                variant="dot"
+                className="relative -top-0.75 left-2 "
+              >
+                INVITED
+              </Badge>
+            )}
+          </h3>
           <p className="text-sm text-white/70">{employee.email}</p>
         </div>
-        <div className="shrink-0">
-          {employee.inviteCode && (
-            <Badge
-              size="sm"
-              radius={"sm"}
-              color="green"
-              className="relative -top-4"
-            >
-              INVITED
-            </Badge>
-          )}
-        </div>
+        <div className="shrink-0"></div>
       </div>
 
       <div className="flex items-center justify-between">
@@ -45,7 +48,6 @@ const EmployeeTile = ({ employee, onEditClick }: EmployeeTileProps) => {
             <ResendInviteEmailButton employee={employee} />
           )}
         </div>
-        <div>{employee.role}</div>
       </div>
     </li>
   );

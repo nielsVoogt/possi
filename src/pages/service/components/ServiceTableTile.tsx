@@ -3,6 +3,7 @@ import type { Table } from "../../../types/table";
 import { createInitialOrder } from "../../../api/orders";
 import { useAuth } from "../../../context/useAuth";
 import { useServiceStore } from "../store/serviceStore";
+import { useState } from "react";
 
 interface ServiceTableTileProps {
   table: Table;
@@ -43,8 +44,7 @@ const ServiceTableTile = ({ table }: ServiceTableTileProps) => {
           </p>
         </div>
 
-        {/* `selectedTable !== table` is to stop a flash of the badge */}
-        {selectedTable !== table && table.orderId && (
+        {table.orderId && (
           <Badge
             classNames={{ label: "font-normal" }}
             color="green"

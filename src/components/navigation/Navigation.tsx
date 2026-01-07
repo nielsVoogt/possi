@@ -32,6 +32,14 @@ const Navigation = () => {
       icon: <HandPlatter size={20} />,
       target: "_blank",
     },
+
+    // @TODO: re-enable when kitchen view is ready
+    // {
+    //   to: "/kitchen",
+    //   label: "Kitchen",
+    //   icon: <ChefHat size={20} />,
+    //   target: "_blank",
+    // },
   ];
 
   const handleLogout = async () => {
@@ -46,16 +54,19 @@ const Navigation = () => {
       </div>
 
       <nav className="p-6">
-        {currentEmployee?.role === ROLES.ADMIN &&
-          routes.map((route) => (
-            <NavigationLink
-              target={route.target}
-              label={route.label}
-              icon={route.icon}
-              key={route.to}
-              to={route.to}
-            />
-          ))}
+        {currentEmployee?.role === ROLES.ADMIN && (
+          <>
+            {routes.map((route) => (
+              <NavigationLink
+                target={route.target}
+                label={route.label}
+                icon={route.icon}
+                key={route.to}
+                to={route.to}
+              />
+            ))}
+          </>
+        )}
       </nav>
 
       <div className="p-6 mt-auto">
