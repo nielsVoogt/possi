@@ -3,14 +3,13 @@ import type { Table } from "../../../types/table";
 import { createInitialOrder } from "../../../api/orders";
 import { useAuth } from "../../../context/useAuth";
 import { useServiceStore } from "../store/serviceStore";
-import { useState } from "react";
 
 interface ServiceTableTileProps {
   table: Table;
 }
 
 const ServiceTableTile = ({ table }: ServiceTableTileProps) => {
-  const { setSelectedTable, selectedTable } = useServiceStore();
+  const { setSelectedTable } = useServiceStore();
   const { companyData } = useAuth();
 
   const handleTableSelect = async (table: Table) => {
