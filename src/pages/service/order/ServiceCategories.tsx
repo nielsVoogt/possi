@@ -1,6 +1,6 @@
 import type { Category } from "../../../types/category";
 import ScrollableContainer from "../components/ScrollableContainer";
-import ServiceCategoryTile from "./ServiceCategoryTile";
+import ServiceCategoryTile from "./components/ServiceCategoryTile";
 import { useCategories } from "../../../hooks/useCategories";
 
 const ServiceCategories = ({ loading }: { loading: boolean }) => {

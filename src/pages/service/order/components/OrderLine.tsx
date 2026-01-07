@@ -1,12 +1,12 @@
 import { Badge, UnstyledButton } from "@mantine/core";
 import type { Dispatch, SetStateAction } from "react";
 
-import { ALLERGENS } from "../../../constants/allergens";
-import MEAL_COURSES from "../../../constants/mealCourses";
-import type { OrderLine as OrderLineType } from "../../../types/order";
+import { ALLERGENS } from "../../../../constants/allergens";
+import MEAL_COURSES from "../../../../constants/mealCourses";
+import type { OrderLine as OrderLineType } from "../../../../types/order";
 import { SquarePen } from "lucide-react";
-import { formatPrice } from "../../../utils/formatPrice";
-import { useServiceStore } from "../store/serviceStore";
+import { formatPrice } from "../../../../utils/formatPrice";
+import { useServiceStore } from "../../store/serviceStore";
 
 interface OrderLineProps {
   orderLine: OrderLineType;

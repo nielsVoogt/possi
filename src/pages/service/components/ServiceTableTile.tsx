@@ -9,7 +9,7 @@ interface ServiceTableTileProps {
 }
 
 const ServiceTableTile = ({ table }: ServiceTableTileProps) => {
-  const { setSelectedTable } = useServiceStore();
+  const { setSelectedTable, selectedTable } = useServiceStore();
   const { companyData } = useAuth();
 
   const handleTableSelect = async (table: Table) => {
@@ -35,17 +35,22 @@ const ServiceTableTile = ({ table }: ServiceTableTileProps) => {
       className="w-full p-4 leading-snug transition-colors border rounded-sm bg-white/5 border-white/10"
       onClick={() => handleTableSelect(table)}
     >
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-start justify-between">
         <div>
-          <h3 className="text-xl font-medium">{table.name}</h3>
+          <h3 className="text-lg font-medium">{table.name}</h3>
           <p className="text-sm text-white/70">
             {table.location} - Seats {table.capacity}
           </p>
         </div>
-      </div>
-      <div>
-        {table.orderId && (
-          <Badge variant="outline" color="green">
+
+        {/* `selectedTable !== table` is to stop a flash of the badge */}
+        {selectedTable !== table && table.orderId && (
+          <Badge
+            classNames={{ label: "font-normal" }}
+            color="green"
+            variant="dot"
+            size="sm"
+          >
             Open order
           </Badge>
         )}

@@ -23,8 +23,10 @@ const OrderDetailDrawer = ({
       position="right"
       className="relative"
       classNames={{
-        content: "h-screen grid grid-rows-[70px_auto]",
+        content:
+          "h-screen grid grid-rows-[70px_auto] rounded-lg overflow-hidden",
         body: "grid grid-rows-[auto_142px] p-0",
+        inner: "p-3.5",
       }}
     >
       <Drawer.Overlay />

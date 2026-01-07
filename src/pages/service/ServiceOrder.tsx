@@ -1,7 +1,7 @@
 import OrderViewHeader from "./components/OrderViewHeader";
-import ServiceCart from "./cart/ServiceCart";
-import ServiceCategories from "./categories/ServiceCategories";
-import ServiceProducts from "./products/ServiceProducts";
+import ServiceCart from "./order/ServiceCart";
+import ServiceCategories from "./order/ServiceCategories";
+import ServiceProducts from "./order/ServiceProducts";
 import { useCategories } from "../../hooks/useCategories";
 import { useProducts } from "./hooks/useProducts";
 import { useServiceStore } from "./store/serviceStore";

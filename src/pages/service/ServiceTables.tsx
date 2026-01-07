@@ -1,13 +1,17 @@
 import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import { useEffect, useState } from "react";
 
-import ScrollableContainer from "../components/ScrollableContainer";
-import ServiceTableTile from "../tables/ServiceTableTile";
-import type { Table } from "../../../types/table";
-import { db } from "../../../firebase";
-import { useAuth } from "../../../context/useAuth";
+import ScrollableContainer from "./components/ScrollableContainer";
+import ServiceTableTile from "./components/ServiceTableTile";
+import type { Table } from "../../types/table";
+import { db } from "../../firebase";
+import { useAuth } from "../../context/useAuth";
 
-const ServiceTables = () => {
+interface ServiceTablesProps {
+  selectedLocation: string | null;
+}
+
+const ServiceTables = ({ selectedLocation }: ServiceTablesProps) => {
   const { companyData } = useAuth();
   const [loadingTables, setLoadingTables] = useState<boolean>(true);
   const [tables, setTables] = useState<Table[]>([]);
@@ -57,9 +61,13 @@ const ServiceTables = () => {
   return (
     <ScrollableContainer loading={loadingTables}>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-4">
-        {tables?.map((table: Table) => (
-          <ServiceTableTile key={table.id} table={table} />
-        ))}
+        {tables
+          .filter(
+            (table) => !selectedLocation || table.location === selectedLocation
+          )
+          .map((table: Table) => (
+            <ServiceTableTile key={table.id} table={table} />
+          ))}
       </ul>
     </ScrollableContainer>
   );

@@ -5,6 +5,9 @@ import SeedProducts from "./components/SeedProducts";
 import SeedTables from "./components/SeedTables";
 import { useState } from "react";
 
+// Page to seed initial data for a test company
+// Not linked anywhere in the app, access via /seed route manually
+
 const Seed = () => {
   const [loading, setLoading] = useState<boolean>(false);
 

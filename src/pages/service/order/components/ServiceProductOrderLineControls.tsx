@@ -1,14 +1,14 @@
 import { MinusIcon, PlusIcon } from "lucide-react";
 
-import MEAL_COURSES from "../../../constants/mealCourses";
-import type { OrderLine } from "../../../types/order";
-import type { Product } from "../../../types/product";
+import MEAL_COURSES from "../../../../constants/mealCourses";
+import type { OrderLine } from "../../../../types/order";
+import type { Product } from "../../../../types/product";
 import { UnstyledButton } from "@mantine/core";
 import { clsx } from "clsx";
-import { useAuth } from "../../../context/useAuth";
-import { useCartStore } from "../store/cartStore";
-import { useCategories } from "../../../hooks/useCategories";
-import { useServiceStore } from "../store/serviceStore";
+import { useAuth } from "../../../../context/useAuth";
+import { useCartStore } from "../../store/cartStore";
+import { useCategories } from "../../../../hooks/useCategories";
+import { useServiceStore } from "../../store/serviceStore";
 
 const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
   const { currentEmployee } = useAuth();

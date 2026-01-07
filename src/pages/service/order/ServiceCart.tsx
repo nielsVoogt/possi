@@ -1,12 +1,12 @@
 import { AnimatePresence, motion } from "motion/react";
 
-import EditOrderLine from "./EditOrderLine";
+import EditOrderLine from "./components/EditOrderLine";
 import EmptyMessage from "../../../components/emptyMessage/EmptyMessage";
 import { LoadingOverlay } from "@mantine/core";
-import OrderLine from "./OrderLine";
+import OrderLine from "./components/OrderLine";
 import type { OrderLine as OrderLineType } from "../../../types/order";
 import OrderTotals from "../../../components/orderTotals/OrderTotals";
-import ProceedToPayment from "./ProceedToPayment";
+import ProceedToPayment from "./components/ProceedToPayment";
 import ScrollableContainer from "../components/ScrollableContainer";
 import { groupBy } from "lodash-es";
 import { useCartStore } from "../store/cartStore";

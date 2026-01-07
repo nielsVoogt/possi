@@ -1,19 +1,25 @@
-import { Button } from "@mantine/core";
-import type { Order } from "../../../types/order";
-import { closeOrder } from "../../../api/orders";
+import { useState, type Dispatch, type SetStateAction } from "react";
+
+import { Button, LoadingOverlay } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { showNotification } from "@mantine/notifications";
-import { useAuth } from "../../../context/useAuth";
-import { useCartStore } from "../store/cartStore";
-import { useServiceStore } from "../store/serviceStore";
-import { useState } from "react";
+import { closeOrder } from "../../../../api/orders";
+import OrderTotals from "../../../../components/orderTotals/OrderTotals";
+import { useAuth } from "../../../../context/useAuth";
+import type { Order } from "../../../../types/order";
+import { useCartStore } from "../../store/cartStore";
+import { useServiceStore } from "../../store/serviceStore";
 
-const ProceedToPayment = ({ order }: { order: Partial<Order> }) => {
+interface OrderSummaryProps {
+  order?: Omit<Order, "createdAt" | "updatedAt">;
+  setClosingOrder?: Dispatch<SetStateAction<boolean>>;
+}
+
+const OrderSummary = ({ order }: OrderSummaryProps) => {
   const { companyData } = useAuth();
   const { setSelectedTable } = useServiceStore();
   const clearCart = useCartStore((state) => state.clearCart);
   const [closingOrder, setClosingOrder] = useState<boolean>(false);
-
   const handleOnCloseOrder = async () => {
     if (!setClosingOrder || !order || !companyData?.id) {
       return;
@@ -54,6 +60,8 @@ const ProceedToPayment = ({ order }: { order: Partial<Order> }) => {
       size: "sm",
       children: (
         <>
+          {closingOrder && <LoadingOverlay visible={true} />}
+
           <div className="text-sm">
             This is where the payment processing would take place. Because I
             consider this to be outside of the scope for a portfolio project,
@@ -64,8 +72,6 @@ const ProceedToPayment = ({ order }: { order: Partial<Order> }) => {
             onClick={handleOnCloseOrder}
             className="mt-5"
             fullWidth
-            loading={closingOrder}
-            disabled={closingOrder}
           >
             I understand, close order
           </Button>
@@ -76,16 +82,21 @@ const ProceedToPayment = ({ order }: { order: Partial<Order> }) => {
   };
 
   return (
-    <Button
-      variant="primary"
-      size="md"
-      className="w-full"
-      disabled={!order || order.orderLines?.length === 0}
-      onClick={handleOnProceedToPaymentClick}
-    >
-      <span className="text-sm!">Proceed to payment</span>
-    </Button>
+    <section className="p-5 border-t bg-white/5 border-white/10">
+      <OrderTotals order={order || null} />
+      <div className="flex justify-between gap-5 mt-5">
+        <Button
+          variant="primary"
+          size="md"
+          className="w-full"
+          disabled={!order || order.orderLines.length === 0}
+          onClick={handleOnProceedToPaymentClick}
+        >
+          <span className="text-sm!">Proceed to payment</span>
+        </Button>
+      </div>
+    </section>
   );
 };
 
-export default ProceedToPayment;
+export default OrderSummary;

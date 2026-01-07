@@ -1,12 +1,12 @@
 import { Button, Chip, InputWrapper, Textarea } from "@mantine/core";
 import { ChevronLeft, Skull } from "lucide-react";
 
-import { ALLERGENS } from "../../../constants/allergens";
-import type { Allergen } from "../../../types/allergen";
-import type { OrderLine } from "../../../types/order";
-import { formatPrice } from "../../../utils/formatPrice";
+import { ALLERGENS } from "../../../../constants/allergens";
+import type { Allergen } from "../../../../types/allergen";
+import type { OrderLine } from "../../../../types/order";
+import { formatPrice } from "../../../../utils/formatPrice";
 import { modals } from "@mantine/modals";
-import { useCartStore } from "../store/cartStore";
+import { useCartStore } from "../../store/cartStore";
 import { useForm } from "@mantine/form";
 
 interface EditOrderLineProps {

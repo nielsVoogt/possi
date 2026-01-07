@@ -21,7 +21,7 @@ const Employees = ({
   localStorageKey,
   selectedRole,
 }: EmployeesProps) => {
-  const { data: employees, isLoading } = useEmployees();
+  const { employees, isLoading } = useEmployees();
   const [opened, { open, close }] = useDisclosure(false);
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(
     null

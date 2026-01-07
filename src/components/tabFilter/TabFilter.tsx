@@ -1,61 +1,37 @@
-import { UnstyledButton } from "@mantine/core";
-import clsx from "clsx";
+import TabFilterButton from "./TabFIlterButton";
 
 interface TabFilterProps {
   setSelected: (_: string | null) => void;
   selected: string | null;
   tabs: string[];
+  lg?: boolean;
 }
 
-const TabFilter = ({ setSelected, selected, tabs }: TabFilterProps) => {
-  // const { tableLocations } = useTables();
-
+const TabFilter = ({ setSelected, selected, tabs, lg }: TabFilterProps) => {
   return (
     <nav>
       <ul className="flex px-2 border-b divide-x divide-white/20 border-b-white/20">
         <li>
-          <LocationFilterButton
-            tab="All"
-            isSelected={selected === null}
+          <TabFilterButton
             onClick={() => setSelected(null)}
+            isSelected={selected === null}
+            tab="All"
+            lg={lg}
           />
         </li>
 
         {tabs.map((tab) => (
           <li key={tab}>
-            <LocationFilterButton
-              tab={tab}
-              isSelected={selected === tab}
+            <TabFilterButton
               onClick={() => setSelected(tab)}
+              isSelected={selected === tab}
+              tab={tab}
+              lg={lg}
             />
           </li>
         ))}
       </ul>
     </nav>
-  );
-};
-
-interface LocationFilterButtonProps {
-  tab: string;
-  isSelected: boolean;
-  onClick: (location: string) => void;
-}
-
-const LocationFilterButton = ({
-  tab,
-  isSelected,
-  onClick,
-}: LocationFilterButtonProps) => {
-  return (
-    <UnstyledButton
-      onClick={() => onClick(tab)}
-      className={clsx(
-        "py-2 px-4 hover:text-primary transition-colors text-sm",
-        isSelected ? "text-primary pointer-events-none" : ""
-      )}
-    >
-      {tab}
-    </UnstyledButton>
   );
 };
 
