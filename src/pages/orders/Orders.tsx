@@ -2,7 +2,6 @@ import { LoadingOverlay, Select } from "@mantine/core";
 import { useEffect, useState } from "react";
 
 import type { Order } from "../../types/order";
-import OrderChart from "./components/OrderChart";
 import OrderDetailDrawer from "./components/OrderDetailsDrawer";
 import OrderTableWrapper from "./views/OrderTableWrapper";
 import PageHeader from "../../components/pageHeader/PageHeader";
@@ -12,18 +11,15 @@ import { useDisclosure } from "@mantine/hooks";
 import useOrders from "./hooks/useOrders";
 
 const Orders = () => {
-  const [searchTerm, setSearchTerm] = useState<string>("");
   const { orders, isLoading, selectedYear, setSelectedYear } = useOrders();
 
+  const [searchTerm, setSearchTerm] = useState<string>("");
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
-  // const [selectedYear, setSelectedYear] = useState<string>("2025");
 
   const [opened, { open, close }] = useDisclosure(false);
 
   useEffect(() => {
-    if (selectedOrder) {
-      open();
-    }
+    if (selectedOrder) open();
   }, [selectedOrder, open]);
 
   const handleClose = () => {
@@ -31,20 +27,12 @@ const Orders = () => {
     close();
   };
 
-  const ordersByYear = orders?.filter((order) => {
-    if (!order.updatedAt) return false;
-    const updatedAtYear = new Date(
-      (order.updatedAt.seconds || 0) * 1000
-    ).getFullYear();
-    return updatedAtYear.toString() === selectedYear;
-  });
-
   const filteredOrders =
     orders && searchTerm
-      ? matchSorter(ordersByYear ?? [], searchTerm, {
+      ? matchSorter(orders, searchTerm, {
           keys: ["table.name", "status"],
         })
-      : ordersByYear || [];
+      : orders || [];
 
   return (
     <>
@@ -70,9 +58,7 @@ const Orders = () => {
           {isLoading ? (
             <LoadingOverlay visible={isLoading} />
           ) : (
-            <div className="grid grid-rows-[200px_1fr] gap-5 p-5 flex-1 h-full">
-              <OrderChart orders={orders ?? []} selectedYear={selectedYear} />
-
+            <div className="flex-1 h-full p-5">
               <OrderTableWrapper
                 filteredOrders={filteredOrders}
                 setSelectedOrder={setSelectedOrder}

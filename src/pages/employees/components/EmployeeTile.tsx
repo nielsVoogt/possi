@@ -20,10 +20,11 @@ const EmployeeTile = ({ employee, onEditClick }: EmployeeTileProps) => {
             {employee.inviteCode && (
               <Badge
                 size="xs"
-                radius={"sm"}
+                radius="sm"
                 color="green"
                 variant="dot"
                 className="relative -top-0.75 left-2 "
+                classNames={{ label: "font-normal" }}
               >
                 INVITED
               </Badge>

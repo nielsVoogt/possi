@@ -1,5 +1,6 @@
 import {
   ClipboardPenLine,
+  Gauge,
   Hamburger,
   HandPlatter,
   Power,
@@ -22,6 +23,7 @@ const Navigation = () => {
   const navigate = useNavigate();
 
   const routes = [
+    { to: "/dashboard", label: "Dashboard", icon: <Gauge size={20} /> },
     { to: "/orders", label: "Orders", icon: <ClipboardPenLine size={20} /> },
     { to: "/products", label: "Products", icon: <Hamburger size={20} /> },
     { to: "/tables", label: "Tables", icon: <Tag size={20} /> },

@@ -47,10 +47,12 @@ const ServiceTableTile = ({ table }: ServiceTableTileProps) => {
 
           {table.orderId && (
             <Badge
-              classNames={{ label: "font-normal" }}
+              size="xs"
+              radius="sm"
               color="green"
               variant="dot"
-              size="sm"
+              className="relative -top-0.75 -right-0.5"
+              classNames={{ label: "font-normal" }}
             >
               Open order
             </Badge>

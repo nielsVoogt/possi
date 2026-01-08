@@ -1,0 +1,21 @@
+import { fetchOrders } from "../api/orders";
+import { useAuth } from "../context/useAuth";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+
+const useOrders = () => {
+  const { companyData } = useAuth();
+  const companyId = companyData?.id;
+
+  const [selectedYear, setSelectedYear] = useState<string>("2026");
+
+  const { data: orders, isLoading } = useQuery({
+    queryKey: ["orders", companyId, selectedYear],
+    queryFn: () => fetchOrders({ companyId: companyId!, year: selectedYear }),
+    enabled: !!companyId,
+  });
+
+  return { orders, isLoading, selectedYear, setSelectedYear };
+};
+
+export default useOrders;

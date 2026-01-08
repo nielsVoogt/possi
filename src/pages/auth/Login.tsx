@@ -49,7 +49,7 @@ const Login = () => {
       }
 
       if (currentEmployee.role === ROLES.ADMIN) {
-        navigate("/orders", { replace: true });
+        navigate("/dashboard", { replace: true });
       }
     }
   }, [currentEmployee, navigate]);

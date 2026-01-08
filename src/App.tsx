@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import AppLayout from "./components/layout/AppLayout";
 import AuthLayout from "./components/layout/AuthLayout";
 import { AuthProvider } from "./context/AuthProvider";
+import Dashboard from "./pages/dashboard/Dashboard";
 import Forbidden from "./pages/error/Forbidden";
 import Join from "./pages/auth/Join";
 import Login from "./pages/auth/Login";
@@ -40,6 +41,7 @@ function App() {
 
       <Route element={<AppLayout />}>
         <Route element={<ProtectedRoute roles={[ROLES.ADMIN]} />}>
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/orders" element={<Orders />} />
           <Route path="/tables" element={<ManageTables />} />
           <Route path="/products" element={<ManageProducts />} />

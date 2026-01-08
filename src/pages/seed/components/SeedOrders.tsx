@@ -46,13 +46,12 @@ const SeedOrders = ({
             (prev) => prev + 100 / (days.length * orders.length)
           );
         }
-
+      } finally {
+        setLoading(false);
         showNotification({
           title: "Seeding Complete",
           message: "Seed orders have been added successfully.",
         });
-      } finally {
-        setLoading(false);
       }
     });
   };

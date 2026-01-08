@@ -1,0 +1,106 @@
+import { LoadingOverlay, Select } from "@mantine/core";
+import {
+  getMostPopularDish,
+  getMostProfitableDish,
+  getSalesByMealCourse,
+  getTotalRevenue,
+} from "./utils/orderAnalytics";
+
+import MEAL_COURSES from "../../constants/mealCourses";
+import MealCourseStatistic from "./components/MealCourseStatistic";
+import OrderChart from "./components/OrderChart";
+import PageHeader from "../../components/pageHeader/PageHeader";
+import { formatPrice } from "../../utils/formatPrice";
+import { useMemo } from "react";
+import useOrders from "../../hooks/useOrders";
+
+const Dashboard = () => {
+  const { orders, isLoading, selectedYear, setSelectedYear } = useOrders();
+
+  console.log(orders);
+
+  const analytics = useMemo(() => {
+    return {
+      totalRevenue: getTotalRevenue(orders ?? []),
+      mostPopular: getMostPopularDish(orders ?? []),
+      mostProfitable: getMostProfitableDish(orders ?? []),
+      salesByCourse: getSalesByMealCourse(orders ?? []),
+    };
+  }, [orders]);
+
+  if (isLoading || !orders) return <p>Loading…</p>;
+
+  return (
+    <>
+      <PageHeader title="Dashboard" subtitle="Your restaurant statistics">
+        <Select
+          size="sm"
+          value={selectedYear}
+          checkIconPosition="right"
+          onChange={(year) => year && setSelectedYear(year)}
+          data={["2025", "2026"]}
+        />
+      </PageHeader>
+
+      <div className="flex-col flex-1 p-5 ">
+        <LoadingOverlay visible={isLoading} />
+        {/* <div> */}
+        {/* <p>
+            <strong>Total revenue:</strong>
+            <div>{formatPrice(analytics.totalRevenue)}</div>
+          </p> */}
+
+        <div className="grid gap-5">
+          <h1 className="text-lg font-medium">Revenue</h1>
+          <div className="grid grid-cols-4 gap-5">
+            <MealCourseStatistic
+              mealCourse={MEAL_COURSES.STARTER}
+              revenue={analytics.salesByCourse[MEAL_COURSES.STARTER]}
+            />
+            <MealCourseStatistic
+              mealCourse={MEAL_COURSES.MAIN}
+              revenue={analytics.salesByCourse[MEAL_COURSES.MAIN]}
+            />
+            <MealCourseStatistic
+              mealCourse={MEAL_COURSES.DESSERT}
+              revenue={analytics.salesByCourse[MEAL_COURSES.DESSERT]}
+            />
+            <MealCourseStatistic
+              mealCourse={MEAL_COURSES.DRINKS}
+              revenue={analytics.salesByCourse[MEAL_COURSES.DRINKS]}
+            />
+          </div>
+
+          <div className="flex-1 p-5 pl-0 pt-8 border rounded-[5px] bg-white/10 border-white/10 h-[200px]">
+            <OrderChart orders={orders ?? []} selectedYear={selectedYear} />
+          </div>
+
+          <h1 className="text-lg font-medium">Populairity</h1>
+          <div className="grid grid-cols-2 gap-5">
+            <section className="relative flex flex-col w-full p-4 leading-snug transition-colors border rounded-sm pl-7 bg-white/10 border-white/10">
+              <h1 className="text-sm">Most popular dish:</h1>
+              <h2 className="text-2xl font-medium">
+                {analytics.mostPopular.name}
+              </h2>
+              <p className="text-sm opacity-50">
+                {analytics.mostPopular.quantity} sold
+              </p>
+            </section>
+
+            <section className="relative flex flex-col w-full p-4 leading-snug transition-colors border rounded-sm pl-7 bg-white/10 border-white/10">
+              <h1 className="text-sm">Most profitable dish:</h1>
+              <h2 className="text-2xl font-medium">
+                {analytics.mostProfitable.name}
+              </h2>
+              <p className="text-sm opacity-50">
+                {formatPrice(analytics.mostProfitable.revenue)}
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Dashboard;
