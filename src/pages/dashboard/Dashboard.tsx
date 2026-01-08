@@ -27,7 +27,7 @@ const Dashboard = () => {
     };
   }, [orders]);
 
-  if (isLoading || !orders) return <p>Loading…</p>;
+  // if (isLoading || !orders) return <p>Loading…</p>;
 
   return (
     <>
@@ -88,10 +88,10 @@ const Dashboard = () => {
                 <div>
                   <h1 className="text-sm">Most popular dish:</h1>
                   <h2 className="text-xl font-medium">
-                    {analytics.mostPopular.name ?? "N/A"}
+                    {analytics.mostPopular?.name ?? "N/A"}
                   </h2>
                   <p className="text-sm opacity-50">
-                    {analytics.mostPopular.quantity
+                    {analytics.mostPopular
                       ? `${analytics.mostPopular.quantity} sold`
                       : "N/A"}
                   </p>
@@ -107,10 +107,10 @@ const Dashboard = () => {
                 <div>
                   <h1 className="text-sm">Most profitable dish:</h1>
                   <h2 className="text-xl font-medium">
-                    {analytics.mostProfitable.name ?? "N/A"}
+                    {analytics.mostProfitable?.name ?? "N/A"}
                   </h2>
                   <p className="text-sm opacity-50">
-                    {formatPrice(analytics.mostProfitable.revenue ?? 0)}
+                    {formatPrice(analytics.mostProfitable?.revenue ?? 0)}
                   </p>
                 </div>
               </div>
