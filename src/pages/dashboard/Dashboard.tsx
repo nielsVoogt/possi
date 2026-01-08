@@ -88,10 +88,12 @@ const Dashboard = () => {
                 <div>
                   <h1 className="text-sm">Most popular dish:</h1>
                   <h2 className="text-xl font-medium">
-                    {analytics.mostPopular.name}
+                    {analytics.mostPopular.name ?? "N/A"}
                   </h2>
                   <p className="text-sm opacity-50">
-                    {analytics.mostPopular.quantity} sold
+                    {analytics.mostPopular.quantity
+                      ? `${analytics.mostPopular.quantity} sold`
+                      : "N/A"}
                   </p>
                 </div>
               </div>
@@ -105,10 +107,10 @@ const Dashboard = () => {
                 <div>
                   <h1 className="text-sm">Most profitable dish:</h1>
                   <h2 className="text-xl font-medium">
-                    {analytics.mostProfitable.name}
+                    {analytics.mostProfitable.name ?? "N/A"}
                   </h2>
                   <p className="text-sm opacity-50">
-                    {formatPrice(analytics.mostProfitable.revenue)}
+                    {formatPrice(analytics.mostProfitable.revenue ?? 0)}
                   </p>
                 </div>
               </div>
