@@ -1,3 +1,4 @@
+import { HandCoins, Trophy } from "lucide-react";
 import { LoadingOverlay, Select } from "@mantine/core";
 import {
   getMostPopularDish,
@@ -46,12 +47,19 @@ const Dashboard = () => {
         <LoadingOverlay visible={isLoading} />
         {/* <div> */}
         {/* <p>
-            <strong>Total revenue:</strong>
-            <div>{formatPrice(analytics.totalRevenue)}</div>
+           
           </p> */}
 
         <div className="grid gap-5">
-          <h1 className="text-lg font-medium">Revenue</h1>
+          <div className="flex items-center justify-between">
+            <div className="flex flex-col items-start">
+              <small className="leading-snug opacity-50">Total revenue:</small>
+              <div className="text-3xl font-medium">
+                {formatPrice(analytics.totalRevenue)}
+              </div>
+            </div>
+          </div>
+
           <div className="grid grid-cols-4 gap-5">
             <MealCourseStatistic
               mealCourse={MEAL_COURSES.STARTER}
@@ -77,24 +85,38 @@ const Dashboard = () => {
 
           <h1 className="text-lg font-medium">Populairity</h1>
           <div className="grid grid-cols-2 gap-5">
-            <section className="relative flex flex-col w-full p-4 leading-snug transition-colors border rounded-sm pl-7 bg-white/10 border-white/10">
-              <h1 className="text-sm">Most popular dish:</h1>
-              <h2 className="text-2xl font-medium">
-                {analytics.mostPopular.name}
-              </h2>
-              <p className="text-sm opacity-50">
-                {analytics.mostPopular.quantity} sold
-              </p>
+            <section className="relative flex flex-col w-full p-4 leading-snug transition-colors border rounded-sm bg-white/10 border-white/10">
+              <div className="flex items-center gap-5">
+                <div className="flex items-center justify-center h-full rounded-sm bg-white/10 aspect-square">
+                  <Trophy size={32} />
+                </div>
+                <div>
+                  <h1 className="text-sm">Most popular dish:</h1>
+                  <h2 className="text-xl font-medium">
+                    {analytics.mostPopular.name}
+                  </h2>
+                  <p className="text-sm opacity-50">
+                    {analytics.mostPopular.quantity} sold
+                  </p>
+                </div>
+              </div>
             </section>
 
-            <section className="relative flex flex-col w-full p-4 leading-snug transition-colors border rounded-sm pl-7 bg-white/10 border-white/10">
-              <h1 className="text-sm">Most profitable dish:</h1>
-              <h2 className="text-2xl font-medium">
-                {analytics.mostProfitable.name}
-              </h2>
-              <p className="text-sm opacity-50">
-                {formatPrice(analytics.mostProfitable.revenue)}
-              </p>
+            <section className="relative flex flex-col w-full p-4 leading-snug transition-colors border rounded-sm bg-white/10 border-white/10">
+              <div className="flex items-center gap-5">
+                <div className="flex items-center justify-center h-full rounded-sm bg-white/10 aspect-square">
+                  <HandCoins size={32} />
+                </div>
+                <div>
+                  <h1 className="text-sm">Most profitable dish:</h1>
+                  <h2 className="text-xl font-medium">
+                    {analytics.mostProfitable.name}
+                  </h2>
+                  <p className="text-sm opacity-50">
+                    {formatPrice(analytics.mostProfitable.revenue)}
+                  </p>
+                </div>
+              </div>
             </section>
           </div>
         </div>

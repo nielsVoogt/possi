@@ -33,7 +33,7 @@ const MealCourseStatistic = ({
         <div>
           <h1 className="text-sm leading-tight">{mealCourse}</h1>
           <h2 className="text-xl font-medium leading-tight">
-            {formatPrice(revenue)}
+            {formatPrice(revenue ?? 0)}
           </h2>
         </div>
       </div>
