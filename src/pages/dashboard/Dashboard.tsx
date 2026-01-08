@@ -18,8 +18,6 @@ import useOrders from "../../hooks/useOrders";
 const Dashboard = () => {
   const { orders, isLoading, selectedYear, setSelectedYear } = useOrders();
 
-  console.log(orders);
-
   const analytics = useMemo(() => {
     return {
       totalRevenue: getTotalRevenue(orders ?? []),
@@ -33,23 +31,13 @@ const Dashboard = () => {
 
   return (
     <>
-      <PageHeader title="Dashboard" subtitle="Your restaurant statistics">
-        <Select
-          size="sm"
-          value={selectedYear}
-          checkIconPosition="right"
-          onChange={(year) => year && setSelectedYear(year)}
-          data={["2025", "2026"]}
-        />
-      </PageHeader>
+      <PageHeader
+        title="Dashboard"
+        subtitle="Your restaurant statistics"
+      ></PageHeader>
 
       <div className="flex-col flex-1 p-5 ">
         <LoadingOverlay visible={isLoading} />
-        {/* <div> */}
-        {/* <p>
-           
-          </p> */}
-
         <div className="grid gap-5">
           <div className="flex items-center justify-between">
             <div className="flex flex-col items-start">
@@ -58,6 +46,13 @@ const Dashboard = () => {
                 {formatPrice(analytics.totalRevenue)}
               </div>
             </div>
+            <Select
+              size="sm"
+              value={selectedYear}
+              checkIconPosition="right"
+              onChange={(year) => year && setSelectedYear(year)}
+              data={["2025", "2026"]}
+            />
           </div>
 
           <div className="grid grid-cols-4 gap-5">

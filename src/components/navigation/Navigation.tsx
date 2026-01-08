@@ -1,4 +1,5 @@
 import {
+  ChefHat,
   ClipboardPenLine,
   Gauge,
   Hamburger,
@@ -34,14 +35,13 @@ const Navigation = () => {
       icon: <HandPlatter size={20} />,
       target: "_blank",
     },
-
-    // @TODO: re-enable when kitchen view is ready
-    // {
-    //   to: "/kitchen",
-    //   label: "Kitchen",
-    //   icon: <ChefHat size={20} />,
-    //   target: "_blank",
-    // },
+    {
+      to: "/kitchen",
+      label: "Kitchen",
+      icon: <ChefHat size={20} />,
+      target: "_blank",
+      disabled: true,
+    },
   ];
 
   const handleLogout = async () => {
@@ -61,6 +61,7 @@ const Navigation = () => {
             {routes.map((route) => (
               <NavigationLink
                 target={route.target}
+                disabled={route.disabled}
                 label={route.label}
                 icon={route.icon}
                 key={route.to}

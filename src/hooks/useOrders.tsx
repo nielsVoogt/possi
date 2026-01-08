@@ -7,7 +7,7 @@ const useOrders = () => {
   const { companyData } = useAuth();
   const companyId = companyData?.id;
 
-  const [selectedYear, setSelectedYear] = useState<string>("2026");
+  const [selectedYear, setSelectedYear] = useState<string>("2025");
 
   const { data: orders, isLoading } = useQuery({
     queryKey: ["orders", companyId, selectedYear],
