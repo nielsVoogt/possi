@@ -19,6 +19,18 @@ export function getTotalVat(orders: Order[]) {
   return getClosedOrders(orders).reduce((sum, o) => sum + o.vatAmount, 0);
 }
 
+export function getMostPopularDish(orders: Order[]) {
+  const stats = getProductStats(orders);
+
+  return stats.sort((a, b) => b.quantity - a.quantity)[0];
+}
+
+export function getMostProfitableDish(orders: Order[]) {
+  const stats = getProductStats(orders);
+
+  return stats.sort((a, b) => b.revenue - a.revenue)[0];
+}
+
 export function getProductStats(orders: Order[]) {
   const map = new Map<string, ProductStats>();
 
@@ -47,18 +59,6 @@ export function getProductStats(orders: Order[]) {
   }
 
   return Array.from(map.values());
-}
-
-export function getMostPopularDish(orders: Order[]) {
-  const stats = getProductStats(orders);
-
-  return stats.sort((a, b) => b.quantity - a.quantity)[0];
-}
-
-export function getMostProfitableDish(orders: Order[]) {
-  const stats = getProductStats(orders);
-
-  return stats.sort((a, b) => b.revenue - a.revenue)[0];
 }
 
 export function getSalesByMealCourse(orders: Order[]) {

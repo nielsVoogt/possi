@@ -12,7 +12,7 @@ const ServiceCategoryTile = ({ category }: { category: Category }) => {
         onClick={() =>
           categoryId !== category.id && setCategoryId(category.id!)
         }
-        className="relative w-full p-4 px-6 leading-snug text-black transition-colors border rounded-sm border-white/10 hover:cursor-pointer min-h-24"
+        className="relative flex w-full p-4 px-6 leading-snug text-black transition-colors border rounded-sm border-white/10 hover:cursor-pointer min-h-24"
         style={{ backgroundColor: category.color }}
       >
         <div
