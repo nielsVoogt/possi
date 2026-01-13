@@ -3,17 +3,17 @@ import { useEffect, useState } from "react";
 
 import type { Order } from "../../types/order";
 import OrderDetailDrawer from "./components/OrderDetailsDrawer";
-import OrderTableWrapper from "./views/OrderTableWrapper";
 import PageHeader from "../../components/pageHeader/PageHeader";
 import SearchField from "../../components/searchField/SearchField";
+import Test from "./components/Test";
 import { matchSorter } from "match-sorter";
 import { useDisclosure } from "@mantine/hooks";
 import useOrders from "./hooks/useOrders";
 
 const Orders = () => {
-  const { orders, isLoading, selectedYear, setSelectedYear } = useOrders();
-
+  const { isLoading, selectedYear, setSelectedYear, orders } = useOrders();
   const [searchTerm, setSearchTerm] = useState<string>("");
+
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   const [opened, { open, close }] = useDisclosure(false);
@@ -59,11 +59,16 @@ const Orders = () => {
             <LoadingOverlay visible={isLoading} />
           ) : (
             <div className="flex-1 h-full p-5">
-              <OrderTableWrapper
+              <Test
                 filteredOrders={filteredOrders}
                 setSelectedOrder={setSelectedOrder}
                 searchTerm={searchTerm}
               />
+              {/* <OrderTableWrapper
+                filteredOrders={filteredOrders}
+                setSelectedOrder={setSelectedOrder}
+                
+              /> */}
             </div>
           )}
 

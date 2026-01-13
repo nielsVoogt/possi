@@ -1,4 +1,5 @@
 import { fetchOrders } from "../../../api/orders";
+import { matchSorter } from "match-sorter";
 import { useAuth } from "../../../context/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -15,7 +16,12 @@ const useOrders = () => {
     enabled: !!companyId,
   });
 
-  return { orders, isLoading, selectedYear, setSelectedYear };
+  return {
+    orders,
+    isLoading,
+    selectedYear,
+    setSelectedYear,
+  };
 };
 
 export default useOrders;
