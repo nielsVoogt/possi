@@ -9,20 +9,12 @@ import { formatPrice } from "../../../utils/formatPrice";
 
 const Test = ({
   filteredOrders,
-  setSelectedOrder,
   searchTerm,
 }: {
-  setSelectedOrder: React.Dispatch<React.SetStateAction<Order | null>>;
   filteredOrders: Order[];
   searchTerm: string;
 }) => {
   const colDefs: ColDef[] = [
-    // { field: "status" },
-    // { field: "orderLines", cellRenderer: (data: any) => data.value.length },
-    // { field: "table.name", headerName: "Table Name" },
-    // { field: "totalPrice", headerName: "Total Price" },
-    // { field: "createdAt", headerName: "Created At" },
-
     {
       field: "table",
       headerName: "Table name",
@@ -64,12 +56,6 @@ const Test = ({
     flex: 1,
   };
 
-  const gridOptions = {
-    // pagination: true,
-    // paginationPageSize: 20,
-    // paginationPageSizeSelector: [20, 50, 100],
-  };
-
   return (
     <div
       style={{ width: "100%", height: "100%" }}
@@ -91,7 +77,6 @@ const Test = ({
           columnDefs={colDefs}
           theme={themeQuartz.withPart(colorSchemeDark)}
           defaultColDef={defaultColDef}
-          gridOptions={gridOptions}
           onRedoEnded={(event) =>
             console.log("Redo Ended:", event.context.data)
           }
