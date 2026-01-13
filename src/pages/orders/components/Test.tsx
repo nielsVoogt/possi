@@ -10,9 +10,11 @@ import { formatPrice } from "../../../utils/formatPrice";
 const Test = ({
   filteredOrders,
   searchTerm,
+  setSelectedOrder,
 }: {
   filteredOrders: Order[];
   searchTerm: string;
+  setSelectedOrder: React.Dispatch<React.SetStateAction<Order | null>>;
 }) => {
   const colDefs: ColDef[] = [
     {
@@ -46,15 +48,7 @@ const Test = ({
       valueFormatter: (data: any) =>
         data.value && formatFirestoreDate(data.value),
     },
-    {
-      field: "status",
-      headerName: "Status",
-    },
   ];
-
-  const defaultColDef = {
-    flex: 1,
-  };
 
   return (
     <div
@@ -76,10 +70,13 @@ const Test = ({
           rowData={filteredOrders}
           columnDefs={colDefs}
           theme={themeQuartz.withPart(colorSchemeDark)}
-          defaultColDef={defaultColDef}
-          onRedoEnded={(event) =>
-            console.log("Redo Ended:", event.context.data)
-          }
+          gridOptions={{
+            suppressCellFocus: true,
+          }}
+          defaultColDef={{
+            flex: 1,
+          }}
+          onRowClicked={(event) => setSelectedOrder(event.data)}
           paginationAutoPageSize={true}
         />
       )}

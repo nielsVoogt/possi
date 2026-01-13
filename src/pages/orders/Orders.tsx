@@ -59,7 +59,11 @@ const Orders = () => {
             <LoadingOverlay visible={isLoading} />
           ) : (
             <div className="flex-1 h-full p-5">
-              <Test filteredOrders={filteredOrders} searchTerm={searchTerm} />
+              <Test
+                searchTerm={searchTerm}
+                filteredOrders={filteredOrders}
+                setSelectedOrder={setSelectedOrder}
+              />
             </div>
           )}
 
