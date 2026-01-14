@@ -2,7 +2,11 @@ import "./styles/style.css";
 
 import * as Sentry from "@sentry/react";
 
-import { AllCommunityModule, ModuleRegistry } from "ag-grid-community";
+import {
+  AllCommunityModule,
+  ModuleRegistry,
+  QuickFilterModule,
+} from "ag-grid-community";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import App from "./App.tsx";
@@ -13,7 +17,7 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-ModuleRegistry.registerModules([AllCommunityModule]);
+ModuleRegistry.registerModules([AllCommunityModule, QuickFilterModule]);
 
 const queryClient = new QueryClient({
   defaultOptions: {
