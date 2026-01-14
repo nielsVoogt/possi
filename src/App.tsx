@@ -12,6 +12,7 @@ import ManageProducts from "./pages/productManagement/ManageProducts";
 import ManageTables from "./pages/tables/ManageTables";
 import NotFound from "./pages/error/NotFound";
 import Orders from "./pages/orders/Orders";
+import OrdersAg from "./pages/orders-ag/OrdersAg";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { ROLES } from "./constants/roles";
 import Register from "./pages/auth/Register";
@@ -43,12 +44,16 @@ function App() {
         <Route element={<ProtectedRoute roles={[ROLES.ADMIN]} />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/orders" element={<Orders />} />
+
           <Route path="/tables" element={<ManageTables />} />
           <Route path="/products" element={<ManageProducts />} />
           <Route path="/employees" element={<ManageEmployees />} />
 
-          {/* I JUST USED THIS VIEW TO SEED DATA FOR THE DEMO */}
-          <Route path="/seed" element={<Seed />} />
+          {/* Testing out AG-Grid in different view */}
+          <Route path="/orders-ag" element={<OrdersAg />} />
+
+          {/* Dev only seed page */}
+          {/* <Route path="/seed" element={<Seed />} /> */}
         </Route>
       </Route>
 

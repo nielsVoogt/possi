@@ -11,11 +11,9 @@ import useOrders from "../hooks/useOrders";
 import SearchField from "../../../components/searchField/SearchField";
 import { Portal } from "@mantine/core";
 
-const Test = ({
-  // searchTerm,
+const OrderTableAg = ({
   setSelectedOrder,
 }: {
-  // searchTerm: string;
   setSelectedOrder: React.Dispatch<React.SetStateAction<Order | null>>;
 }) => {
   const gridRef = useRef<AgGridReact>(null);
@@ -116,4 +114,4 @@ const Test = ({
   );
 };
 
-export default Test;
+export default OrderTableAg;
