@@ -28,7 +28,7 @@
     "clsx": "^2.1.1",
     "dayjs": "^1.11.18",
     "firebase": "^12.3.0",
-    "lodash-es": "^4.17.21",
+    "lodash-es": "^4.17.23",
     "lucide-react": "^0.552.0",
     "mantine-datatable": "^8.2.0",
     "match-sorter": "^8.1.0",
