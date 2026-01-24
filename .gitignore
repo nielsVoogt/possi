@@ -6,6 +6,7 @@ dist
 .vscode
 firebase-debug.log
 firestore-debug.log
+firestore.rules
 
 functions/node_modules
 functions/lib
