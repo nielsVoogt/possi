@@ -24,7 +24,7 @@ const Employees = ({
   const { employees, isLoading } = useEmployees();
   const [opened, { open, close }] = useDisclosure(false);
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(
-    null
+    null,
   );
 
   const preferredView =
@@ -32,7 +32,7 @@ const Employees = ({
 
   const employeesByRole = selectedRole
     ? employees?.filter(
-        (employee) => employee.role === selectedRole.toUpperCase()
+        (employee) => employee.role === selectedRole.toUpperCase(),
       )
     : employees;
 

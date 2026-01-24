@@ -78,7 +78,7 @@ const Dashboard = () => {
           <div className="grid grid-cols-2 gap-5">
             <section className="relative flex flex-col w-full p-4 leading-snug transition-colors border rounded-sm bg-white/10 border-white/10">
               <div className="flex items-center gap-5">
-                <div className="flex items-center justify-center h-full rounded-sm bg-white/10 aspect-square">
+                <div className="flex items-center justify-center h-full rounded-sm bg-white/10 aspect-square text-primary">
                   <Trophy size={32} />
                 </div>
                 <div>
@@ -97,7 +97,7 @@ const Dashboard = () => {
 
             <section className="relative flex flex-col w-full p-4 leading-snug transition-colors border rounded-sm bg-white/10 border-white/10">
               <div className="flex items-center gap-5">
-                <div className="flex items-center justify-center h-full rounded-sm bg-white/10 aspect-square">
+                <div className="flex items-center justify-center h-full rounded-sm bg-white/10 aspect-square text-primary">
                   <HandCoins size={32} />
                 </div>
                 <div>

@@ -17,7 +17,7 @@ const OrderChart = ({ orders }: OrderChartProps) => {
       initialDimension={{ height: 150, width: 0 }} // <--- This is sooo weird but necessary to prevent widht/height errors from recharts
     >
       <LineChart
-        series={[{ name: "totalAmount", color: "violet.6" }]}
+        series={[{ name: "totalAmount", color: "#f08c00" }]}
         lineChartProps={{ responsive: true, height: 150 }}
         className="border-0!"
         curveType="linear"
