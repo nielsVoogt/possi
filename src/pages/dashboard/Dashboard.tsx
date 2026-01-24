@@ -27,14 +27,17 @@ const Dashboard = () => {
     };
   }, [orders]);
 
-  // if (isLoading || !orders) return <p>Loading…</p>;
-
   return (
     <>
-      <PageHeader
-        title="Dashboard"
-        subtitle="Your restaurant statistics"
-      ></PageHeader>
+      <PageHeader title="Dashboard" subtitle="Your restaurant statistics">
+        <Select
+          size="sm"
+          value={selectedYear}
+          checkIconPosition="right"
+          onChange={(year) => year && setSelectedYear(year)}
+          data={["2025", "2026"]}
+        />
+      </PageHeader>
 
       <div className="flex-col flex-1 p-5 ">
         <LoadingOverlay visible={isLoading} />
@@ -46,13 +49,6 @@ const Dashboard = () => {
                 {formatPrice(analytics.totalRevenue)}
               </div>
             </div>
-            <Select
-              size="sm"
-              value={selectedYear}
-              checkIconPosition="right"
-              onChange={(year) => year && setSelectedYear(year)}
-              data={["2025", "2026"]}
-            />
           </div>
 
           <div className="grid grid-cols-4 gap-5">
