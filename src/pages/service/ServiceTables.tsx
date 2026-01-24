@@ -27,7 +27,7 @@ const ServiceTables = ({ selectedLocation }: ServiceTablesProps) => {
 
     const tablesRef = query(
       collection(db, "companies", companyData.id, "tables"),
-      orderBy("createdAt", "asc")
+      orderBy("createdAt", "asc"),
     );
 
     setLoadingTables(true);
@@ -38,7 +38,7 @@ const ServiceTables = ({ selectedLocation }: ServiceTablesProps) => {
         console.log(
           "Tables snapshot received with",
           snapshot.size,
-          "documents"
+          "documents",
         );
 
         const updatedTables = snapshot.docs.map((doc) => ({
@@ -52,7 +52,7 @@ const ServiceTables = ({ selectedLocation }: ServiceTablesProps) => {
       (err) => {
         console.error("Error fetching tables:", err);
         setLoadingTables(false);
-      }
+      },
     );
 
     return () => unsubscribe();
@@ -63,7 +63,7 @@ const ServiceTables = ({ selectedLocation }: ServiceTablesProps) => {
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-4">
         {tables
           .filter(
-            (table) => !selectedLocation || table.location === selectedLocation
+            (table) => !selectedLocation || table.location === selectedLocation,
           )
           .map((table: Table) => (
             <ServiceTableTile key={table.id} table={table} />
