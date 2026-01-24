@@ -19,5 +19,11 @@ Possi is a POS system for restaurant management. It handles things like orders, 
 - **Data Visualization**: Recharts
 - **Other Libraries**: React Query, MJML
 
+
+## Todo
+- [ ] Make the Kitchen Orderline view
+- [ ] Make a dedicated mobile version for '/service' route
+- [ ] Make a decision on using AG-Grid
+
 ## License
 © 2026 N. Voogt. All rights reserved. This project is part of my personal portfolio. You may view the code, but you may not copy, modify, distribute, or use it for commercial or non-commercial purposes without explicit written permission.
