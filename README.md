@@ -20,4 +20,4 @@ Possi is a POS system for restaurant management. It handles things like orders, 
 - **Other Libraries**: React Query, MJML
 
 ## License
-© 2026 Your Name. All rights reserved. This project is part of my personal portfolio. You may view the code, but you may not copy, modify, distribute, or use it for commercial or non-commercial purposes without explicit written permission.
+© 2026 N. Voogt. All rights reserved. This project is part of my personal portfolio. You may view the code, but you may not copy, modify, distribute, or use it for commercial or non-commercial purposes without explicit written permission.
