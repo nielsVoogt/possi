@@ -1,10 +1,9 @@
 # Possi
 
-## Project Summary
-Possi is a modern web application designed to streamline restaurant management. It provides tools for managing orders, employees, tables, products, and more. The application is built with a focus on user experience, performance, and scalability, making it an ideal solution for restaurants of all sizes.
+Possi is a POS system for restaurant management. It handles things like orders, employees, tables, products, and more. I built it as a portfolio project to show how I work, but mostly because I wanted something real and fun to build.
 
 ## Features
-- **User Authentication**: Secure login and user management with Firebase Authentication.
+- **Authentication**: Secure login and user management with Firebase Authentication.
 - **Order Management**: Efficiently manage customer orders and track order statuses.
 - **Employee Management**: Add, edit, and manage employee details.
 - **Table Management**: Organize and manage table reservations and availability.
