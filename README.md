@@ -1,4 +1,4 @@
-# Possi
+# Possi - A React/Typescript POS system
 
 Possi is a POS system for restaurant management. It handles things like orders, employees, tables, products, and more. I built it as a portfolio project to show how I work, but mostly because I wanted something real and fun to build.
 
