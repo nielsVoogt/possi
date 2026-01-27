@@ -10,7 +10,6 @@ Possi is a POS system for restaurant management. It handles things like orders, 
 - **Product Management**: Manage product inventory, categories, and details.
 - **Dashboard**: Visualize key metrics and insights with interactive charts and data tables.
 - **Email Notifications**: Automated email templates for employee invitations and customer communication.
-- **Search and Filters**: Advanced search and filtering options for quick data access.
 
 ## Technologies Used
 - **Frontend**: React, TypeScript, Mantine UI, Tailwind CSS
@@ -18,6 +17,7 @@ Possi is a POS system for restaurant management. It handles things like orders, 
 - **Backend**: Firebase (Authentication, Firestore, Hosting, Functions)
 - **Data Visualization**: Recharts
 - **Other Libraries**: React Query, MJML
+- **Services**: Resend (emails)
 
 
 ## Todo
