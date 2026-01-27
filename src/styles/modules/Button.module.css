@@ -1,6 +1,6 @@
 .root {
   &[data-variant='primary'] {
-    background: #f08c00;
+    background: #FDEC32;
     color: black;
     border-width: 0;
     font-weight: 500;
@@ -9,7 +9,7 @@
 
 
     &:hover {
-      background: #e67700;
+      background: #e6c700;
     }
 
     &[data-disabled='true'] {
