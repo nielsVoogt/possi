@@ -16,6 +16,7 @@ import OrdersAg from "./pages/orders-ag/OrdersAg";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { ROLES } from "./constants/roles";
 import Register from "./pages/auth/Register";
+import Seed from "./pages/seed/Seed";
 import Service from "./pages/service/Service";
 
 function App() {
@@ -52,7 +53,7 @@ function App() {
           <Route path="/orders-ag" element={<OrdersAg />} />
 
           {/* Dev only seed page */}
-          {/* <Route path="/seed" element={<Seed />} /> */}
+          <Route path="/seed" element={<Seed />} />
         </Route>
       </Route>
 

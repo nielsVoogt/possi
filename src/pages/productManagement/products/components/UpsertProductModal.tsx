@@ -142,7 +142,7 @@ const UpsertProductModal = ({
             {...form.getInputProps("isOrderable", { type: "checkbox" })}
             label="Available for order"
             withThumbIndicator={false}
-            color="green"
+            color={"yellow"}
           />
         </div>
 

@@ -212,11 +212,11 @@ const UpsertCategoryModal = ({
                     adding items to an order.
                   </div>
                 }
-                color="green"
+                color={"yellow"}
                 onChange={(event) =>
                   form.setFieldValue(
                     "isDrinksCategory",
-                    event.currentTarget.checked
+                    event.currentTarget.checked,
                   )
                 }
               />

@@ -57,7 +57,7 @@ const Register = () => {
       const userCredential = await createUserWithEmailAndPassword(
         auth,
         email,
-        password
+        password,
       );
 
       const userId = userCredential.user.uid;
@@ -146,6 +146,7 @@ const Register = () => {
 
           <Checkbox
             {...form.getInputProps("termsOfService", { type: "checkbox" })}
+            color={"yellow"}
             label={
               <div className="text-sm">
                 I agree to the{" "}
@@ -158,7 +159,6 @@ const Register = () => {
                 </UnstyledButton>
               </div>
             }
-            color="green"
           />
         </div>
 
