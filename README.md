@@ -2,6 +2,9 @@
 
 Possi is a POS system for restaurant management. It handles things like orders, employees, tables, products, and more. I built it as a portfolio project to show how I work, but mostly because I wanted something real and fun to build.
 
+## Screenshots
+![alt text](https://github.com/nielsVoogt/possi/blob/main/Screenshots.png "Product and order management")
+
 ## Features
 - **Authentication**: Secure login and user management with Firebase Authentication.
 - **Order Management**: Efficiently manage customer orders and track order statuses.
