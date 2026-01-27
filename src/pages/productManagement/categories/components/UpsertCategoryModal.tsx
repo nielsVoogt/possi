@@ -39,7 +39,7 @@ const UpsertCategoryModal = ({
     initialValues: {
       name: "",
       color: "",
-      vatRate: "21",
+      vatRate: "9",
       isDrinksCategory: false,
     },
     validate: {
@@ -247,12 +247,12 @@ export default UpsertCategoryModal;
 
 const vatRates = [
   {
-    label: "21%",
-    value: "21",
-  },
-  {
     label: "9%",
     value: "9",
+  },
+  {
+    label: "21%",
+    value: "21",
   },
 ];
 

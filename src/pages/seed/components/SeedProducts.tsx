@@ -2,7 +2,6 @@ import { Button, Input, Select } from "@mantine/core";
 import {
   beers,
   burgers,
-  classics,
   cocktails,
   coffeesAndTeas,
   desserts,
@@ -85,10 +84,9 @@ export default SeedProducts;
 
 const categorySelectData = [
   { label: "Beers", value: JSON.stringify(beers) },
-  { label: "Burgers", value: JSON.stringify(burgers) },
   { label: "Cocktails", value: JSON.stringify(cocktails) },
   { label: "Coffees and Teas", value: JSON.stringify(coffeesAndTeas) },
-  { label: "Classics", value: JSON.stringify(classics) },
+  { label: "Burgers", value: JSON.stringify(burgers) },
   { label: "Pasta", value: JSON.stringify(pasta) },
   { label: "Pizzas", value: JSON.stringify(pizzas) },
   { label: "Seafood", value: JSON.stringify(seafood) },

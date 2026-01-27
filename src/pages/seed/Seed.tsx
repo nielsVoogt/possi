@@ -14,7 +14,6 @@ const Seed = () => {
   return (
     <div className="p-5">
       <LoadingOverlay visible={loading} />
-
       <SeedProducts setLoading={setLoading} />
       <SeedTables setLoading={setLoading} />
       <SeedOrders setLoading={setLoading} />
