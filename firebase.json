@@ -1,6 +1,6 @@
 {
   "firestore": {
-    "database": "(default)",
+    "database": "possi-db",
     "location": "eur3",
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
