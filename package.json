@@ -9,7 +9,8 @@
     "build:emails": "mjml ./src/emails/templates/*.mjml -o  ./src/emails/html/ --config.minify",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
     "@mantine/charts": "^8.3.2",
@@ -23,11 +24,16 @@
     "@tailwindcss/vite": "^4.1.13",
     "@tanstack/react-query": "^5.90.3",
     "@tanstack/react-query-devtools": "^5.90.2",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
     "ag-grid-community": "^35.0.0",
     "ag-grid-react": "^35.0.0",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.18",
     "firebase": "^12.3.0",
+    "jsdom": "^28.1.0",
     "lodash-es": "^4.17.21",
     "lucide-react": "^0.552.0",
     "mantine-datatable": "^8.2.0",
@@ -42,11 +48,13 @@
     "resend": "^6.4.2",
     "tailwindcss": "^4.1.13",
     "uuid": "^13.0.0",
+    "vitest": "^4.0.18",
     "zustand": "^5.0.8"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
     "@tanstack/eslint-plugin-query": "^5.91.0",
+    "@types/jest": "^30.0.0",
     "@types/lodash-es": "^4.17.12",
     "@types/react": "^19.1.13",
     "@types/react-dom": "^19.1.9",
