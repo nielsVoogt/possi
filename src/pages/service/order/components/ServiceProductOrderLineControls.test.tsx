@@ -58,7 +58,7 @@ describe("ServiceProductOrderLineControls component", () => {
     expect(quantityDisplay.innerHTML).toBe("1");
   });
 
-  test("Orderline should display the product name", async () => {
+  test("Orderline should display the product name and quantity", async () => {
     render(
       <MantineProvider>
         <OrderLine
@@ -69,7 +69,10 @@ describe("ServiceProductOrderLineControls component", () => {
     );
 
     const orderLineProductName = screen.getByTestId("orderline-product-name");
+    const orderLineQuantity = screen.getByTestId("orderline-quantity");
+
     expect(orderLineProductName.textContent).toBe("Hamburger");
+    expect(orderLineQuantity.innerHTML).toBe("1");
   });
 
   test("removes product when minus button clicked", async () => {
@@ -82,10 +85,10 @@ describe("ServiceProductOrderLineControls component", () => {
     const minusButton = screen.getByTestId("minus-button");
     fireEvent.click(minusButton);
 
-    // // Should remove the order line with the product
+    // Should remove the order line with the product
     expect(useCartStore.getState().order.orderLines.length).toBe(0);
 
-    // // Should display the correct quantity
+    // Should display the correct quantity
     const quantityDisplay = screen.getByTestId("quantity-meter");
     expect(quantityDisplay.innerHTML).toBe("0");
   });

@@ -25,9 +25,9 @@ const OrderLine = ({ orderLine, onEditOrderLine }: OrderLineProps) => {
 
   return (
     <>
-      <div className="flex items-center justify-center w-6 h-6 leading-6 text-black bg-white rounded-sm">
+      <meter className="flex items-center justify-center w-6 h-6 leading-6 text-black bg-white rounded-sm" data-testid="orderline-quantity">
         {orderLine.quantity}
-      </div>
+      </meter>
       <div className="grid grid-cols-[1fr_30px] items-start gap-2 border-r border-r-white/20">
         <UnstyledButton className="text-sm" onClick={handleOnOrderLineClick}>
           <>
