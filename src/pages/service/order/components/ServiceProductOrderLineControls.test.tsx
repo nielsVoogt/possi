@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
 import { MantineProvider } from "@mantine/core";
+import OrderLine from "./OrderLine";
 import type { Product } from "../../../../types/product";
 import ServiceProductOrderLineControls from "./ServiceProductOrderLineControls";
 import { useCartStore } from "../../store/cartStore";
@@ -34,17 +35,58 @@ vi.mock("../../../../hooks/useCategories", () => ({
   }),
 }));
 
-test("adds product when plus button clicked", async () => {
-  render(
-    <MantineProvider>
-      <ServiceProductOrderLineControls product={product} />
-    </MantineProvider>,
-  );
+describe("ServiceProductOrderLineControls component", () => {
+  test("adds product when plus button clicked", async () => {
+    render(
+      <MantineProvider>
+        <ServiceProductOrderLineControls product={product} />
+      </MantineProvider>,
+    );
 
-  const plusButton = screen.getAllByRole("button")[0];
-  const state = useCartStore.getState();
+    const plusButton = screen.getByTestId("plus-button");
 
-  fireEvent.click(plusButton);
-  expect(state.order.orderLines.length).toBe(1);
-  expect(state.order.orderLines[0].product).toEqual(product);
+    fireEvent.click(plusButton);
+
+    // Should add a new order line with the product
+    expect(useCartStore.getState().order.orderLines.length).toBe(1);
+    expect(useCartStore.getState().order.orderLines[0].product).toEqual(
+      product,
+    );
+
+    // Should display the correct quantity
+    const quantityDisplay = screen.getByTestId("quantity-meter");
+    expect(quantityDisplay.innerHTML).toBe("1");
+  });
+
+  test("Orderline should display the product name", async () => {
+    render(
+      <MantineProvider>
+        <OrderLine
+          orderLine={useCartStore.getState().order.orderLines[0]}
+          onEditOrderLine={() => {}}
+        />
+      </MantineProvider>,
+    );
+
+    const orderLineProductName = screen.getByTestId("orderline-product-name");
+    expect(orderLineProductName.textContent).toBe("Hamburger");
+  });
+
+  test("removes product when minus button clicked", async () => {
+    render(
+      <MantineProvider>
+        <ServiceProductOrderLineControls product={product} />
+      </MantineProvider>,
+    );
+
+    const minusButton = screen.getByTestId("minus-button");
+    fireEvent.click(minusButton);
+
+    // // Should remove the order line with the product
+    expect(useCartStore.getState().order.orderLines.length).toBe(0);
+
+    // // Should display the correct quantity
+    const quantityDisplay = screen.getByTestId("quantity-meter");
+    expect(quantityDisplay.innerHTML).toBe("0");
+  });
 });

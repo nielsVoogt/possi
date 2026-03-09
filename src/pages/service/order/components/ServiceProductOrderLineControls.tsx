@@ -54,11 +54,13 @@ const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
       <UnstyledButton
         className="flex items-center justify-center w-8 h-8 bg-black rounded-sm"
         onClick={() => handleOnPlusClick()}
+        data-testid="plus-button"
       >
         <PlusIcon size={15} />
       </UnstyledButton>
 
       <meter
+        data-testid="quantity-meter"
         className={clsx(
           "flex items-center justify-center w-8 h-8  rounded-sm",
           !orderLine || orderLine.quantity === 0
@@ -72,6 +74,7 @@ const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
       <UnstyledButton
         className="flex items-center justify-center w-8 h-8 bg-black rounded-sm"
         onClick={() => orderLine && decrementProductQuantity(orderLine.id!)}
+        data-testid="minus-button"
       >
         <MinusIcon size={15} />
       </UnstyledButton>

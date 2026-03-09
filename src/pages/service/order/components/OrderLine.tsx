@@ -31,7 +31,10 @@ const OrderLine = ({ orderLine, onEditOrderLine }: OrderLineProps) => {
       <div className="grid grid-cols-[1fr_30px] items-start gap-2 border-r border-r-white/20">
         <UnstyledButton className="text-sm" onClick={handleOnOrderLineClick}>
           <>
-            <div className="flex items-center h-6 font-medium">
+            <div
+              className="flex items-center h-6 font-medium"
+              data-testid="orderline-product-name"
+            >
               {orderLine.product.name}
             </div>
 
