@@ -26,7 +26,7 @@ const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
   const orderLine = order.orderLines.find(
     (orderline: OrderLine) =>
       orderline.product.id === product.id &&
-      (orderline.mealCourse === mealCourse || isDrinksCategory)
+      (orderline.mealCourse === mealCourse || isDrinksCategory),
   );
 
   const handleOnPlusClick = async () => {
@@ -35,7 +35,7 @@ const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
     if (orderLine && orderLine.id) {
       incrementProductQuantity(
         orderLine.id,
-        isDrinksCategory ? MEAL_COURSES.DRINKS : mealCourse
+        isDrinksCategory ? MEAL_COURSES.DRINKS : mealCourse,
       );
     } else {
       await addProductToCart({
@@ -58,16 +58,16 @@ const ServiceProductOrderLineControls = ({ product }: { product: Product }) => {
         <PlusIcon size={15} />
       </UnstyledButton>
 
-      <div
+      <meter
         className={clsx(
           "flex items-center justify-center w-8 h-8  rounded-sm",
           !orderLine || orderLine.quantity === 0
             ? "bg-white/10"
-            : "bg-white text-black"
+            : "bg-white text-black",
         )}
       >
         {orderLine?.quantity ?? 0}
-      </div>
+      </meter>
 
       <UnstyledButton
         className="flex items-center justify-center w-8 h-8 bg-black rounded-sm"
